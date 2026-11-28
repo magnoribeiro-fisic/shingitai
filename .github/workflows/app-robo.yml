@@ -63,7 +63,7 @@ jobs:
 
       - name: Inspecionar robos do Google Cloud
         if: inputs.acao == 'inspecionar'
-        run: bash robo-app/inspecionar.sh && bash robo-app/ver-gemini.sh
+        run: bash robo-app/checar-robos.sh
 
       - name: Migrar robos para o Vertex AI
         if: inputs.acao == 'vertex'
