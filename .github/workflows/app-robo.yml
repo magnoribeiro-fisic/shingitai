@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar | catalogo | catalogo-forcar'
+        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar'
         required: true
         default: publicar
       pastas:
@@ -60,6 +60,10 @@ jobs:
         env:
           FORCAR: ${{ inputs.acao == 'catalogo-forcar' && '1' || '0' }}
         run: python robo-app/catalogo.py
+
+      - name: Testar servidor e criar admin
+        if: inputs.acao == 'testar'
+        run: python robo-app/teste.py
 
       - name: Importar aulas do Drive
         if: inputs.acao == 'importar'
