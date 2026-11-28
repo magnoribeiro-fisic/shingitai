@@ -1,12 +1,17 @@
 """Troca a chamada do Gemini (AI Studio, pré-pago) pelo Vertex AI (cobrado no Google Cloud → usa os créditos).
-Mantém a chave antiga só como reserva: se o Vertex falhar numa chamada, aquela chamada usa o AI Studio.
+Sem reserva no AI Studio (decisão do Magno, 28/11): se o Vertex falhar, o robô segue o próprio plano B (outro modelo / frase pronta).
 Uso: python vertex.py <pasta_do_codigo>  (altera index.js no lugar)"""
 import re, sys
 P = "project-ca1348c0-fd1f-46bf-b8c"
 arq = sys.argv[1] + "/index.js"
 s = open(arq, encoding="utf-8").read()
 if "__vertexFetch" in s:
-    print("já migrado"); sys.exit(0)
+    ant = "  if (!chaveReserva) return new Response('{}', { status: 503 });\n  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${modelo}:generateContent?key=${chaveReserva}`, opts);"
+    if ant in s:
+        s = s.replace(ant, "  // Decisão do Magno (28/11): só Vertex AI (créditos do Google Cloud). Sem reserva no AI Studio.\n  return new Response('{}', { status: 503 });")
+        open(arq, "w", encoding="utf-8").write(s); print("reserva do AI Studio removida")
+    else: print("já migrado")
+    sys.exit(0)
 
 padrao = re.compile(r"fetch\(\s*`https://generativelanguage\.googleapis\.com/v1beta/models/\$\{([^}]+)\}:generateContent\?key=\$\{([^}]+)\}`")
 n = len(padrao.findall(s))
@@ -38,8 +43,8 @@ async function __vertexFetch(modelo, chaveReserva, opts = {{}}) {{
     if (r.ok) return r;
     console.warn('vertex falhou', modelo, r.status, (await r.text()).slice(0, 300));
   }} catch (e) {{ console.warn('vertex erro', modelo, e.message); }}
-  if (!chaveReserva) return new Response('{{}}', {{ status: 503 }});
-  return fetch(`https://generativelanguage.googleapis.com/v1beta/models/${{modelo}}:generateContent?key=${{chaveReserva}}`, opts);
+  // Decisão do Magno (28/11): só Vertex AI (créditos do Google Cloud). Sem reserva no AI Studio.
+  return new Response('{{}}', {{ status: 503 }});
 }}
 """
 open(arq, "w", encoding="utf-8").write(s)
