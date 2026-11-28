@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar'
+        description: 'configurar | publicar | importar | catalogo | catalogo-forcar'
         required: true
         default: publicar
       pastas:
@@ -54,6 +54,12 @@ jobs:
           gcloud run services add-iam-policy-binding app-cursos --region $REGIAO --member=allUsers --role=roles/run.invoker -q 2>&1 | tail -5 || true
           sleep 15; U=$(gcloud run services describe app-cursos --region $REGIAO --format='value(status.url)')
           echo "saude: $(curl -s $U/saude)"; echo "ofertas: $(curl -s $U/api/ofertas)"
+
+      - name: Montar catalogo de cursos
+        if: inputs.acao == 'catalogo' || inputs.acao == 'catalogo-forcar'
+        env:
+          FORCAR: ${{ inputs.acao == 'catalogo-forcar' && '1' || '0' }}
+        run: python robo-app/catalogo.py
 
       - name: Importar aulas do Drive
         if: inputs.acao == 'importar'
