@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar'
+        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex'
         required: true
         default: publicar
       pastas:
@@ -64,6 +64,10 @@ jobs:
       - name: Inspecionar robos do Google Cloud
         if: inputs.acao == 'inspecionar'
         run: bash robo-app/inspecionar.sh && bash robo-app/ver-gemini.sh
+
+      - name: Migrar robos para o Vertex AI
+        if: inputs.acao == 'vertex'
+        run: bash robo-app/migrar-vertex.sh
 
       - name: Testar servidor e criar admin
         if: inputs.acao == 'testar'
