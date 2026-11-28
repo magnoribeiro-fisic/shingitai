@@ -61,6 +61,10 @@ jobs:
           FORCAR: ${{ inputs.acao == 'catalogo-forcar' && '1' || '0' }}
         run: python robo-app/catalogo.py
 
+      - name: Inspecionar robos do Google Cloud
+        if: inputs.acao == 'inspecionar'
+        run: bash robo-app/inspecionar.sh
+
       - name: Testar servidor e criar admin
         if: inputs.acao == 'testar'
         run: python robo-app/teste.py
