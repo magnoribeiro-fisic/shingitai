@@ -7,12 +7,16 @@ from google.auth.transport.requests import Request
 
 P = os.environ["GCP_PROJECT"]; BUCKET = os.environ["BUCKET"]
 PASTAS = json.loads(os.environ["PASTAS"])
-cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform", "https://www.googleapis.com/auth/drive.readonly"])
+cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"])
+dcred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/drive.readonly"])
 def tok():
     if not cred.valid: cred.refresh(Request())
     return cred.token
+def dtok():
+    if not dcred.valid: dcred.refresh(Request())
+    return dcred.token
 def call(m, u, **kw):
-    h = kw.pop("headers", {}); h["Authorization"] = "Bearer " + tok()
+    h = kw.pop("headers", {}); h["Authorization"] = "Bearer " + (dtok() if "/drive/" in u else tok())
     r = requests.request(m, u, headers=h, timeout=600, **kw)
     if r.status_code >= 300: raise RuntimeError(f"{r.status_code} {u}: {r.text[:500]}")
     return r
@@ -49,6 +53,8 @@ def duracao(arq):
     try: return round(float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", arq]).decode().strip()))
     except Exception: return None
 
+vis = call("GET", D, params={"q": "sharedWithMe", "fields": "files(id,name)", "pageSize": 50}).json()["files"]
+print("o robô enxerga no Drive:", [(f["name"], f["id"]) for f in vis])
 FS = f"https://firestore.googleapis.com/v1/projects/{P}/databases/(default)/documents"
 for curso, raiz in PASTAS.items():
     itens = []
@@ -61,7 +67,7 @@ for curso, raiz in PASTAS.items():
         dur = None
         if not existe(obj):
             print(f"baixando {nome} ({int(f.get('size', 0))//1048576} MB)", flush=True)
-            with requests.get(f"{D}/{f['id']}", params={"alt": "media", "supportsAllDrives": "true"}, headers={"Authorization": "Bearer " + tok()}, stream=True, timeout=1800) as r:
+            with requests.get(f"{D}/{f['id']}", params={"alt": "media", "supportsAllDrives": "true"}, headers={"Authorization": "Bearer " + dtok()}, stream=True, timeout=1800) as r:
                 r.raise_for_status()
                 with open("entrada", "wb") as out:
                     for b in r.iter_content(8 << 20): out.write(b)
