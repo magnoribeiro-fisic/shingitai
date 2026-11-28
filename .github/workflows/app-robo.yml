@@ -63,7 +63,7 @@ jobs:
 
       - name: Inspecionar robos do Google Cloud
         if: inputs.acao == 'inspecionar'
-        run: bash robo-app/inspecionar.sh
+        run: bash robo-app/inspecionar.sh && bash robo-app/ver-gemini.sh
 
       - name: Testar servidor e criar admin
         if: inputs.acao == 'testar'
