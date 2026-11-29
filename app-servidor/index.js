@@ -281,7 +281,7 @@ app.get("/api/eu", exigeLogin, async (req, res) => {
     const a = aluno.acessos?.[c.id];
     if (a?.ate) base.acessoAte = a.ate.toMillis();
     if (!ok) return { ...base, totalAulas: (c.modulos || []).reduce((n, m) => n + (m.aulas || []).length, 0) };
-    return { ...base, modulos: (c.modulos || []).map((m) => ({ id: m.id, titulo: m.titulo, aulas: (m.aulas || []).map((x) => ({ id: x.id, titulo: x.titulo, tipo: x.tipo, duracao: x.duracao || null, descricao: x.descricao || "" })) })) };
+    return { ...base, programa: c.programa || null, modulos: (c.modulos || []).map((m) => ({ id: m.id, titulo: m.titulo, aulas: (m.aulas || []).map((x) => ({ id: x.id, titulo: x.titulo, tipo: x.tipo, duracao: x.duracao || null, descricao: x.descricao || "" })) })) };
   });
   res.json({ email: aluno.email, nome: aluno.nome || req.user.name || "", admin: req.admin, concluidas: aluno.concluidas || [], cursos: lista });
 });
