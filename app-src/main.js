@@ -1,5 +1,6 @@
 // App do aluno Shin Gi Tai — login (e-mail + senha), cursos, aulas e painel do administrador.
 import { initializeApp } from "firebase/app";
+import { animar, svgEstatico } from "./bonecos.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence } from "firebase/auth";
 
 const FIREBASE = { apiKey: "__API_KEY__", authDomain: "project-ca1348c0-fd1f-46bf-b8c.firebaseapp.com", projectId: "project-ca1348c0-fd1f-46bf-b8c", appId: "1:348938527666:web:f29693cb3c5c71b947faab" };
@@ -96,51 +97,183 @@ async function telaBemVindo() {
 // ---------- telas do aluno ----------
 async function carregarDados(forcar) { if (!dados || forcar) dados = await api("/api/eu"); $("#link-admin").hidden = !dados.admin; return dados; }
 function progresso(c) { const ids = (c.modulos || []).flatMap((m) => m.aulas.map((a) => a.id)); const f = ids.filter((i) => dados.concluidas.includes(i)).length; return ids.length ? Math.round((f / ids.length) * 100) : 0; }
-async function telaInicio() {
-  await carregarDados();
-  const lib = dados.cursos.filter((c) => c.liberado), bloq = dados.cursos.filter((c) => !c.liberado);
-  const card = (c) => {
+const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+const DIAS_LONGO = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+const MODO = { iso: "Isométrica", neg: "Negativa", lento: "Lenta" };
+const EXPLICA = {
+  iso: "Isométrica: vá até a posição e segure parado, sem deixar o corpo descer.",
+  neg: "Negativa: comece na posição final e desça o mais devagar que conseguir.",
+  lento: "Execução lenta: controle a subida e a descida, sem embalo.",
+};
+const ls = { get: (k, d) => { try { const v = localStorage.getItem("sgt:" + k); return v === null ? d : JSON.parse(v); } catch { return d; } }, set: (k, v) => { try { localStorage.setItem("sgt:" + k, JSON.stringify(v)); } catch {} } };
+const cursosComTreino = () => dados.cursos.filter((c) => c.liberado && c.programa);
+function semanaAno(d = new Date()) { const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const n = x.getUTCDay() || 7; x.setUTCDate(x.getUTCDate() + 4 - n); const a = new Date(Date.UTC(x.getUTCFullYear(), 0, 1)); return x.getUTCFullYear() + "-" + Math.ceil(((x - a) / 864e5 + 1) / 7); }
+const chaveFeito = (cid, s, d) => `feito:${cid}:${semanaAno()}:${s}:${d}`;
+function cursoAtual() { const cs = cursosComTreino(); const id = ls.get("curso"); return cs.find((c) => c.id === id) || cs[0]; }
+const semanaAtual = (c) => Math.min(ls.get("semana:" + c.id, 0), c.programa.semanas.length - 1);
+const temBA = () => ls.get("ba", true);
+function blocosDoDia(dia) { return dia.blocos.filter((b) => (b.ba ? temBA() : b.semBA ? !temBA() : true)); }
+const contaEx = (dia) => blocosDoDia(dia).filter((b) => !b.extra).reduce((n, b) => n + b.ex.length, 0);
+const ordemSemana = [1, 2, 3, 4, 5, 6, 0];
+
+function navAtiva(r) { $("#nav").hidden = false; document.body.classList.add("com-nav"); $("#nav").querySelectorAll("a").forEach((a) => a.classList.toggle("on", a.dataset.r === r)); }
+
+async function telaInicio(diaSel) {
+  await carregarDados(); navAtiva("inicio");
+  const c = cursoAtual();
+  if (!c) return telaAulas(true);
+  const p = c.programa, si = semanaAtual(c), sem = p.semanas[si];
+  const hoje = new Date().getDay();
+  const ds = diaSel ?? hoje;
+  const dia = sem.dias.find((x) => x.d === ds);
+  const nome = dados.nome ? ", " + esc(dados.nome.split(" ")[0]) : "";
+  const cs = cursosComTreino();
+  tela.innerHTML = `<div class="ola"><h1>Bora treinar${nome}!</h1><p>${DIAS_LONGO[hoje]} · ${esc(c.titulo)}</p></div>
+    ${cs.length > 1 ? `<div class="chips" id="cursos">${cs.map((x) => `<button class="chip ${x.id === c.id ? "on" : ""}" data-c="${x.id}">${esc(x.titulo)}</button>`).join("")}</div>` : ""}
+    ${p.semanas.length > 1 ? `<div class="chips" id="semanas">${p.semanas.map((s, i) => `<button class="chip ${i === si ? "on" : ""}" data-s="${i}">${esc(s.titulo)}</button>`).join("")}</div>` : ""}
+    <div class="semana">${ordemSemana.map((d) => { const x = sem.dias.find((y) => y.d === d); const feito = x && ls.get(chaveFeito(c.id, si, d), false);
+      return `<button data-d="${d}" class="${x ? "" : "folga"} ${d === hoje ? "hoje" : ""} ${d === ds ? "sel" : ""} ${feito ? "feito" : ""}"><span class="dn">${DIAS[d]}</span><span class="cod">${x ? esc(x.cod) : "–"}</span></button>`; }).join("")}</div>
+    ${dia ? `<a class="hero" href="#/dia/${c.id}/${si}/${dia.d}">
+        <div class="rot">${ds === hoje ? "Treino de hoje" : DIAS_LONGO[ds]}</div><h2>${esc(dia.foco)}</h2>
+        <div class="info"><span>${contaEx(dia)} exercícios</span><span>${blocosDoDia(dia).filter((b) => !b.extra).length} blocos</span></div>
+        <span class="ir">${ls.get(chaveFeito(c.id, si, dia.d), false) ? "✓ Feito · ver de novo" : "Ver treino"} →</span>
+        <div class="bon" id="heroBon"></div></a>`
+      : (() => { const px = ordemSemana.slice(ordemSemana.indexOf(ds) + 1).concat(ordemSemana).map((d) => sem.dias.find((y) => y.d === d)).find(Boolean);
+          return `<div class="hero descanso"><div class="rot">${DIAS_LONGO[ds]}</div><h2>Dia de descanso</h2><div class="info"><span>O músculo cresce no descanso. Recupere bem.</span></div>${px ? `<a class="ir" href="#/dia/${c.id}/${si}/${px.d}">Próximo: ${DIAS_LONGO[px.d].split("-")[0]} · ${esc(px.foco)} →</a>` : ""}</div>`; })()}
+    ${c.id === "iniciantes" ? `<div class="opcao" id="ba"><span class="t"><b>Tenho barra baixa</b><br><span class="sub">Para a barra australiana. Sem ela, o treino troca por mais ciclos na barra fixa.</span></span><span class="chave ${temBA() ? "on" : ""}"></span></div>` : ""}
+    ${p.nota3x ? `<div class="dica">💡 ${esc(p.nota3x)}</div>` : ""}
+    <div class="secao"><h2>Sua semana</h2></div>
+    <div class="dias">${sem.dias.map((x) => `<a class="dia ${ls.get(chaveFeito(c.id, si, x.d), false) ? "ok" : ""}" href="#/dia/${c.id}/${si}/${x.d}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${DIAS_LONGO[x.d]}</b><span>${esc(x.foco)} · ${contaEx(x)} exercícios</span></span><span class="seta">›</span></a>`).join("")}</div>
+    ${outrosCursos()}${instalarDica()}`;
+  const heroEx = dia ? (blocosDoDia(dia).find((b) => !b.aq) || blocosDoDia(dia)[0]).ex[0] : null;
+  if ($("#heroBon")) animar($("#heroBon"), heroEx.p, heroEx.m, undefined, { perto: "#ffffff", longe: "#6b707b", chao: "rgba(255,255,255,.12)", equip: "#6b707b", borda: "#24262d" });
+  tela.querySelectorAll(".semana button").forEach((b) => (b.onclick = () => telaInicio(+b.dataset.d)));
+  tela.querySelectorAll("#cursos .chip").forEach((b) => (b.onclick = () => { ls.set("curso", b.dataset.c); telaInicio(ds); }));
+  tela.querySelectorAll("#semanas .chip").forEach((b) => (b.onclick = () => { ls.set("semana:" + c.id, +b.dataset.s); telaInicio(ds); }));
+  if ($("#ba")) $("#ba").onclick = () => { ls.set("ba", !temBA()); telaInicio(ds); };
+}
+function outrosCursos() {
+  const bloq = dados.cursos.filter((c) => !c.liberado);
+  if (!bloq.length) return "";
+  return `<div class="secao"><h2>Próximos passos</h2></div><div class="cursos">${bloq.map((c) => {
     const capa = c.capa ? `style="background-image:url('${esc(c.capa)}')"` : "";
-    if (c.liberado) { const p = progresso(c); return `<a class="curso" href="#/curso/${c.id}"><div class="capa" ${capa}></div><span class="selo on">${p}% concluído</span><div class="corpo"><h3>${esc(c.titulo)}</h3><div class="barra"><i style="width:${p}%"></i></div>${c.acessoAte ? `<p class="sub peq mt">Acesso até ${new Date(c.acessoAte).toLocaleDateString("pt-BR")}</p>` : ""}</div></a>`; }
     const comprar = c.ofertaVenda && !c.emBreve ? `<a class="btn peq mt" href="${API}/comprar/${c.ofertaVenda}?email=${encodeURIComponent(dados.email)}">Desbloquear</a>` : "";
-    return `<div class="curso bloq"><div class="capa" ${capa}></div><span class="selo">${c.emBreve ? "Em breve" : "🔒 Bloqueado"}</span><div class="corpo"><h3>${esc(c.titulo)}</h3><p class="sub peq">${esc(c.descricao).slice(0, 140)}</p>${comprar}</div></div>`;
-  };
-  tela.innerHTML = `<h1>Olá${dados.nome ? ", " + esc(dados.nome.split(" ")[0]) : ""}!</h1><p class="sub mb">Escolha seu treino e bora vencer mais um dia.</p>
-    ${lib.length ? `<div class="cursos">${lib.map(card).join("")}</div>` : `<div class="card sub">Você ainda não tem cursos liberados neste e-mail (${esc(dados.email)}). Se você comprou com outro e-mail, saia e entre com ele.</div>`}
-    ${bloq.length ? `<h2 class="mt2 mb">Outros treinos</h2><div class="cursos">${bloq.map(card).join("")}</div>` : ""}
-    ${instalarDica()}`;
+    return `<div class="curso bloq"><div class="capa" ${capa}></div><span class="selo">${c.emBreve ? "Em breve" : "🔒 Bloqueado"}</span><div class="corpo"><h3>${esc(c.titulo)}</h3><p class="sub peq">${esc(c.descricao).slice(0, 120)}</p>${comprar}</div></div>`;
+  }).join("")}</div>`;
 }
 function instalarDica() {
   if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return "";
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
   return `<div class="instalar">📲 <b>Coloque o app na tela do celular:</b> ${ios ? "toque em Compartilhar (quadrado com seta) → <b>Adicionar à Tela de Início</b>." : "toque nos três pontinhos do navegador → <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>."}</div>`;
 }
+
+async function telaDia(cid, si, d) {
+  await carregarDados(); navAtiva("inicio");
+  const c = dados.cursos.find((x) => x.id === cid && x.liberado && x.programa);
+  if (!c) return (location.hash = "#/inicio");
+  si = +si; d = +d;
+  const sem = c.programa.semanas[si], dia = sem?.dias.find((x) => x.d === d);
+  if (!dia) return (location.hash = "#/inicio");
+  const blocos = blocosDoDia(dia);
+  const marc = ls.get(`marc:${cid}:${semanaAno()}:${si}:${d}`, []);
+  const todos = []; // lista plana para "próximo exercício"
+  blocos.forEach((b, bi) => b.ex.forEach((e, ei) => todos.push({ ...e, k: bi + "-" + ei, bloco: b.t })));
+  const feito = ls.get(chaveFeito(cid, si, d), false);
+  tela.innerHTML = `<a class="voltar" href="#/inicio">‹ Início</a>
+    <div class="cab-dia"><span class="n">${esc(dia.cod)}</span><div><h1>${esc(dia.foco)}</h1><p>${DIAS_LONGO[d]} · ${esc(sem.titulo)}</p></div></div>
+    <div class="resumo"><span>${contaEx(dia)} exercícios</span><span>⏱ Descanso ${esc(c.programa.descanso)}</span></div>
+    <div class="dica">🔁 <b>Ciclo</b> = fazer os exercícios do bloco em sequência, sem intervalo. Descanse só no fim do ciclo. Toque em um exercício para ver como é.</div>
+    ${blocos.map((b, bi) => `<div class="bloco ${b.aq ? "aq" : ""} ${b.extra ? "extra" : ""}"><div class="bloco-t">${esc(b.t)}</div><div class="lista">
+      ${b.ex.map((e, ei) => { const k = bi + "-" + ei; return `<div class="ex ${marc.includes(k) ? "marcado" : ""}" data-k="${k}"><span class="mini-b">${svgEstatico(e.p, e.m)}</span>
+        <span class="t"><b>${esc(e.n)}</b><span class="r"><span class="reps">${esc(e.r)}${/^\d/.test(e.r) && !/seg/.test(e.r) ? " reps" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</span></span>
+        <span class="check" data-c="${k}">✓</span></div>`; }).join("")}
+      ${b.obs ? `<div class="obs">${esc(b.obs)}</div>` : ""}</div></div>`).join("")}
+    ${c.programa.piramide && blocos.some((b) => b.ex.some((e) => /Pirâmide/.test(e.n))) ? `<div class="dica">${esc(c.programa.piramide)}</div>` : ""}
+    ${c.programa.pdfs?.[String(si + 1)] ? `<a class="btn sec mt" href="#/aula/${cid}/${c.programa.pdfs[String(si + 1)]}">📄 Ver treino em PDF</a>` : ""}
+    <div class="barra-fim"><button class="btn ${feito ? "verde" : "escuro"}" id="concluir">${feito ? "✓ Treino concluído" : "Concluir treino de hoje"}</button></div>`;
+  tela.querySelectorAll(".ex").forEach((el) => (el.onclick = (ev) => {
+    const k = el.dataset.k;
+    if (ev.target.closest(".check")) {
+      const m = ls.get(`marc:${cid}:${semanaAno()}:${si}:${d}`, []); const i = m.indexOf(k);
+      i >= 0 ? m.splice(i, 1) : m.push(k); ls.set(`marc:${cid}:${semanaAno()}:${si}:${d}`, m); el.classList.toggle("marcado");
+      return;
+    }
+    abrirExercicio(cid, todos, todos.findIndex((x) => x.k === k));
+  }));
+  $("#concluir").onclick = () => { const v = !ls.get(chaveFeito(cid, si, d), false); ls.set(chaveFeito(cid, si, d), v); if (v) { aviso("Treino concluído! 💪 Bom trabalho."); location.hash = "#/inicio"; } else telaDia(cid, si, d); };
+}
+
+let pararAnim = null;
+function fecharFolha() { const f = $(".folha"), v = $(".veu"); if (!f) return; f.classList.remove("on"); v.classList.remove("on"); if (pararAnim) pararAnim(); setTimeout(() => { f.remove(); v.remove(); }, 260); }
+function abrirExercicio(cid, todos, i) {
+  const e = todos[i]; if (!e) return;
+  let f = $(".folha"), v = $(".veu");
+  if (!f) {
+    v = document.createElement("div"); v.className = "veu"; v.onclick = fecharFolha; document.body.appendChild(v);
+    f = document.createElement("div"); f.className = "folha"; document.body.appendChild(f);
+    requestAnimationFrame(() => { v.classList.add("on"); f.classList.add("on"); });
+  }
+  if (pararAnim) pararAnim();
+  const prox = todos[i + 1];
+  f.innerHTML = `<div class="puxador"></div><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="palco" id="palco"></div>
+    <p class="sub peq mt">${esc(e.bloco)}</p><h2 style="margin-top:2px">${esc(e.n)}</h2>
+    <div class="r" style="display:flex;gap:8px;margin-top:8px;align-items:center"><span class="reps" style="font-size:16px">${esc(e.r)}${/^\d/.test(e.r) && !/seg/.test(e.r) ? " repetições" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</div>
+    ${EXPLICA[e.m] ? `<p class="explica">${EXPLICA[e.m]}</p>` : ""}
+    <div class="acoes">${e.a ? `<a class="btn" href="#/aula/${cid}/${e.a}">▶ Assistir à aula deste exercício</a>` : ""}
+      ${prox ? `<button class="btn sec" id="prox"><span class="sub peq" style="display:block;font-weight:500">Próximo exercício</span>${esc(prox.n)} →</button>` : `<button class="btn sec" id="fim">Fechar</button>`}</div>`;
+  pararAnim = animar($("#palco", f), e.p, e.m);
+  $(".fechar", f).onclick = fecharFolha;
+  if ($("#prox", f)) $("#prox", f).onclick = () => abrirExercicio(cid, todos, i + 1);
+  if ($("#fim", f)) $("#fim", f).onclick = fecharFolha;
+  const link = $("a.btn", f); if (link) link.onclick = () => { if (pararAnim) pararAnim(); f.remove(); v.remove(); };
+}
+
+async function telaAulas(semTreino) {
+  await carregarDados(); navAtiva(semTreino ? "inicio" : "aulas");
+  const lib = dados.cursos.filter((c) => c.liberado);
+  const card = (c) => { const capa = c.capa ? `style="background-image:url('${esc(c.capa)}')"` : ""; const p = progresso(c);
+    return `<a class="curso" href="#/curso/${c.id}"><div class="capa" ${capa}></div><span class="selo on">${p}% assistido</span><div class="corpo"><h3>${esc(c.titulo)}</h3><div class="barra"><i style="width:${p}%"></i></div>${c.acessoAte ? `<p class="sub peq mt">Acesso até ${new Date(c.acessoAte).toLocaleDateString("pt-BR")}</p>` : ""}</div></a>`; };
+  tela.innerHTML = `<div class="ola"><h1>Suas aulas</h1><p>Todas as videoaulas e materiais dos seus cursos.</p></div>
+    ${lib.length ? `<div class="cursos mt">${lib.map(card).join("")}</div>` : `<div class="card sub mt">Você ainda não tem cursos liberados neste e-mail (${esc(dados.email)}). Se você comprou com outro e-mail, saia e entre com ele.</div>`}
+    ${outrosCursos()}${semTreino ? instalarDica() : ""}`;
+}
+async function telaPerfil() {
+  await carregarDados(); navAtiva("perfil");
+  tela.innerHTML = `<div class="ola"><h1>Perfil</h1><p>${esc(dados.email)}</p></div>
+    <div class="lista mt">${dados.admin ? `<a class="perfil-l" href="#/admin">⚙️ <span style="flex:1">Painel do administrador</span><span class="seta">›</span></a>` : ""}
+      <a class="perfil-l" href="${SITE}">🛒 <span style="flex:1">Conhecer outros treinos</span><span class="seta">›</span></a>
+      <button class="perfil-l" id="redef">🔑 <span style="flex:1">Trocar minha senha</span><span class="seta">›</span></button>
+      <button class="perfil-l" id="sair" style="color:#dc2626">↩ <span style="flex:1">Sair da conta</span></button></div>${instalarDica()}`;
+    $("#redef").onclick = async () => { try { await sendPasswordResetEmail(auth, dados.email, { url: location.origin + location.pathname }); aviso("Enviamos um link para " + dados.email); } catch (er) { aviso(traduz(er)); } };
+}
 async function telaCurso(id) {
-  await carregarDados();
+  await carregarDados(); navAtiva("aulas");
   const c = dados.cursos.find((x) => x.id === id);
-  if (!c || !c.liberado) return (location.hash = "#/inicio");
-  tela.innerHTML = `<a class="voltar" href="#/inicio">← Meus treinos</a><h1>${esc(c.titulo)}</h1><p class="sub">${esc(c.descricao)}</p>
-    ${c.modulos.map((m, i) => `<details class="modulo" ${i === 0 ? "open" : ""}><summary><span>${esc(m.titulo)}</span><span class="sub peq">${m.aulas.length} aulas</span></summary>
+  if (!c || !c.liberado) return (location.hash = "#/aulas");
+  tela.innerHTML = `<a class="voltar" href="#/aulas">‹ Aulas</a><h1>${esc(c.titulo)}</h1><p class="sub">${esc(c.descricao)}</p>
+    ${c.modulos.map((m, i) => `<details class="modulo" ${i === 0 ? "open" : ""}><summary><span>${esc(m.titulo)}</span><span class="sub peq">${m.aulas.length}</span></summary>
       ${m.aulas.map((a) => `<a class="aula ${dados.concluidas.includes(a.id) ? "feita" : ""}" href="#/aula/${c.id}/${a.id}"><span class="ic">${dados.concluidas.includes(a.id) ? "✓" : a.tipo === "pdf" ? "PDF" : "▶"}</span><span class="t">${esc(a.titulo)}</span><span class="d">${fmtDur(a.duracao)}</span></a>`).join("")}</details>`).join("")}`;
 }
 async function telaAula(cid, aid) {
-  await carregarDados();
+  await carregarDados(); navAtiva("aulas");
   const c = dados.cursos.find((x) => x.id === cid);
   if (!c || !c.liberado) return (location.hash = "#/inicio");
   const todas = c.modulos.flatMap((m) => m.aulas.map((a) => ({ ...a, modulo: m.titulo })));
   const i = todas.findIndex((a) => a.id === aid); const a = todas[i]; if (!a) return (location.hash = "#/curso/" + cid);
   const prox = todas[i + 1], ant = todas[i - 1];
   const feita = dados.concluidas.includes(a.id);
-  tela.innerHTML = `<a class="voltar" href="#/curso/${cid}">← ${esc(c.titulo)}</a><p class="sub peq">${esc(a.modulo)}</p><h2 class="mb">${esc(a.titulo)}</h2>
+  tela.innerHTML = `<button class="voltar" id="volta">‹ Voltar</button><p class="sub peq">${esc(a.modulo)}</p><h2 class="mb">${esc(a.titulo)}</h2>
     <div id="midia" class="${a.tipo === "pdf" ? "card centro" : "video"}"><div class="carregando" style="height:auto"><span></span></div></div>
     ${a.descricao ? `<p class="mt">${esc(a.descricao)}</p>` : ""}
-    <button class="btn ${feita ? "sec" : "verde"} mt" id="feito">${feita ? "✓ Concluída (desmarcar)" : "Marcar como concluída"}</button>
-    <div class="linha mt">${ant ? `<a class="btn sec" href="#/aula/${cid}/${ant.id}">← Anterior</a>` : "<span></span>"}${prox ? `<a class="btn sec" href="#/aula/${cid}/${prox.id}">Próxima →</a>` : "<span></span>"}</div>`;
+    <button class="btn ${feita ? "sec" : "verde"} mt" id="feito">${feita ? "✓ Assistida (desmarcar)" : "Marcar como assistida"}</button>
+    <div class="linha mt">${ant ? `<a class="btn sec" href="#/aula/${cid}/${ant.id}">‹ Anterior</a>` : "<span></span>"}${prox ? `<a class="btn sec" href="#/aula/${cid}/${prox.id}">Próxima ›</a>` : "<span></span>"}</div>`;
+  $("#volta").onclick = () => (history.length > 1 ? history.back() : (location.hash = "#/curso/" + cid));
   $("#feito").onclick = async () => {
     const novo = !dados.concluidas.includes(a.id);
     dados.concluidas = novo ? [...dados.concluidas, a.id] : dados.concluidas.filter((x) => x !== a.id);
     api("/api/progresso", { method: "POST", body: { aula: a.id, feito: novo } }).catch(() => {});
-    if (novo && prox) location.hash = `#/aula/${cid}/${prox.id}`; else telaAula(cid, aid);
+    telaAula(cid, aid);
   };
   try {
     const r = await api(`/api/arquivo/${cid}/${aid}`);
@@ -277,19 +410,23 @@ async function admVendas(el) {
 
 // ---------- rotas ----------
 async function rota() {
-  const h = location.hash.replace(/^#\/?/, ""); const [r, a, b] = h.split("/");
-  if (r === "bem-vindo") return telaBemVindo();
-  if (!usuario) return r === "redefinir" ? telaRedefinir() : telaEntrar();
-  $("#topo").hidden = false; carregando(); window.scrollTo(0, 0);
+  const h = location.hash.replace(/^#\/?/, ""); const [r, a, b, c] = h.split("/");
+  if ($(".folha")) { $(".folha").remove(); $(".veu")?.remove(); }
+  const publico = () => { $("#nav").hidden = true; document.body.classList.remove("com-nav"); };
+  if (r === "bem-vindo") { publico(); return telaBemVindo(); }
+  if (!usuario) { publico(); return r === "redefinir" ? telaRedefinir() : telaEntrar(); }
+  $("#topo").hidden = false; if (!dados) carregando(); window.scrollTo(0, 0);
   try {
+    if (r === "dia") return await telaDia(a, b, c);
+    if (r === "aulas") return await telaAulas();
+    if (r === "perfil") return await telaPerfil();
     if (r === "curso") return await telaCurso(a);
     if (r === "aula") return await telaAula(a, b);
-    if (r === "admin") return await telaAdmin(a);
-    if (r === "admin-curso") return await telaAdminCurso(a);
+    if (r === "admin") { publico(); return await telaAdmin(a); }
+    if (r === "admin-curso") { publico(); return await telaAdminCurso(a); }
     return await telaInicio();
   } catch (e) { tela.innerHTML = `<div class="card"><p class="erro">${esc(e.message)}</p><button class="btn mt" onclick="location.reload()">Tentar de novo</button></div>`; }
 }
-$("#sair").onclick = async () => { await signOut(auth); dados = null; location.hash = "#/entrar"; };
 window.addEventListener("hashchange", rota);
 let primeira = true;
 onAuthStateChanged(auth, (u) => {

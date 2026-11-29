@@ -33,14 +33,14 @@ const X = (o) => ({ ...EM_PE, ...o });
 
 const flexA = (() => { const r = retoDosPes([34, 200], -24); return { q: r.quadril, t: r.tronco, m: [[150, 204], [146, 204]], p: [[34, 200], [30, 200]], bm: 1, bp: -1, dedo: [[44, 206], [40, 206]] }; })();
 const flexB = (() => { const r = retoDosPes([34, 200], -11); return { ...flexA, q: r.quadril, t: r.tronco }; })();
-const austA = (() => { const r = retoDosPes([26, 200], -22); return { q: r.quadril, t: r.tronco, m: [[146, 96], [142, 96]], p: [[26, 200], [22, 200]], bm: 1, bp: -1, dedo: [[30, 186], [26, 186]], cab: 0 }; })();
-const austB = (() => { const r = retoDosPes([26, 200], -36); return { ...austA, q: r.quadril, t: r.tronco }; })();
+const austA = (() => { const r = retoDosPes([26, 200], -22); return { q: r.quadril, t: r.tronco, m: [[146, 96], [142, 96]], p: [[26, 200], [22, 200]], bm: 1, bp: -1, dedo: [[30, 186], [26, 186]], cab: 20 }; })();
+const austB = (() => { const r = retoDosPes([26, 200], -33); return { ...austA, q: r.quadril, t: r.tronco }; })();
 const prA = (() => { const r = retoDosPes([34, 200], -14); return { q: r.quadril, t: r.tronco, m: [[148, 204], [144, 204]], p: [[34, 200], [30, 200]], bm: 1, bp: -1, dedo: [[44, 206], [40, 206]], cotoveloNoChao: true }; })();
 
 export const POSES = {
   barra: {
-    eq: "barra", A: { q: [100, 136], t: -90, m: [[104, 30], [99, 30]], p: [[88, 206], [84, 204]], bm: -1, bp: -1 },
-    B: { q: [98, 112], t: -94, m: [[104, 30], [99, 30]], p: [[84, 184], [80, 182]], bm: -1, bp: -1, cab: -6 },
+    eq: "barra", A: { q: [102, 136], t: -88, m: [[112, 30], [107, 30]], p: [[90, 206], [86, 204]], bm: 1, bp: -1 },
+    B: { q: [92, 104], t: -98, m: [[112, 30], [107, 30]], p: [[80, 178], [76, 176]], bm: 1, bp: -1, cab: -10 },
   },
   australiana: { eq: "barraBaixa", A: austA, B: austB },
   flexao: { eq: "chao", A: flexA, B: flexB },
@@ -163,14 +163,15 @@ export function desenhar(chave, t = 0, cores = {}) {
   const po = interp(ex.A, ex.B, t);
   const s = esqueleto(po);
   const perto = cores.perto || "#1f2329", longe = cores.longe || "#aeb4bf", destaque = cores.destaque || perto;
-  let g = `<rect x="0" y="${CHAO}" width="200" height="3" rx="1.5" fill="#e3e6eb"/>` + (EQUIP[ex.eq] || "");
+  let g = `<rect x="-10" y="${CHAO}" width="220" height="3" rx="1.5" fill="${cores.chao || "#e3e6eb"}"/>` + (EQUIP[ex.eq] || "").replace(/#9aa1ad|#c3c8d0|#e3e6eb/g, (m) => cores.equip || m);
   // membros do lado de lá (claros), depois tronco/cabeça, depois membros do lado de cá (escuros)
   g += linha(s.pernas[1].slice(0, 3), longe, 12) + linha(s.pernas[1].slice(2), longe, 7);
   g += linha(s.bracos[1], longe, 10);
+  const borda = cores.borda || "#ffffff";
   g += linha([po.q, s.ombro], perto, 20);
   g += `<circle cx="${s.cab[0].toFixed(1)}" cy="${s.cab[1].toFixed(1)}" r="${L.cabeca}" fill="${perto}"/>`;
-  g += linha(s.pernas[0].slice(0, 3), perto, 13) + linha(s.pernas[0].slice(2), perto, 7);
-  g += linha(s.bracos[0], destaque, 10);
+  g += linha(s.pernas[0].slice(0, 3), borda, 17) + linha(s.pernas[0].slice(0, 3), perto, 13) + linha(s.pernas[0].slice(2), perto, 7);
+  g += linha(s.bracos[0], borda, 14) + linha(s.bracos[0], destaque, 10);
   return g;
 }
 
@@ -182,14 +183,20 @@ export function curva(modo, f) {
   return f < 0.45 ? e(f / 0.45) : f < 0.55 ? 1 : f < 0.95 ? 1 - e((f - 0.55) / 0.4) : 0;
 }
 export function svgEstatico(chave, modo = "rep") {
-  return `<svg viewBox="-10 10 220 205" xmlns="http://www.w3.org/2000/svg">${desenhar(chave, modo === "iso" ? 1 : 0.55)}</svg>`;
+  const ex = POSES[chave] || POSES.agachamento, t = modo === "iso" ? 1 : 0.6;
+  const s = esqueleto(interp(ex.A, ex.B, t));
+  const pts = [s.cab, s.ombro, ...s.bracos.flat(), ...s.pernas.flat()];
+  let x0 = Math.min(...pts.map((p) => p[0])) - 16, x1 = Math.max(...pts.map((p) => p[0])) + 16;
+  let y0 = Math.min(...pts.map((p) => p[1])) - 16, y1 = Math.max(...pts.map((p) => p[1])) + 12;
+  const lado = Math.max(x1 - x0, y1 - y0), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  return `<svg viewBox="${(cx - lado / 2).toFixed(0)} ${(cy - lado / 2).toFixed(0)} ${lado.toFixed(0)} ${lado.toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${desenhar(chave, t, { borda: "#f4f5f7" })}</svg>`;
 }
 const vivos = new Set();
-export function animar(el, chave, modo = "rep", dur) {
-  const d = dur || (modo === "neg" ? 4200 : modo === "iso" ? 3600 : 2400);
+export function animar(el, chave, modo = "rep", dur, cores) {
+  const d = dur || (modo === "neg" ? 4200 : modo === "iso" ? 3600 : modo === "lento" ? 4400 : 2400);
   el.innerHTML = `<svg viewBox="-10 10 220 205" xmlns="http://www.w3.org/2000/svg"></svg>`;
   const svg = el.firstChild; const ini = performance.now();
-  const item = { el, passo: (agora) => { svg.innerHTML = desenhar(chave, curva(modo, ((agora - ini) % d) / d)); } };
+  const item = { el, passo: (agora) => { svg.innerHTML = desenhar(chave, curva(modo, ((agora - ini) % d) / d), cores); } };
   vivos.add(item); if (vivos.size === 1) requestAnimationFrame(loop);
   return () => vivos.delete(item);
 }
