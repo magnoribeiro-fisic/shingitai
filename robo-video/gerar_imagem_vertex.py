@@ -57,7 +57,16 @@ for k in range(n):
         else: continue
         break
 print("imagens:", feitas, "| modelo:", usado, flush=True)
-if not feitas: sys.exit("nenhuma imagem gerada")
+if not feitas:
+    for ver in ("v1beta1",):
+        pt = None; nomes = []
+        while True:
+            r = requests.get(f"https://aiplatform.googleapis.com/{ver}/publishers/google/models", headers={**HG, "x-goog-user-project": P}, params={"pageSize": 300, **({"pageToken": pt} if pt else {})}, timeout=60)
+            if not r.ok: print("listar falhou", r.status_code, r.text[:200]); break
+            j = r.json(); nomes += [m["name"].split("/")[-1] for m in j.get("publisherModels", [])]; pt = j.get("nextPageToken")
+            if not pt: break
+        print("modelos com image/gemini-3:", sorted(x for x in nomes if "image" in x or "gemini-3" in x or "imagen" in x))
+    sys.exit("nenhuma imagem gerada")
 
 open("pub.pem", "w").write(os.environ["CHAVE_PUBLICA"].replace("\\n", "\n"))
 open("chave.txt", "w").write(os.urandom(32).hex())
