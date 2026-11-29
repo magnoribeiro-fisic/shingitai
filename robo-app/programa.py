@@ -57,7 +57,7 @@ if ACAO == "ver":
                 a2 = next(x for mm in rel[cid]["modulos"] for x in mm["aulas"] if x["id"] == a["id"])
                 a2["texto"] = open(str(dst) + ".txt").read() if os.path.exists(str(dst) + ".txt") else ""
     json.dump(rel, open("tmp/rel.json", "w"), ensure_ascii=False, indent=1)
-    sh("openssl", "rand", "-hex", "32", "-out", "tmp/k.txt")
+    sh("openssl", "rand", "-hex", "-out", "tmp/k.txt", "32")
     sh("openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-salt", "-in", "tmp/rel.json", "-out", "saida/rel.enc", "-pass", "file:tmp/k.txt")
     open("tmp/pub.pem", "w").write(os.environ["CHAVE_PUBLICA"])
     sh("openssl", "pkeyutl", "-encrypt", "-pubin", "-inkey", "tmp/pub.pem", "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256", "-in", "tmp/k.txt", "-out", "saida/chave.enc")
