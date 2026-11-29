@@ -26,6 +26,5 @@ def teste(nome, extra):
         print("TESTE", nome, "OK | metodos:", j.get("payment_method_types"), "| parcelas:", json.dumps(j.get("payment_method_options", {}))[:200]); S("POST", f"checkout/sessions/{j['id']}/expire")
     else: print("TESTE", nome, "ERRO:", j.get("error", {}).get("message"))
 teste("padrao", {})
-teste("pix", {"payment_method_types[0]": "card", "payment_method_types[1]": "pix"})
 teste("parcelas", {"payment_method_options[card][installments][enabled]": "true"})
-teste("pix+parcelas", {"payment_method_types[0]": "card", "payment_method_types[1]": "pix", "payment_method_options[card][installments][enabled]": "true"})
+teste("sem link + parcelas (igual ao servidor)", {"excluded_payment_method_types[0]": "link", "customer_creation": "always", "payment_method_options[card][installments][enabled]": "true", "allow_promotion_codes": "true"})
