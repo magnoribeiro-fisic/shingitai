@@ -15,6 +15,11 @@ for c in S("GET", "payment_method_configurations", params={"limit": 10}).json().
     for k in ["card", "pix", "boleto", "link", "apple_pay", "google_pay"]:
         v = c.get(k)
         if v: print("   ", k, "disponivel:", v.get("available"), "| preferencia:", v.get("display_preference", {}).get("value"), "| efetiva:", v.get("display_preference", {}).get("preference"))
+if os.environ.get("DESLIGAR_LINK") == "1":
+    for c in S("GET", "payment_method_configurations", params={"limit": 10}).json().get("data", []):
+        if c.get("is_default"):
+            r = S("POST", f"payment_method_configurations/{c['id']}", data={"link[display_preference][preference]": "off"})
+            print("desligar Link:", r.status_code, r.json().get("link", {}).get("display_preference") if r.ok else r.json().get("error", {}).get("message"))
 pr = None
 for o in ["nutricao"]:
     r = requests.get(f"https://firestore.googleapis.com/v1/projects/{P}/databases/(default)/documents/app_ofertas/{o}", headers={"Authorization": "Bearer " + cred.token}).json()
@@ -27,4 +32,4 @@ def teste(nome, extra):
     else: print("TESTE", nome, "ERRO:", j.get("error", {}).get("message"))
 teste("padrao", {})
 teste("parcelas", {"payment_method_options[card][installments][enabled]": "true"})
-teste("sem link + parcelas (igual ao servidor)", {"excluded_payment_method_types[0]": "link", "customer_creation": "always", "payment_method_options[card][installments][enabled]": "true", "allow_promotion_codes": "true"})
+teste("igual ao servidor", {"customer_creation": "always", "payment_method_options[card][installments][enabled]": "true", "allow_promotion_codes": "true"})

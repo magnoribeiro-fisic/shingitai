@@ -271,7 +271,6 @@ app.get("/comprar/:oferta", async (req, res) => {
       cancel_url: oferta.paginaVenda || SITE_URL,
       metadata: { oferta: oferta.id },
       allow_promotion_codes: true,
-      excluded_payment_method_types: ["link"], // a Link escondia o Pix e o parcelamento atrás do cartão salvo
       custom_text: { submit: { message: "Acesso liberado na hora no app Shin Gi Tai. Garantia de 7 dias." } },
     };
     if (!recorrente) {

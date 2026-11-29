@@ -79,6 +79,7 @@ jobs:
         if: inputs.acao == 'stripe'
         env:
           GCP_PROJECT: ${{ env.GCP_PROJECT }}
+          DESLIGAR_LINK: '1'
         run: python robo-app/stripe-diag.py
 
       - name: Testar servidor e criar admin
