@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex'
+        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex | emails'
         required: true
         default: publicar
       pastas:
@@ -68,6 +68,12 @@ jobs:
       - name: Migrar robos para o Vertex AI
         if: inputs.acao == 'vertex'
         run: bash robo-app/migrar-vertex.sh
+
+      - name: Personalizar e-mail de acesso
+        if: inputs.acao == 'emails'
+        env:
+          GCP_PROJECT: ${{ env.GCP_PROJECT }}
+        run: python robo-app/emails.py
 
       - name: Testar servidor e criar admin
         if: inputs.acao == 'testar'

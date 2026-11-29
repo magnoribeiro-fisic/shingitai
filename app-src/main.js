@@ -1,11 +1,12 @@
 // App do aluno Shin Gi Tai — login (e-mail + senha), cursos, aulas e painel do administrador.
 import { initializeApp } from "firebase/app";
 import { animar, svgEstatico } from "./bonecos.js";
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, setPersistence, browserLocalPersistence } from "firebase/auth";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, signOut, setPersistence, browserLocalPersistence } from "firebase/auth";
 
 const FIREBASE = { apiKey: "__API_KEY__", authDomain: "project-ca1348c0-fd1f-46bf-b8c.firebaseapp.com", projectId: "project-ca1348c0-fd1f-46bf-b8c", appId: "1:348938527666:web:f29693cb3c5c71b947faab" };
 const API = "https://app-cursos-348938527666.us-central1.run.app";
 const SITE = "https://magnoribeiro-fisic.github.io/shingitai/";
+const WHATS = "https://wa.me/5561991840814";
 const fb = initializeApp(FIREBASE);
 const auth = getAuth(fb);
 auth.languageCode = "pt";
@@ -44,6 +45,7 @@ function telaEntrar(msg = "") {
       <button class="btn">Entrar</button>
       <p class="centro mt"><button type="button" class="link" id="esqueci">Primeiro acesso ou esqueci minha senha</button></p>
     </form>
+    <p class="centro sub mt"><a href="#/corrigir">Paguei e não recebi o acesso / digitei o e-mail errado</a></p>
     <p class="centro sub mt2">Ainda não é aluno? <a href="${SITE}">Conheça os treinos</a></p>
   </div>`;
   $("#f").onsubmit = async (e) => {
@@ -79,9 +81,11 @@ async function telaBemVindo() {
     <form class="card" id="f"><h2>Pagamento aprovado! 🎉</h2>
       <p class="sub mb">Agora crie a senha que você vai usar para entrar no app.</p>
       <label class="campo"><span>Seu e-mail de acesso</span><input type="email" value="${esc(info.email)}" disabled></label>
+      ${info.podeCorrigir ? `<p class="peq" style="margin:-6px 0 14px">Digitou errado? <button type="button" class="link" id="corr" style="color:var(--vermelho)">Corrigir meu e-mail agora</button></p>` : ""}
       <label class="campo"><span>Crie uma senha (mínimo 8 caracteres)</span><input type="password" name="s1" minlength="8" autocomplete="new-password" required></label>
       <label class="campo"><span>Repita a senha</span><input type="password" name="s2" minlength="8" autocomplete="new-password" required></label>
       <div class="erro" id="err"></div><button class="btn">Criar senha e entrar</button></form></div>`;
+  if ($("#corr")) $("#corr").onclick = () => telaCorrigirSessao(s, info.email);
   $("#f").onsubmit = async (e) => {
     e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector(".btn");
     if (f.get("s1") !== f.get("s2")) return ($("#err").textContent = "As senhas não são iguais.");
@@ -90,6 +94,79 @@ async function telaBemVindo() {
       await api("/api/primeiro-acesso", { method: "POST", body: { s, senha: f.get("s1") } });
       history.replaceState(null, "", location.pathname + "#/inicio");
       await signInWithEmailAndPassword(auth, info.email, f.get("s1"));
+    } catch (er) { $("#err").textContent = traduz(er); b.disabled = false; }
+  };
+}
+
+
+// ---------- correção de e-mail ----------
+const avisoTipo = (e) => { const d = (e.split("@")[1] || "").toLowerCase(); const certo = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmai.com": "hotmail.com", "outlok.com": "outlook.com", "yaho.com": "yahoo.com", "icloud.con": "icloud.com" }[d]; return certo ? `Você quis dizer <b>${esc(e.split("@")[0])}@${certo}</b>?` : ""; };
+function campoEmailDuplo() {
+  return `<label class="campo"><span>E-mail certo (onde você quer receber o acesso)</span><input type="email" name="n1" autocomplete="email" required></label><p class="peq erro" id="tipo" style="margin-top:-8px"></p>
+    <label class="campo"><span>Repita o e-mail certo</span><input type="email" name="n2" autocomplete="off" required></label>`;
+}
+function ligaEmailDuplo(form) { const i = form.querySelector("[name=n1]"); i.oninput = () => ($("#tipo").innerHTML = avisoTipo(i.value.trim())); }
+function resultadoCorrecao(r) {
+  if (r.analise) return `<div class="caixa card centro"><h2>Pedido recebido</h2><p class="sub mt">Encontramos sua compra (feita com <b>${esc(r.emailCompra)}</b>). Por segurança, esse caso precisa ser conferido pela nossa equipe antes de mudar o acesso.</p><a class="btn mt2" href="${WHATS}?text=${encodeURIComponent("Olá! Pedi a correção do e-mail da minha compra no app.")}">Falar no WhatsApp</a><a class="btn sec mt" href="#/entrar">Voltar para o login</a></div>`;
+  if (r.mesmo) return `<div class="caixa card centro"><h2>Esse já é o e-mail da compra</h2><p class="sub mt">O acesso já está em <b>${esc(r.emailCompra)}</b>. Entre por "Primeiro acesso ou esqueci minha senha" para receber o link.</p><a class="btn mt2" href="#/redefinir">Receber o link</a></div>`;
+  return `<div class="caixa card centro"><h2>Pronto! ✅</h2><p class="sub mt">A compra feita com <b>${esc(r.emailCompra)}</b> agora está no e-mail <b>${esc(r.novoEmail)}</b>. Enviamos para ele um link para você criar sua senha (olhe também o spam).</p><a class="btn mt2" href="#/entrar">Ir para o login</a></div>`;
+}
+function telaCorrigirSessao(s, emailAtual) {
+  tela.innerHTML = `<div class="caixa"><button class="voltar" onclick="location.reload()">‹ Voltar</button>
+    <form class="card" id="f"><h2>Corrigir meu e-mail</h2><p class="sub mb">A compra foi feita com <b>${esc(emailAtual)}</b>. Digite o e-mail certo: o acesso passa para ele e sai do e-mail errado.</p>
+      ${campoEmailDuplo()}<div class="erro" id="err"></div><button class="btn">Corrigir e receber o acesso</button></form></div>`;
+  ligaEmailDuplo($("#f"));
+  $("#f").onsubmit = async (e) => {
+    e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector(".btn");
+    if (f.get("n1").trim().toLowerCase() !== f.get("n2").trim().toLowerCase()) return ($("#err").textContent = "Os e-mails não são iguais.");
+    b.disabled = true;
+    try { const r = await api("/api/corrigir-email", { method: "POST", body: { s, novoEmail: f.get("n1") } }); tela.innerHTML = resultadoCorrecao({ ...r, novoEmail: f.get("n1").trim().toLowerCase() }); }
+    catch (er) { $("#err").textContent = er.message; b.disabled = false; }
+  };
+}
+async function telaCorrigir() {
+  $("#topo").hidden = true;
+  let ofertas = []; try { ofertas = await api("/api/ofertas"); } catch {}
+  tela.innerHTML = `<div class="caixa" style="margin-top:3vh"><a class="voltar" href="#/entrar">‹ Voltar</a>
+    <form class="card" id="f"><h2>Paguei e não recebi o acesso</h2>
+      <p class="sub mb">Quase sempre é o e-mail digitado errado na compra. Confirme os dados do pagamento e diga o e-mail certo.</p>
+      <label class="campo"><span>O que você comprou?</span><select name="oferta" required><option value="">Escolha</option>${ofertas.map((o) => `<option value="${esc(o.id)}">${esc(o.nome)}</option>`).join("")}</select></label>
+      <label class="campo"><span>Dia da compra</span><input type="date" name="data" required max="${new Date().toISOString().slice(0, 10)}"></label>
+      <label class="campo"><span>4 últimos números do cartão</span><input name="final" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000" required></label>
+      <p class="peq sub" style="margin:-8px 0 14px">Pagou com Apple Pay ou Google Pay? Pode usar os 4 números que aparecem na Carteira do celular.</p>
+      ${campoEmailDuplo()}
+      <label class="campo"><span>Seu WhatsApp (se precisarmos falar com você)</span><input name="whatsapp" inputmode="tel" placeholder="(00) 00000-0000"></label>
+      <div class="erro" id="err"></div><button class="btn">Procurar minha compra</button></form>
+    <p class="centro sub mt">Não conseguiu? <a href="${WHATS}">Chame no WhatsApp</a></p></div>`;
+  ligaEmailDuplo($("#f"));
+  $("#f").onsubmit = async (e) => {
+    e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector(".btn");
+    if (f.get("n1").trim().toLowerCase() !== f.get("n2").trim().toLowerCase()) return ($("#err").textContent = "Os e-mails não são iguais.");
+    b.disabled = true; b.textContent = "Procurando…";
+    try { const r = await api("/api/corrigir-email", { method: "POST", body: { oferta: f.get("oferta"), data: f.get("data"), final: f.get("final"), novoEmail: f.get("n1"), whatsapp: f.get("whatsapp") } }); tela.innerHTML = resultadoCorrecao({ ...r, novoEmail: f.get("n1").trim().toLowerCase() }); }
+    catch (er) { $("#err").textContent = er.message; b.disabled = false; b.textContent = "Procurar minha compra"; }
+  };
+}
+// Link do e-mail (boas-vindas / esqueci a senha) abre aqui: cria a senha e já entra
+async function telaCriarSenha(codigo) {
+  $("#topo").hidden = true; carregando();
+  let email;
+  try { email = await verifyPasswordResetCode(auth, codigo); }
+  catch { history.replaceState(null, "", location.pathname + "#/redefinir"); tela.innerHTML = `<div class="caixa card centro"><h2>Link expirado</h2><p class="sub mt">Por segurança, o link do e-mail vale por 1 hora e só pode ser usado uma vez. Peça um novo:</p><a class="btn mt2" href="#/redefinir">Receber novo link</a></div>`; return; }
+  tela.innerHTML = `<div class="caixa"><div class="logo"><div class="marca-k">SHIN GI TAI</div><div class="sub">Área do aluno</div></div>
+    <form class="card" id="f"><h2>Bem-vindo(a)! 💪</h2><p class="sub mb">Crie a senha que você vai usar para entrar no app.</p>
+      <label class="campo"><span>Seu e-mail de acesso</span><input type="email" value="${esc(email)}" disabled></label>
+      <label class="campo"><span>Crie uma senha (mínimo 8 caracteres)</span><input type="password" name="s1" minlength="8" autocomplete="new-password" required></label>
+      <label class="campo"><span>Repita a senha</span><input type="password" name="s2" minlength="8" autocomplete="new-password" required></label>
+      <div class="erro" id="err"></div><button class="btn">Criar senha e entrar</button></form></div>`;
+  $("#f").onsubmit = async (e) => {
+    e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector(".btn");
+    if (f.get("s1") !== f.get("s2")) return ($("#err").textContent = "As senhas não são iguais.");
+    b.disabled = true;
+    try {
+      await confirmPasswordReset(auth, codigo, f.get("s1"));
+      history.replaceState(null, "", location.pathname + "#/inicio");
+      await signInWithEmailAndPassword(auth, email, f.get("s1"));
     } catch (er) { $("#err").textContent = traduz(er); b.disabled = false; }
   };
 }
@@ -295,7 +372,7 @@ const novoId = (p) => p + "-" + Math.random().toString(36).slice(2, 8);
 async function telaAdmin(sub) {
   await carregarDados(); if (!dados.admin) return (location.hash = "#/inicio");
   aba = sub || aba;
-  tela.innerHTML = `<h1>Painel</h1><div class="abas">${["cursos", "ofertas", "alunos", "vendas"].map((x) => `<button data-a="${x}" class="${x === aba ? "on" : ""}">${x[0].toUpperCase() + x.slice(1)}</button>`).join("")}</div><div id="adm"><div class="carregando"><span></span></div></div>`;
+  tela.innerHTML = `<a class="voltar" href="#/perfil">‹ Voltar ao app</a><h1>Painel</h1><div class="abas">${[["cursos", "Cursos"], ["ofertas", "Ofertas"], ["alunos", "Alunos"], ["correcoes", "Correções de e-mail"], ["vendas", "Vendas"]].map(([x, n]) => `<button data-a="${x}" class="${x === aba ? "on" : ""}">${n}</button>`).join("")}</div><div id="adm"><div class="carregando"><span></span></div></div>`;
   tela.querySelectorAll(".abas button").forEach((b) => (b.onclick = () => (location.hash = "#/admin/" + b.dataset.a)));
   const el = $("#adm");
   try {
@@ -304,6 +381,7 @@ async function telaAdmin(sub) {
     if (aba === "ofertas") return admOfertas(el);
     if (aba === "alunos") return admAlunos(el);
     if (aba === "vendas") return admVendas(el);
+    if (aba === "correcoes") return admCorrecoes(el);
   } catch (e) { el.innerHTML = `<p class="erro">${esc(e.message)}</p>`; }
 }
 function admCursos(el) {
@@ -382,9 +460,16 @@ async function admAlunos(el, q = "") {
     <form id="lib" class="card mt"><h3>Liberar ou tirar acesso</h3><input name="email" type="email" placeholder="e-mail do aluno" required class="mt">
       <div class="mt">${cursos.map((c) => `<label class="tag" style="padding:6px 10px"><input type="checkbox" name="c" value="${c.id}" style="width:auto"> ${esc(c.titulo)}</label>`).join("")}</div>
       <div class="linha mt"><button class="btn peq verde" data-ac="liberar">Liberar</button><button class="btn peq sec" data-ac="revogar">Tirar acesso</button></div></form>
+    <form id="troca" class="card mt"><h3>Trocar e-mail de um aluno</h3><p class="sub peq mb">Use quando você já conferiu o comprovante no WhatsApp. Todas as compras do e-mail antigo passam para o novo (o antigo perde o acesso) e o novo recebe o link.</p>
+      <div class="linha"><input name="de" type="email" placeholder="e-mail errado" required><input name="para" type="email" placeholder="e-mail certo" required></div><button class="btn peq mt">Trocar e-mail</button></form>
+    <form id="reenv" class="card mt"><h3>Reenviar e-mail de acesso</h3><div class="linha"><input name="email" type="email" placeholder="e-mail do aluno" required><button class="btn peq" style="flex:0">Reenviar</button></div></form>
     <div class="card mt"><h3>Importar alunos da Hotmart</h3><p class="sub peq mb">Na Hotmart: Vendas → exportar (CSV). Escolha o curso e envie o arquivo.</p><select id="imc">${cursos.map((c) => `<option value="${c.id}">${esc(c.titulo)}</option>`).join("")}</select><input type="file" id="imf" accept=".csv,text/csv" class="mt"></div>
     <table class="mt"><tr><th>Aluno</th><th>Acessos</th></tr>${lista.map((a) => `<tr><td>${esc(a.email)}<br><span class="sub peq">${esc(a.nome)} ${a.senhaDefinida ? "" : "· sem senha ainda"}</span></td><td>${Object.entries(a.acessos).map(([k, v]) => `<span class="tag ${v.valido ? "ok" : "no"}">${k}${v.ate ? " até " + new Date(v.ate).toLocaleDateString("pt-BR") : ""}</span>`).join("")}</td></tr>`).join("")}</table>`;
   $("#busca").onsubmit = (e) => { e.preventDefault(); admAlunos(el, new FormData(e.target).get("q")); };
+  $("#troca").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); if (!confirm(`Passar as compras de ${f.get("de")} para ${f.get("para")}?`)) return;
+    try { const r = await api("/api/admin/trocar-email", { method: "POST", body: { de: f.get("de"), para: f.get("para") } }); aviso(`${r.compras} compra(s) transferida(s) e link enviado.`); admAlunos(el, f.get("para")); } catch (er) { aviso(er.message); } };
+  $("#reenv").onsubmit = async (e) => { e.preventDefault(); const em = new FormData(e.target).get("email");
+    try { const r = await api("/api/admin/reenviar-acesso", { method: "POST", body: { email: em } }); aviso(r.ok ? "E-mail enviado para " + em : "Não foi possível enviar."); } catch (er) { aviso(er.message); } };
   $("#lib").onsubmit = (e) => e.preventDefault();
   $("#lib").querySelectorAll("[data-ac]").forEach((b) => (b.onclick = async () => {
     const f = new FormData($("#lib")); const cs = f.getAll("c"); if (!f.get("email") || !cs.length) return aviso("Informe o e-mail e marque os cursos.");
@@ -402,6 +487,21 @@ async function admAlunos(el, q = "") {
     try { const r = await api("/api/admin/importar", { method: "POST", body: { linhas: reg } }); aviso(`${r.ok} alunos liberados${r.erros.length ? `, ${r.erros.length} com erro` : ""}.`, 6000); admAlunos(el); } catch (er) { aviso(er.message); }
   };
 }
+async function admCorrecoes(el) {
+  const l = await api("/api/admin/correcoes");
+  const dt = (m) => (m ? new Date(m).toLocaleString("pt-BR") : "—");
+  const pend = l.filter((c) => c.status === "pendente"), resto = l.filter((c) => c.status !== "pendente");
+  el.innerHTML = `<div class="card"><h3>Como funciona</h3><p class="sub peq mt">O aluno corrige sozinho quando prova que é o pagador (página da compra aberta ou curso + dia + 4 números do cartão) <b>e</b> a conta do e-mail errado nunca foi usada. O acesso é <b>transferido</b>: o e-mail antigo perde. Se a conta antiga já entrou no app, se a compra já foi corrigida antes ou tem mais de 30 dias, o pedido cai aqui para você decidir. Na dúvida, peça o comprovante no WhatsApp.</p></div>
+    <h3 class="mt2">Aguardando você (${pend.length})</h3>
+    ${pend.map((c) => `<div class="card mt"><p><b>${esc(c.de)}</b> → <b>${esc(c.para)}</b></p><p class="sub peq mt">${esc(c.oferta)} · ${c.valor ? brl(c.valor) : ""} · compra em ${dt(c.compraEm)} · pedido em ${dt(c.criadoEm)}</p>
+      <p class="peq mt">⚠️ ${c.motivos.map(esc).join("; ")}</p><p class="sub peq">Conta antiga: último login ${c.antiga?.ultimoLogin ? esc(c.antiga.ultimoLogin) : "nunca"}${c.whatsapp ? " · WhatsApp informado: " + esc(c.whatsapp) : ""}</p>
+      <div class="linha mt"><button class="btn peq verde" data-ok="${c.id}">Aprovar e transferir</button><button class="btn peq sec" data-no="${c.id}">Recusar</button></div></div>`).join("") || `<p class="sub">Nenhum pedido pendente.</p>`}
+    <h3 class="mt2">Histórico</h3><table class="mt"><tr><th>Quando</th><th>De → para</th><th>Situação</th></tr>${resto.map((c) => `<tr><td class="peq">${dt(c.criadoEm)}</td><td class="peq">${esc(c.de)} → ${esc(c.para)}</td><td class="peq">${esc(c.status)}</td></tr>`).join("")}</table>`;
+  el.querySelectorAll("[data-ok],[data-no]").forEach((b) => (b.onclick = async () => {
+    const ok = !!b.dataset.ok; if (ok && !confirm("Transferir o acesso para o novo e-mail? O e-mail antigo perde o acesso dessa compra.")) return;
+    try { await api("/api/admin/correcoes/" + (b.dataset.ok || b.dataset.no), { method: "POST", body: { acao: ok ? "aprovar" : "recusar" } }); aviso(ok ? "Transferido e link enviado!" : "Recusado."); admCorrecoes(el); } catch (er) { aviso(er.message); }
+  }));
+}
 async function admVendas(el) {
   const v = await api("/api/admin/vendas");
   const total = v.filter((x) => x.status === "pago").reduce((s, x) => s + (x.valor || 0), 0);
@@ -413,7 +513,13 @@ async function rota() {
   const h = location.hash.replace(/^#\/?/, ""); const [r, a, b, c] = h.split("/");
   if ($(".folha")) { $(".folha").remove(); $(".veu")?.remove(); }
   const publico = () => { $("#nav").hidden = true; document.body.classList.remove("com-nav"); };
+  const qs = new URLSearchParams(location.search);
+  if (qs.get("mode") && qs.get("oobCode")) {
+    if (qs.get("mode") === "resetPassword") { publico(); return telaCriarSenha(qs.get("oobCode")); }
+    location.href = "https://project-ca1348c0-fd1f-46bf-b8c.firebaseapp.com/__/auth/action" + location.search; return;
+  }
   if (r === "bem-vindo") { publico(); return telaBemVindo(); }
+  if (r === "corrigir") { publico(); return telaCorrigir(); }
   if (!usuario) { publico(); return r === "redefinir" ? telaRedefinir() : telaEntrar(); }
   $("#topo").hidden = false; if (!dados) carregando(); window.scrollTo(0, 0);
   try {
@@ -431,7 +537,8 @@ window.addEventListener("hashchange", rota);
 let primeira = true;
 onAuthStateChanged(auth, (u) => {
   usuario = u; dados = null;
-  if (u && /entrar|bem-vindo|redefinir/.test(location.hash)) { history.replaceState(null, "", location.pathname + "#/inicio"); }
+  if (u && /entrar|bem-vindo|redefinir|corrigir/.test(location.hash) && !/oobCode/.test(location.search)) { history.replaceState(null, "", location.pathname + "#/inicio"); }
+  if (u && /oobCode/.test(location.search) && /inicio/.test(location.hash)) history.replaceState(null, "", location.pathname + "#/inicio");
   if (primeira || true) rota(); primeira = false;
 });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

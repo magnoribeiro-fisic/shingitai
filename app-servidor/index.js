@@ -96,6 +96,45 @@ async function revogarPorRef(ref, motivo) {
   await p.ref.update({ status: motivo, atualizadoEm: FieldValue.serverTimestamp() });
   return true;
 }
+// ---------- e-mail de acesso (modelo do Firebase personalizado: boas-vindas + criar senha) ----------
+const CHAVE_WEB = process.env.FIREBASE_WEB_KEY || "AIzaSyBiXhfxYwNeTIHuiklmptUSPSGt3HLfRTA"; // chave web pública (a mesma do app)
+async function enviarLinkAcesso(email) {
+  try {
+    const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${CHAVE_WEB}`, {
+      method: "POST", headers: { "Content-Type": "application/json", Referer: APP_URL, "X-Firebase-Locale": "pt-BR" },
+      body: JSON.stringify({ requestType: "PASSWORD_RESET", email: normEmail(email), continueUrl: APP_URL }),
+    });
+    if (!r.ok) console.error("e-mail de acesso falhou", r.status, (await r.text()).slice(0, 300));
+    return r.ok;
+  } catch (e) { console.error("e-mail de acesso falhou", e.message); return false; }
+}
+const mascara = (e) => { const [u, d] = String(e).split("@"); return (u.length <= 2 ? u[0] + "*" : u.slice(0, 2) + "*".repeat(Math.min(6, u.length - 2))) + "@" + d; };
+// A conta do e-mail antigo já foi usada? (entrou, criou senha ou assistiu aula) — então o e-mail existe e é de alguém
+async function contaUsada(uid) {
+  const a = (await db.doc(`app_alunos/${uid}`).get()).data() || {};
+  let u = null; try { u = await auth.getUser(uid); } catch {}
+  return !!(a.senhaDefinida || (a.concluidas || []).length || u?.metadata?.lastSignInTime);
+}
+// Passa o acesso de uma compra para outro e-mail (o e-mail antigo PERDE o acesso dessa compra — nunca duplica)
+async function transferirPagamento(ref, novoEmail, motivo, quem) {
+  novoEmail = normEmail(novoEmail);
+  const pRef = db.doc(`app_pagamentos/${ref}`); const p = (await pRef.get()).data();
+  if (!p || p.status !== "pago") throw new Error("Compra não está ativa.");
+  if (p.email === novoEmail) throw new Error("Esse já é o e-mail da compra.");
+  const antigoRef = db.doc(`app_alunos/${p.uid}`); const antigo = (await antigoRef.get()).data() || {};
+  let ate = null; const tirar = {};
+  for (const c of p.cursos) {
+    const a = antigo.acessos?.[c];
+    if (a && (a.ref === ref || !a.ref)) { if (a.ate) ate = a.ate.toMillis(); tirar[`acessos.${c}.status`] = "transferido"; tirar[`acessos.${c}.transferidoPara`] = novoEmail; }
+  }
+  if (Object.keys(tirar).length) await antigoRef.update(tirar);
+  const user = await liberar({ email: novoEmail, nome: antigo.nome, telefone: antigo.telefone, cursos: p.cursos, ate, origem: "stripe", ofertaId: p.oferta, ref });
+  await pRef.update({ uid: user.uid, email: novoEmail, emailOriginal: p.emailOriginal || p.email, correcoes: FieldValue.increment(1),
+    historicoEmails: FieldValue.arrayUnion({ de: p.email, para: novoEmail, quando: Timestamp.now(), motivo, quem }) });
+  const novo = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
+  if (!novo.senhaDefinida) await enviarLinkAcesso(novoEmail);
+  return { de: p.email, para: novoEmail };
+}
 async function ofertaPorId(id) {
   const d = await db.doc(`app_ofertas/${id}`).get();
   return d.exists ? { id: d.id, ...d.data() } : null;
@@ -153,6 +192,8 @@ async function tratarEvento(ev) {
       status: "pago", uid: user.uid, email: normEmail(email), oferta: oferta.id, cursos: oferta.cursos,
       valor: o.amount_total, moeda: o.currency, sessao: o.id, modo: o.mode, criadoEm: FieldValue.serverTimestamp(),
     }, { merge: true });
+    const aluno = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
+    if (!aluno.senhaDefinida) await enviarLinkAcesso(email); // boas-vindas com o link para criar a senha
     return;
   }
   if (ev.type === "charge.refunded") return revogarPorRef(o.payment_intent, "reembolsado");
@@ -223,20 +264,25 @@ async function sessaoPaga(id) {
   if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") return { pendente: true, email: s.customer_details?.email };
   return { email: normEmail(s.customer_details?.email || s.customer_email), sessao: s };
 }
+async function compraDaSessao(r) {
+  const ref = r.sessao.payment_intent || r.sessao.subscription;
+  for (let i = 0; i < 8; i++) { // o webhook pode chegar alguns segundos depois
+    const p = await db.doc(`app_pagamentos/${ref}`).get();
+    if (p.exists) return { ref, ...p.data() };
+    await new Promise((ok) => setTimeout(ok, 1500));
+  }
+  return null;
+}
 app.get("/api/primeiro-acesso", async (req, res) => {
   try {
     const r = await sessaoPaga(req.query.s);
     if (!r) return res.status(404).json({ erro: "Compra não encontrada." });
     if (r.pendente) return res.json({ pendente: true });
-    const ref = r.sessao.payment_intent || r.sessao.subscription;
-    let aluno = null;
-    for (let i = 0; i < 8; i++) { // o webhook pode chegar alguns segundos depois
-      const p = await db.doc(`app_pagamentos/${ref}`).get();
-      if (p.exists) { aluno = (await db.doc(`app_alunos/${p.data().uid}`).get()).data(); break; }
-      await new Promise((ok) => setTimeout(ok, 1500));
-    }
-    if (!aluno) return res.json({ processando: true, email: r.email });
-    res.json({ email: r.email, precisaSenha: !aluno.senhaDefinida });
+    const p = await compraDaSessao(r);
+    if (!p) return res.json({ processando: true, email: r.email });
+    const aluno = (await db.doc(`app_alunos/${p.uid}`).get()).data();
+    if (!aluno) return res.json({ processando: true, email: p.email });
+    res.json({ email: p.email, precisaSenha: !aluno.senhaDefinida, podeCorrigir: !(p.correcoes > 0) });
   } catch (e) { console.error(e); res.status(500).json({ erro: "Erro ao conferir a compra." }); }
 });
 app.post("/api/primeiro-acesso", async (req, res) => {
@@ -245,15 +291,77 @@ app.post("/api/primeiro-acesso", async (req, res) => {
     if (typeof senha !== "string" || senha.length < 8 || senha.length > 100) return res.status(400).json({ erro: "A senha precisa ter pelo menos 8 caracteres." });
     const r = await sessaoPaga(s);
     if (!r || r.pendente) return res.status(404).json({ erro: "Compra não encontrada ou ainda não aprovada." });
-    const user = await auth.getUserByEmail(r.email);
-    const ref = db.doc(`app_alunos/${user.uid}`);
+    const p = await compraDaSessao(r);
+    if (!p) return res.status(409).json({ erro: "Seu acesso ainda está sendo liberado. Tente de novo em alguns segundos." });
+    const ref = db.doc(`app_alunos/${p.uid}`);
     const aluno = (await ref.get()).data();
     if (!aluno) return res.status(409).json({ erro: "Seu acesso ainda está sendo liberado. Tente de novo em alguns segundos." });
     if (aluno.senhaDefinida) return res.status(409).json({ erro: "Você já criou sua senha. Entre com ela ou use 'Esqueci minha senha'." });
-    await auth.updateUser(user.uid, { password: senha });
+    await auth.updateUser(p.uid, { password: senha });
     await ref.update({ senhaDefinida: true });
-    res.json({ ok: true, email: r.email });
+    res.json({ ok: true, email: p.email });
   } catch (e) { console.error(e); res.status(500).json({ erro: "Não foi possível criar a senha." }); }
+});
+
+// ---------- correção de e-mail digitado errado na compra ----------
+// Regras de segurança: o acesso é TRANSFERIDO (o e-mail antigo perde), cada compra só pode ser corrigida 1 vez sozinha,
+// e só se a conta do e-mail antigo nunca foi usada. Fora disso, vai para análise do administrador.
+const tentativas = new Map();
+function limite(ip, max = 6) {
+  const agora = Date.now(); const t = (tentativas.get(ip) || []).filter((x) => agora - x < 3600000);
+  t.push(agora); tentativas.set(ip, t); return t.length > max;
+}
+const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) && e.length < 120;
+async function acharCompraPorCartao(oferta, data, final) {
+  const dia = new Date(data + "T00:00:00-03:00").getTime();
+  if (!dia || !/^\d{4}$/.test(final)) return [];
+  const q = await db.collection("app_pagamentos").where("criadoEm", ">=", Timestamp.fromMillis(dia - DIA)).where("criadoEm", "<", Timestamp.fromMillis(dia + 2 * DIA)).limit(300).get();
+  const s = await stripe(); const achados = [];
+  for (const d of q.docs) {
+    const p = d.data();
+    if (p.status !== "pago" || p.oferta !== oferta || !d.id.startsWith("pi_")) continue;
+    try {
+      const pi = await s.paymentIntents.retrieve(d.id, { expand: ["latest_charge"] });
+      const card = pi.latest_charge?.payment_method_details?.card;
+      if (card && (card.last4 === final || card.wallet?.dynamic_last4 === final)) achados.push({ ref: d.id, ...p });
+    } catch (e) { console.warn("pi", d.id, e.message); }
+  }
+  return achados;
+}
+app.post("/api/corrigir-email", async (req, res) => {
+  try {
+    const ip = (req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+    const { s: sessao, oferta, data, final, novoEmail: ne, whatsapp } = req.body || {};
+    const novoEmail = normEmail(ne);
+    if (!emailOk(novoEmail)) return res.status(400).json({ erro: "Digite um e-mail válido." });
+    if (limite(ip, sessao ? 10 : 6)) return res.status(429).json({ erro: "Muitas tentativas. Espere 1 hora ou fale com a gente no WhatsApp." });
+    let compra = null, prova = "";
+    if (sessao) { // ainda na página da compra: o link da sessão só existe no navegador de quem pagou
+      const r = await sessaoPaga(sessao);
+      if (!r || r.pendente) return res.status(404).json({ erro: "Compra não encontrada ou ainda não aprovada." });
+      compra = await compraDaSessao(r); prova = "sessao";
+    } else {
+      const achados = await acharCompraPorCartao(String(oferta || ""), String(data || ""), String(final || ""));
+      if (limite("falhas-global", 60)) return res.status(429).json({ erro: "Muitas tentativas agora. Fale com a gente no WhatsApp." });
+      if (achados.length !== 1) return res.status(404).json({ erro: "Não encontramos uma compra com esses dados. Confira o curso, a data e os 4 últimos números do cartão." });
+      compra = achados[0]; prova = "cartao";
+    }
+    if (!compra) return res.status(409).json({ erro: "Seu pagamento ainda está sendo processado. Tente de novo em 1 minuto." });
+    if (compra.email === novoEmail) return res.json({ ok: true, mesmo: true, emailCompra: mascara(compra.email) });
+    const motivos = [];
+    if (compra.correcoes > 0) motivos.push("compra já teve o e-mail corrigido antes");
+    if (await contaUsada(compra.uid)) motivos.push("a conta do e-mail da compra já foi acessada");
+    const criado = compra.criadoEm?.toMillis?.() || 0;
+    if (Date.now() - criado > 30 * DIA) motivos.push("compra com mais de 30 dias");
+    if (motivos.length) {
+      await db.collection("app_correcoes").add({ status: "pendente", ref: compra.ref, de: compra.email, para: novoEmail, oferta: compra.oferta, valor: compra.valor || null,
+        compraEm: compra.criadoEm || null, motivos, prova, whatsapp: String(whatsapp || "").slice(0, 30), ip, criadoEm: FieldValue.serverTimestamp() });
+      return res.json({ analise: true, emailCompra: mascara(compra.email) });
+    }
+    await transferirPagamento(compra.ref, novoEmail, "aluno corrigiu (" + prova + ")", "aluno");
+    await db.collection("app_correcoes").add({ status: "automatica", ref: compra.ref, de: compra.email, para: novoEmail, oferta: compra.oferta, prova, ip, criadoEm: FieldValue.serverTimestamp() });
+    res.json({ ok: true, emailCompra: mascara(compra.email), novoEmail });
+  } catch (e) { console.error(e); res.status(500).json({ erro: "Não foi possível corrigir agora. Fale com a gente no WhatsApp." }); }
 });
 
 // ---------- rotas do aluno (precisam de login) ----------
@@ -408,6 +516,40 @@ adm.post("/importar", async (req, res) => { // alunos antigos (Hotmart): [{email
 adm.get("/vendas", async (req, res) => {
   const q = await db.collection("app_pagamentos").orderBy("criadoEm", "desc").limit(100).get();
   res.json(q.docs.map((d) => { const p = d.data(); return { id: d.id, email: p.email, oferta: p.oferta, valor: p.valor, status: p.status, quando: p.criadoEm?.toMillis?.() || null }; }));
+});
+adm.get("/correcoes", async (req, res) => {
+  const q = await db.collection("app_correcoes").orderBy("criadoEm", "desc").limit(100).get();
+  const lista = [];
+  for (const d of q.docs) {
+    const c = d.data(); let antiga = null;
+    if (c.status === "pendente") { try { const u = await auth.getUserByEmail(c.de); antiga = { ultimoLogin: u.metadata.lastSignInTime || null, criada: u.metadata.creationTime }; } catch {} }
+    lista.push({ id: d.id, ...c, criadoEm: c.criadoEm?.toMillis?.() || null, compraEm: c.compraEm?.toMillis?.() || null, antiga });
+  }
+  res.json(lista);
+});
+adm.post("/correcoes/:id", async (req, res) => {
+  try {
+    const ref = db.doc(`app_correcoes/${req.params.id}`); const c = (await ref.get()).data();
+    if (!c || c.status !== "pendente") return res.status(400).json({ erro: "Pedido já resolvido." });
+    if (req.body?.acao === "aprovar") await transferirPagamento(c.ref, c.para, "aprovado pelo administrador", req.user.email);
+    await ref.update({ status: req.body?.acao === "aprovar" ? "aprovada" : "recusada", resolvidoPor: req.user.email, resolvidoEm: FieldValue.serverTimestamp() });
+    res.json({ ok: true });
+  } catch (e) { res.status(400).json({ erro: e.message }); }
+});
+adm.post("/trocar-email", async (req, res) => { // pelo painel: aluno pede pelo WhatsApp e o Magno confere
+  try {
+    const de = normEmail(req.body?.de), para = normEmail(req.body?.para);
+    if (!emailOk(para)) return res.status(400).json({ erro: "E-mail novo inválido." });
+    const q = await db.collection("app_pagamentos").where("email", "==", de).get();
+    const ativos = q.docs.filter((d) => d.data().status === "pago");
+    if (!ativos.length) return res.status(404).json({ erro: "Nenhuma compra ativa nesse e-mail." });
+    for (const d of ativos) await transferirPagamento(d.id, para, "trocado pelo administrador", req.user.email);
+    res.json({ ok: true, compras: ativos.length });
+  } catch (e) { res.status(400).json({ erro: e.message }); }
+});
+adm.post("/reenviar-acesso", async (req, res) => {
+  const e = normEmail(req.body?.email); if (!emailOk(e)) return res.status(400).json({ erro: "E-mail inválido." });
+  res.json({ ok: await enviarLinkAcesso(e) });
 });
 app.use("/api/admin", adm);
 
