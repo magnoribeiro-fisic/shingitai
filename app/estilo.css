@@ -148,3 +148,6 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .instalar{margin-top:24px;padding:14px 16px;border:1px dashed #d6d9df;border-radius:var(--raio);font-size:14px;color:var(--sub)}
 .perfil-l{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--borda);text-decoration:none;font-size:15px;background:#fff;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font-family:inherit;cursor:pointer;color:inherit}
 .perfil-l:first-child{border-top:0}
+
+.senha-w{position:relative;display:block}.senha-w input{padding-right:52px}
+.olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#9aa1ad;display:grid;place-items:center;cursor:pointer;border-radius:10px}.olho:active{background:var(--card2)}

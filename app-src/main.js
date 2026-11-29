@@ -43,9 +43,8 @@ function telaEntrar(msg = "") {
       <label class="campo"><span>Senha</span><input type="password" name="senha" autocomplete="current-password" required></label>
       <div class="erro" id="err">${esc(msg)}</div>
       <button class="btn">Entrar</button>
-      <p class="centro mt"><button type="button" class="link" id="esqueci">Primeiro acesso ou esqueci minha senha</button></p>
+      <p class="centro mt"><button type="button" class="link" id="esqueci">Esqueci minha senha</button></p>
     </form>
-    <p class="centro sub mt"><a href="#/corrigir">Paguei e não recebi o acesso / digitei o e-mail errado</a></p>
     <p class="centro sub mt2">Ainda não é aluno? <a href="${SITE}">Conheça os treinos</a></p>
   </div>`;
   $("#f").onsubmit = async (e) => {
@@ -57,7 +56,7 @@ function telaEntrar(msg = "") {
 }
 function telaRedefinir(email = "") {
   tela.innerHTML = `<div class="caixa"><a class="voltar" href="#/entrar">← Voltar</a>
-    <form class="card" id="f"><h2>Criar ou redefinir senha</h2>
+    <form class="card" id="f"><h2>Esqueci minha senha</h2>
       <p class="sub mb">Digite o e-mail usado na compra. Se ele tiver acesso, você recebe um link para criar sua senha (olhe também o spam/lixo eletrônico).</p>
       <label class="campo"><span>E-mail da compra</span><input type="email" name="email" value="${esc(email)}" required></label>
       <div class="erro" id="err"></div><button class="btn">Enviar link</button></form></div>`;
@@ -81,7 +80,6 @@ async function telaBemVindo() {
     <form class="card" id="f"><h2>Pagamento aprovado! 🎉</h2>
       <p class="sub mb">Agora crie a senha que você vai usar para entrar no app.</p>
       <label class="campo"><span>Seu e-mail de acesso</span><input type="email" value="${esc(info.email)}" disabled></label>
-      ${info.podeCorrigir ? `<p class="peq" style="margin:-6px 0 14px">Digitou errado? <button type="button" class="link" id="corr" style="color:var(--vermelho)">Corrigir meu e-mail agora</button></p>` : ""}
       <label class="campo"><span>Crie uma senha (mínimo 8 caracteres)</span><input type="password" name="s1" minlength="8" autocomplete="new-password" required></label>
       <label class="campo"><span>Repita a senha</span><input type="password" name="s2" minlength="8" autocomplete="new-password" required></label>
       <div class="erro" id="err"></div><button class="btn">Criar senha e entrar</button></form></div>`;
@@ -99,6 +97,20 @@ async function telaBemVindo() {
 }
 
 
+// Olhinho para mostrar/esconder a senha em qualquer campo de senha do app
+const OLHO_ABERTO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const OLHO_FECHADO = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.5 7 10 7a10.4 10.4 0 0 0 5.4-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function poeOlhos(raiz) {
+  raiz.querySelectorAll('input[type="password"]:not([data-olho])').forEach((i) => {
+    i.dataset.olho = "1";
+    const w = document.createElement("span"); w.className = "senha-w"; i.parentNode.insertBefore(w, i); w.appendChild(i);
+    const b = document.createElement("button"); b.type = "button"; b.className = "olho"; b.setAttribute("aria-label", "Mostrar senha"); b.innerHTML = OLHO_ABERTO;
+    b.onclick = () => { const ver = i.type === "password"; i.type = ver ? "text" : "password"; b.innerHTML = ver ? OLHO_FECHADO : OLHO_ABERTO; b.setAttribute("aria-label", ver ? "Esconder senha" : "Mostrar senha"); i.focus(); };
+    w.appendChild(b);
+  });
+}
+new MutationObserver(() => poeOlhos(document.body)).observe(document.body, { childList: true, subtree: true });
+
 // ---------- correção de e-mail ----------
 const avisoTipo = (e) => { const d = (e.split("@")[1] || "").toLowerCase(); const certo = { "gmial.com": "gmail.com", "gmai.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmal.com": "gmail.com", "gamil.com": "gmail.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "hotmai.com": "hotmail.com", "outlok.com": "outlook.com", "yaho.com": "yahoo.com", "icloud.con": "icloud.com" }[d]; return certo ? `Você quis dizer <b>${esc(e.split("@")[0])}@${certo}</b>?` : ""; };
 function campoEmailDuplo() {
@@ -108,7 +120,7 @@ function campoEmailDuplo() {
 function ligaEmailDuplo(form) { const i = form.querySelector("[name=n1]"); i.oninput = () => ($("#tipo").innerHTML = avisoTipo(i.value.trim())); }
 function resultadoCorrecao(r) {
   if (r.analise) return `<div class="caixa card centro"><h2>Pedido recebido</h2><p class="sub mt">Encontramos sua compra (feita com <b>${esc(r.emailCompra)}</b>). Por segurança, esse caso precisa ser conferido pela nossa equipe antes de mudar o acesso.</p><a class="btn mt2" href="${WHATS}?text=${encodeURIComponent("Olá! Pedi a correção do e-mail da minha compra no app.")}">Falar no WhatsApp</a><a class="btn sec mt" href="#/entrar">Voltar para o login</a></div>`;
-  if (r.mesmo) return `<div class="caixa card centro"><h2>Esse já é o e-mail da compra</h2><p class="sub mt">O acesso já está em <b>${esc(r.emailCompra)}</b>. Entre por "Primeiro acesso ou esqueci minha senha" para receber o link.</p><a class="btn mt2" href="#/redefinir">Receber o link</a></div>`;
+  if (r.mesmo) return `<div class="caixa card centro"><h2>Esse já é o e-mail da compra</h2><p class="sub mt">O acesso já está em <b>${esc(r.emailCompra)}</b>. Toque em "Esqueci minha senha" para receber o link.</p><a class="btn mt2" href="#/redefinir">Receber o link</a></div>`;
   return `<div class="caixa card centro"><h2>Pronto! ✅</h2><p class="sub mt">A compra feita com <b>${esc(r.emailCompra)}</b> agora está no e-mail <b>${esc(r.novoEmail)}</b>. Enviamos para ele um link para você criar sua senha (olhe também o spam).</p><a class="btn mt2" href="#/entrar">Ir para o login</a></div>`;
 }
 function telaCorrigirSessao(s, emailAtual) {

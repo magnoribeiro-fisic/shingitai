@@ -133,7 +133,7 @@ async function enviarLinkAcesso(email, tipo = "boasvindas") {
           texto: bv ? [`Seu pagamento foi aprovado e o seu acesso à <b>Área do Aluno Shin Gi Tai</b> já está liberado para o e-mail <b>${email}</b>.`, "Toque no botão abaixo para criar sua senha. Logo depois você já vê o treino de hoje, dia por dia, com a demonstração de cada exercício e as videoaulas."]
             : [`Recebemos um pedido de acesso para <b>${email}</b>.`, "Toque no botão abaixo para criar sua senha (ou uma nova) e entrar no app."],
           botao: bv ? "Criar minha senha e entrar" : "Criar senha e entrar", link,
-          rodape: ["Por segurança, o botão vale por 1 hora. Se expirar, abra o app e toque em <b>\"Primeiro acesso ou esqueci minha senha\"</b>: " + `<a href="${APP_URL}" style="color:#e10600">${APP_URL}</a>`, "Dica: depois de entrar, coloque o app na tela inicial do celular para abrir com um toque.", bv ? "" : "Não pediu? É só ignorar este e-mail."].filter(Boolean),
+          rodape: ["Por segurança, o botão vale por 1 hora. Se expirar, abra o app e toque em <b>\"Esqueci minha senha\"</b>: " + `<a href="${APP_URL}" style="color:#e10600">${APP_URL}</a>`, "Dica: depois de entrar, coloque o app na tela inicial do celular para abrir com um toque.", bv ? "" : "Não pediu? É só ignorar este e-mail."].filter(Boolean),
         }),
         text: (bv ? "Seu acesso ao Shin Gi Tai está liberado. " : "") + "Crie sua senha neste link (vale por 1 hora): " + link,
       });
