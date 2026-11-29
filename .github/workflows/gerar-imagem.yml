@@ -7,7 +7,7 @@ on:
       quadros: { description: 'idVideo@segundos@x1,y1,x2,y2;... (quadros recortados de video da PARA EDITAR)', required: false, default: '' }
       n: { description: 'Quantas variacoes (1-4)', required: false, default: '1' }
       proporcao: { description: 'Proporcao (ex.: 2:3, 1:1, 9:16)', required: false, default: '2:3' }
-      modelos: { description: 'Modelos em ordem', required: false, default: 'gemini-3-pro-image-preview,gemini-3.1-flash-image-preview' }
+      modelos: { description: 'Modelos em ordem', required: false, default: 'gemini-3-pro-image,gemini-3.1-flash-image' }
       chave_publica: { description: 'Chave publica RSA (PEM) do Claude', required: true }
 permissions:
   contents: write

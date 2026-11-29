@@ -8,7 +8,7 @@ from google.auth.transport.requests import Request
 
 P = os.environ["GCP_PROJECT"]; PASTA = "1bSC7FhynwSAJh02phHqCRlMylqCg0f7T"
 pedido = os.environ["PEDIDO"]; n = max(1, min(4, int(os.environ.get("N") or 1)))
-MODELOS = [m.strip() for m in (os.environ.get("MODELOS") or "gemini-3-pro-image-preview,gemini-3.1-flash-image-preview").split(",")]
+MODELOS = [m.strip() for m in (os.environ.get("MODELOS") or "gemini-3-pro-image,gemini-3.1-flash-image").split(",")]
 dc, _ = google.auth.load_credentials_from_file(os.environ["DRIVE_CREDS"], scopes=["https://www.googleapis.com/auth/drive.readonly"]); dc.refresh(Request())
 gc, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"]); gc.refresh(Request())
 HD = {"Authorization": "Bearer " + dc.token}; HG = {"Authorization": "Bearer " + gc.token}
