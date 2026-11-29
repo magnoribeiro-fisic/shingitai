@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex | emails'
+        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex | emails | stripe'
         required: true
         default: publicar
       pastas:
@@ -74,6 +74,12 @@ jobs:
         env:
           GCP_PROJECT: ${{ env.GCP_PROJECT }}
         run: python robo-app/emails.py
+
+      - name: Diagnostico da Stripe
+        if: inputs.acao == 'stripe'
+        env:
+          GCP_PROJECT: ${{ env.GCP_PROJECT }}
+        run: python robo-app/stripe-diag.py
 
       - name: Testar servidor e criar admin
         if: inputs.acao == 'testar'
