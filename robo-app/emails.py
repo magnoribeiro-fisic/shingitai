@@ -15,12 +15,8 @@ CORPO = """<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;ma
 <p style="font-size:13px;line-height:1.5;color:#6b7280;margin:0 0 8px">Pediu para trocar a senha? Use o mesmo botão para criar uma nova.</p>
 <p style="font-size:13px;line-height:1.5;color:#6b7280;margin:0 0 8px">Por segurança, o link vale por 1 hora. Se ele expirar, abra o app e toque em <b>"Primeiro acesso ou esqueci minha senha"</b>: <a href="APP" style="color:#e10600">APP</a></p>
 <p style="font-size:13px;line-height:1.5;color:#6b7280;margin:18px 0 0">Bons treinos!<br>Magno Ribeiro · Shin Gi Tai</p></div>""".replace("APP", APP)
-modelo = {"senderDisplayName": "Shin Gi Tai", "subject": "Seu acesso à Área do Aluno Shin Gi Tai 💪", "body": CORPO, "bodyFormat": "HTML", "customized": True}
-for mask, corpo in [("notification.sendEmail.resetPasswordTemplate,notification.sendEmail.callbackUri", {"resetPasswordTemplate": modelo, "callbackUri": APP}),
-                    ("notification.sendEmail.resetPasswordTemplate.subject,notification.sendEmail.resetPasswordTemplate.senderDisplayName,notification.sendEmail.callbackUri",
-                     {"resetPasswordTemplate": {k: modelo[k] for k in ("subject", "senderDisplayName")}, "callbackUri": APP})]:
-    r = requests.patch(IT + "?updateMask=" + mask, headers=H, json={"notification": {"sendEmail": corpo}}, timeout=60)
-    print(mask.split(",")[0], r.status_code, r.text[:400] if r.status_code >= 300 else "ok")
-    if r.ok: break
+r = requests.patch(IT + "?updateMask=notification.sendEmail.callbackUri", headers=H, json={"notification": {"sendEmail": {"callbackUri": APP}}}, timeout=60)
+print("callbackUri", r.status_code, r.text[:300] if r.status_code >= 300 else "ok")
 c = requests.get(IT, headers=H, timeout=60).json().get("notification", {}).get("sendEmail", {})
 print("callbackUri:", c.get("callbackUri")); t = c.get("resetPasswordTemplate", {}); print("assunto:", t.get("subject"), "| corpo personalizado:", bool(t.get("body")))
+print(json.dumps({k: v for k, v in c.items() if k != "resetPasswordTemplate"}, ensure_ascii=False)[:800]); print(json.dumps(t, ensure_ascii=False)[:600])
