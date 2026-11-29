@@ -233,7 +233,7 @@ async function telaInicio(diaSel) {
     ${p.nota3x ? `<div class="dica">💡 ${esc(p.nota3x)}</div>` : ""}
     <div class="secao"><h2>Sua semana</h2></div>
     <div class="dias">${sem.dias.map((x) => `<a class="dia ${ls.get(chaveFeito(c.id, si, x.d), false) ? "ok" : ""}" href="#/dia/${c.id}/${si}/${x.d}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${DIAS_LONGO[x.d]}</b><span>${esc(x.foco)} · ${contaEx(x)} exercícios</span></span><span class="seta">›</span></a>`).join("")}</div>
-    ${outrosCursos()}${instalarDica()}`;
+    ${outrosCursos()}${instalarDica()}${avisoLegal(c.titulo)}`;
   const heroEx = dia ? (blocosDoDia(dia).find((b) => !b.aq) || blocosDoDia(dia)[0]).ex[0] : null;
   if ($("#heroBon")) animar($("#heroBon"), heroEx.p, heroEx.m, undefined, { perto: "#ffffff", longe: "#6b707b", chao: "rgba(255,255,255,.12)", equip: "#6b707b", borda: "#24262d" });
   tela.querySelectorAll(".semana button").forEach((b) => (b.onclick = () => telaInicio(+b.dataset.d)));
@@ -249,6 +249,10 @@ function outrosCursos() {
     const comprar = c.ofertaVenda && !c.emBreve ? `<a class="btn peq mt" href="${API}/comprar/${c.ofertaVenda}?email=${encodeURIComponent(dados.email)}">Desbloquear</a>` : "";
     return `<div class="curso bloq"><div class="capa" ${capa}></div><span class="selo">${c.emBreve ? "Em breve" : "🔒 Bloqueado"}</span><div class="corpo"><h3>${esc(c.titulo)}</h3><p class="sub peq">${esc(c.descricao).slice(0, 120)}</p>${comprar}</div></div>`;
   }).join("")}</div>`;
+}
+function avisoLegal(nome) {
+  const prog = nome ? `o programa "${esc(nome)}" possui` : "os programas do Método Shin Gi Tai possuem";
+  return `<footer class="aviso-legal"><b>@magno.riibeiro</b><p>Aviso legal: ${prog} caráter exclusivamente educacional e informativo, baseado na experiência pessoal do autor. A prática de exercícios físicos envolve riscos; consulte um médico antes de iniciar. Os criadores isentam-se de responsabilidade por lesões decorrentes da execução dos treinos e não garantem resultados idênticos para todos os alunos.</p><p>© ${new Date().getFullYear()} Método Shin Gi Tai. Todos os direitos reservados.</p></footer>`;
 }
 function instalarDica() {
   if (matchMedia("(display-mode: standalone)").matches || navigator.standalone) return "";
@@ -279,7 +283,7 @@ async function telaDia(cid, si, d) {
       ${b.obs ? `<div class="obs">${esc(b.obs)}</div>` : ""}</div></div>`).join("")}
     ${c.programa.piramide && blocos.some((b) => b.ex.some((e) => /Pirâmide/.test(e.n))) ? `<div class="dica">${esc(c.programa.piramide)}</div>` : ""}
     ${c.programa.pdfs?.[String(si + 1)] ? `<a class="btn sec mt" href="#/aula/${cid}/${c.programa.pdfs[String(si + 1)]}">📄 Ver treino em PDF</a>` : ""}
-    <div class="barra-fim"><button class="btn ${feito ? "verde" : "escuro"}" id="concluir">${feito ? "✓ Treino concluído" : "Concluir treino de hoje"}</button></div>`;
+    <div class="barra-fim"><button class="btn ${feito ? "verde" : "escuro"}" id="concluir">${feito ? "✓ Treino concluído" : "Concluir treino de hoje"}</button></div>${avisoLegal(c.titulo)}`;
   tela.querySelectorAll(".ex").forEach((el) => (el.onclick = (ev) => {
     const k = el.dataset.k;
     if (ev.target.closest(".check")) {
@@ -325,7 +329,7 @@ async function telaAulas(semTreino) {
     return `<a class="curso" href="#/curso/${c.id}"><div class="capa" ${capa}></div><span class="selo on">${p}% assistido</span><div class="corpo"><h3>${esc(c.titulo)}</h3><div class="barra"><i style="width:${p}%"></i></div>${c.acessoAte ? `<p class="sub peq mt">Acesso até ${new Date(c.acessoAte).toLocaleDateString("pt-BR")}</p>` : ""}</div></a>`; };
   tela.innerHTML = `<div class="ola"><h1>Suas aulas</h1><p>Todas as videoaulas e materiais dos seus cursos.</p></div>
     ${lib.length ? `<div class="cursos mt">${lib.map(card).join("")}</div>` : `<div class="card sub mt">Você ainda não tem cursos liberados neste e-mail (${esc(dados.email)}). Se você comprou com outro e-mail, saia e entre com ele.</div>`}
-    ${outrosCursos()}${semTreino ? instalarDica() : ""}`;
+    ${outrosCursos()}${semTreino ? instalarDica() : ""}${avisoLegal(lib.length === 1 ? lib[0].titulo : "")}`;
 }
 async function telaPerfil() {
   await carregarDados(); navAtiva("perfil");
@@ -333,7 +337,7 @@ async function telaPerfil() {
     <div class="lista mt">${dados.admin ? `<a class="perfil-l" href="#/admin">⚙️ <span style="flex:1">Painel do administrador</span><span class="seta">›</span></a>` : ""}
       <a class="perfil-l" href="${SITE}">🛒 <span style="flex:1">Conhecer outros treinos</span><span class="seta">›</span></a>
       <button class="perfil-l" id="redef">🔑 <span style="flex:1">Trocar minha senha</span><span class="seta">›</span></button>
-      <button class="perfil-l" id="sair" style="color:#dc2626">↩ <span style="flex:1">Sair da conta</span></button></div>${instalarDica()}`;
+      <button class="perfil-l" id="sair" style="color:#dc2626">↩ <span style="flex:1">Sair da conta</span></button></div>${instalarDica()}${avisoLegal("")}`;
     $("#redef").onclick = async () => { try { await api("/api/enviar-link", { method: "POST", body: { email: dados.email } }); aviso("Enviamos um link para " + dados.email); } catch (er) { aviso(traduz(er)); } };
 }
 async function telaCurso(id) {
@@ -342,7 +346,7 @@ async function telaCurso(id) {
   if (!c || !c.liberado) return (location.hash = "#/aulas");
   tela.innerHTML = `<a class="voltar" href="#/aulas">‹ Aulas</a><h1>${esc(c.titulo)}</h1><p class="sub">${esc(c.descricao)}</p>
     ${c.modulos.map((m, i) => `<details class="modulo" ${i === 0 ? "open" : ""}><summary><span>${esc(m.titulo)}</span><span class="sub peq">${m.aulas.length}</span></summary>
-      ${m.aulas.map((a) => `<a class="aula ${dados.concluidas.includes(a.id) ? "feita" : ""}" href="#/aula/${c.id}/${a.id}"><span class="ic">${dados.concluidas.includes(a.id) ? "✓" : a.tipo === "pdf" ? "PDF" : "▶"}</span><span class="t">${esc(a.titulo)}</span><span class="d">${fmtDur(a.duracao)}</span></a>`).join("")}</details>`).join("")}`;
+      ${m.aulas.map((a) => `<a class="aula ${dados.concluidas.includes(a.id) ? "feita" : ""}" href="#/aula/${c.id}/${a.id}"><span class="ic">${dados.concluidas.includes(a.id) ? "✓" : a.tipo === "pdf" ? "PDF" : "▶"}</span><span class="t">${esc(a.titulo)}</span><span class="d">${fmtDur(a.duracao)}</span></a>`).join("")}</details>`).join("")}${avisoLegal(c.titulo)}`;
 }
 async function telaAula(cid, aid) {
   await carregarDados(); navAtiva("aulas");
@@ -356,7 +360,7 @@ async function telaAula(cid, aid) {
     <div id="midia" class="${a.tipo === "pdf" ? "card centro" : "video"}"><div class="carregando" style="height:auto"><span></span></div></div>
     ${a.descricao ? `<p class="mt">${esc(a.descricao)}</p>` : ""}
     <button class="btn ${feita ? "sec" : "verde"} mt" id="feito">${feita ? "✓ Assistida (desmarcar)" : "Marcar como assistida"}</button>
-    <div class="linha mt">${ant ? `<a class="btn sec" href="#/aula/${cid}/${ant.id}">‹ Anterior</a>` : "<span></span>"}${prox ? `<a class="btn sec" href="#/aula/${cid}/${prox.id}">Próxima ›</a>` : "<span></span>"}</div>`;
+    <div class="linha mt">${ant ? `<a class="btn sec" href="#/aula/${cid}/${ant.id}">‹ Anterior</a>` : "<span></span>"}${prox ? `<a class="btn sec" href="#/aula/${cid}/${prox.id}">Próxima ›</a>` : "<span></span>"}</div>${avisoLegal(c.titulo)}`;
   $("#volta").onclick = () => (history.length > 1 ? history.back() : (location.hash = "#/curso/" + cid));
   $("#feito").onclick = async () => {
     const novo = !dados.concluidas.includes(a.id);

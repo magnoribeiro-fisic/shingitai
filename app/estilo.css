@@ -151,3 +151,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 
 .senha-w{position:relative;display:block}.senha-w input{padding-right:52px}
 .olho{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;color:#9aa1ad;display:grid;place-items:center;cursor:pointer;border-radius:10px}.olho:active{background:var(--card2)}
+
+.aviso-legal{margin:32px -4px 8px;padding-top:20px;border-top:1px solid #e4e4e7;text-align:center;font-size:12px;line-height:1.5;color:#71717a}
+.aviso-legal b{display:block;color:#111113;font-size:14px;margin-bottom:8px}
+.aviso-legal p{margin:0 0 8px}
