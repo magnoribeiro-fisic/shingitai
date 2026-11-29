@@ -63,8 +63,8 @@ function telaRedefinir(email = "") {
       <div class="erro" id="err"></div><button class="btn">Enviar link</button></form></div>`;
   $("#f").onsubmit = async (e) => {
     e.preventDefault(); const em = new FormData(e.target).get("email").trim();
-    try { await sendPasswordResetEmail(auth, em, { url: location.origin + location.pathname }); tela.innerHTML = `<div class="caixa card centro"><h2>Pronto!</h2><p class="sub mt">Se <b>${esc(em)}</b> tiver acesso, o link chega em alguns minutos. Abra o e-mail, crie sua senha e volte aqui para entrar.</p><a class="btn mt2" href="#/entrar">Voltar para o login</a></div>`; }
-    catch (er) { $("#err").textContent = traduz(er); }
+    try { await api("/api/enviar-link", { method: "POST", body: { email: em } }); tela.innerHTML = `<div class="caixa card centro"><h2>Pronto!</h2><p class="sub mt">Se <b>${esc(em)}</b> tiver acesso, o link chega em alguns minutos. Abra o e-mail, crie sua senha e volte aqui para entrar.</p><a class="btn mt2" href="#/entrar">Voltar para o login</a></div>`; }
+    catch (er) { $("#err").textContent = er.message; }
   };
 }
 async function telaBemVindo() {
@@ -322,7 +322,7 @@ async function telaPerfil() {
       <a class="perfil-l" href="${SITE}">🛒 <span style="flex:1">Conhecer outros treinos</span><span class="seta">›</span></a>
       <button class="perfil-l" id="redef">🔑 <span style="flex:1">Trocar minha senha</span><span class="seta">›</span></button>
       <button class="perfil-l" id="sair" style="color:#dc2626">↩ <span style="flex:1">Sair da conta</span></button></div>${instalarDica()}`;
-    $("#redef").onclick = async () => { try { await sendPasswordResetEmail(auth, dados.email, { url: location.origin + location.pathname }); aviso("Enviamos um link para " + dados.email); } catch (er) { aviso(traduz(er)); } };
+    $("#redef").onclick = async () => { try { await api("/api/enviar-link", { method: "POST", body: { email: dados.email } }); aviso("Enviamos um link para " + dados.email); } catch (er) { aviso(traduz(er)); } };
 }
 async function telaCurso(id) {
   await carregarDados(); navAtiva("aulas");
@@ -372,7 +372,7 @@ const novoId = (p) => p + "-" + Math.random().toString(36).slice(2, 8);
 async function telaAdmin(sub) {
   await carregarDados(); if (!dados.admin) return (location.hash = "#/inicio");
   aba = sub || aba;
-  tela.innerHTML = `<a class="voltar" href="#/perfil">‹ Voltar ao app</a><h1>Painel</h1><div class="abas">${[["cursos", "Cursos"], ["ofertas", "Ofertas"], ["alunos", "Alunos"], ["correcoes", "Correções de e-mail"], ["vendas", "Vendas"]].map(([x, n]) => `<button data-a="${x}" class="${x === aba ? "on" : ""}">${n}</button>`).join("")}</div><div id="adm"><div class="carregando"><span></span></div></div>`;
+  tela.innerHTML = `<a class="voltar" href="#/perfil">‹ Voltar ao app</a><h1>Painel</h1><div class="abas">${[["cursos", "Cursos"], ["ofertas", "Ofertas"], ["alunos", "Alunos"], ["correcoes", "Correções de e-mail"], ["email", "E-mail"], ["vendas", "Vendas"]].map(([x, n]) => `<button data-a="${x}" class="${x === aba ? "on" : ""}">${n}</button>`).join("")}</div><div id="adm"><div class="carregando"><span></span></div></div>`;
   tela.querySelectorAll(".abas button").forEach((b) => (b.onclick = () => (location.hash = "#/admin/" + b.dataset.a)));
   const el = $("#adm");
   try {
@@ -382,6 +382,7 @@ async function telaAdmin(sub) {
     if (aba === "alunos") return admAlunos(el);
     if (aba === "vendas") return admVendas(el);
     if (aba === "correcoes") return admCorrecoes(el);
+    if (aba === "email") return admEmail(el);
   } catch (e) { el.innerHTML = `<p class="erro">${esc(e.message)}</p>`; }
 }
 function admCursos(el) {
@@ -501,6 +502,23 @@ async function admCorrecoes(el) {
     const ok = !!b.dataset.ok; if (ok && !confirm("Transferir o acesso para o novo e-mail? O e-mail antigo perde o acesso dessa compra.")) return;
     try { await api("/api/admin/correcoes/" + (b.dataset.ok || b.dataset.no), { method: "POST", body: { acao: ok ? "aprovar" : "recusar" } }); aviso(ok ? "Transferido e link enviado!" : "Recusado."); admCorrecoes(el); } catch (er) { aviso(er.message); }
   }));
+}
+async function admEmail(el) {
+  const c = await api("/api/admin/email");
+  el.innerHTML = `<div class="card"><h3>E-mail de boas-vindas ${c.configurado ? "<span class='tag ok'>ativo</span>" : "<span class='tag no'>falta configurar</span>"}</h3>
+    <p class="sub peq mt">${c.configurado ? `Os alunos recebem o e-mail personalizado enviado por <b>${esc(c.usuario)}</b>.` : "Enquanto não configurar, o aluno recebe o e-mail padrão do Google (funciona, mas com texto genérico de “redefinir senha”)."}</p></div>
+    <form id="fe" class="card mt"><h3>Configurar com o seu Gmail</h3>
+      <ol class="sub peq mt" style="padding-left:18px;line-height:1.7"><li>Abra <a href="https://myaccount.google.com/signinoptions/twosv" target="_blank" rel="noopener">Verificação em duas etapas</a> e deixe ativada.</li>
+      <li>Abra <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Senhas de app</a>, digite o nome <b>Shin Gi Tai</b> e toque em Criar.</li>
+      <li>Copie a senha de 16 letras que aparecer e cole aqui embaixo.</li></ol>
+      <label class="campo mt"><span>Gmail que vai enviar</span><input name="usuario" type="email" value="${esc(c.usuario || dados.email)}" required></label>
+      <label class="campo"><span>Senha de app (16 letras)</span><input name="senha" autocomplete="off" placeholder="xxxx xxxx xxxx xxxx" required></label>
+      <label class="campo"><span>Nome que o aluno vê</span><input name="nome" value="${esc(c.nome)}"></label>
+      <button class="btn">Salvar e testar</button></form>
+    ${c.configurado ? `<button class="btn sec mt" id="teste">Me mandar um e-mail de boas-vindas de teste</button>` : ""}`;
+  $("#fe").onsubmit = async (e) => { e.preventDefault(); const f = new FormData(e.target); const b = e.target.querySelector(".btn"); b.disabled = true;
+    try { await api("/api/admin/email", { method: "POST", body: { usuario: f.get("usuario"), senha: f.get("senha"), nome: f.get("nome") } }); aviso("Gmail conectado!"); admEmail(el); } catch (er) { aviso(er.message, 7000); b.disabled = false; } };
+  if ($("#teste")) $("#teste").onclick = async () => { try { const r = await api("/api/admin/email-teste", { method: "POST" }); aviso(r.ok ? "Enviado para " + dados.email + " (olhe o spam também)" : "Falhou o envio."); } catch (er) { aviso(er.message); } };
 }
 async function admVendas(el) {
   const v = await api("/api/admin/vendas");

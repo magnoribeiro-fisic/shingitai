@@ -6,6 +6,7 @@ import { initializeApp } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { Storage } from "@google-cloud/storage";
+import nodemailer from "nodemailer";
 
 initializeApp();
 const auth = getAuth();
@@ -98,11 +99,51 @@ async function revogarPorRef(ref, motivo) {
 }
 // ---------- e-mail de acesso (modelo do Firebase personalizado: boas-vindas + criar senha) ----------
 const CHAVE_WEB = process.env.FIREBASE_WEB_KEY || "AIzaSyBiXhfxYwNeTIHuiklmptUSPSGt3HLfRTA"; // chave web pública (a mesma do app)
-async function enviarLinkAcesso(email) {
+// E-mail próprio (Gmail do Magno com "senha de app", configurado no Painel). Sem ele, usa o e-mail padrão do Firebase.
+let _smtp = null, _smtpChave = "";
+async function smtp() {
+  const c = await cfg(); const m = c.email || {};
+  if (!m.usuario || !m.senha) return null;
+  const chave = m.usuario + m.senha;
+  if (!_smtp || _smtpChave !== chave) { _smtp = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: m.usuario, pass: m.senha } }); _smtpChave = chave; }
+  return { t: _smtp, de: `"${m.nome || "Shin Gi Tai"}" <${m.usuario}>` };
+}
+function htmlEmail({ titulo, texto, botao, link, rodape }) {
+  return `<div style="font-family:Arial,Helvetica,sans-serif;max-width:520px;margin:0 auto;padding:24px 18px;color:#111318">
+<p style="font-size:26px;font-weight:bold;letter-spacing:1px;margin:0 0 22px"><span style="color:#e10600">S</span>HIN GI TAI</p>
+<p style="font-size:19px;font-weight:bold;margin:0 0 12px">${titulo}</p>${texto.map((t) => `<p style="font-size:15px;line-height:1.55;margin:0 0 12px">${t}</p>`).join("")}
+<p style="margin:20px 0 24px"><a href="${link}" style="background:#e10600;color:#ffffff;text-decoration:none;font-weight:bold;font-size:16px;padding:15px 24px;border-radius:12px;display:inline-block">${botao}</a></p>
+${rodape.map((t) => `<p style="font-size:13px;line-height:1.5;color:#6b7280;margin:0 0 8px">${t}</p>`).join("")}
+<p style="font-size:13px;color:#6b7280;margin:20px 0 0">Bons treinos!<br>Magno Ribeiro · Shin Gi Tai</p></div>`;
+}
+async function enviarLinkAcesso(email, tipo = "boasvindas") {
+  email = normEmail(email);
+  const m = await smtp().catch(() => null);
+  if (m) {
+    try {
+      const bruto = await auth.generatePasswordResetLink(email, { url: APP_URL });
+      const codigo = new URL(bruto).searchParams.get("oobCode");
+      const link = `${APP_URL}?mode=resetPassword&oobCode=${encodeURIComponent(codigo)}`;
+      const bv = tipo === "boasvindas";
+      await m.t.sendMail({
+        from: m.de, to: email,
+        subject: bv ? "Bem-vindo(a)! Seu acesso ao Shin Gi Tai está liberado 💪" : "Seu link para entrar no app Shin Gi Tai",
+        html: htmlEmail({
+          titulo: bv ? "Seja muito bem-vindo(a)! 💪" : "Criar ou trocar sua senha",
+          texto: bv ? [`Seu pagamento foi aprovado e o seu acesso à <b>Área do Aluno Shin Gi Tai</b> já está liberado para o e-mail <b>${email}</b>.`, "Toque no botão abaixo para criar sua senha. Logo depois você já vê o treino de hoje, dia por dia, com a demonstração de cada exercício e as videoaulas."]
+            : [`Recebemos um pedido de acesso para <b>${email}</b>.`, "Toque no botão abaixo para criar sua senha (ou uma nova) e entrar no app."],
+          botao: bv ? "Criar minha senha e entrar" : "Criar senha e entrar", link,
+          rodape: ["Por segurança, o botão vale por 1 hora. Se expirar, abra o app e toque em <b>\"Primeiro acesso ou esqueci minha senha\"</b>: " + `<a href="${APP_URL}" style="color:#e10600">${APP_URL}</a>`, "Dica: depois de entrar, coloque o app na tela inicial do celular para abrir com um toque.", bv ? "" : "Não pediu? É só ignorar este e-mail."].filter(Boolean),
+        }),
+        text: (bv ? "Seu acesso ao Shin Gi Tai está liberado. " : "") + "Crie sua senha neste link (vale por 1 hora): " + link,
+      });
+      return true;
+    } catch (e) { console.error("e-mail próprio falhou, usando o do Firebase:", e.message); }
+  }
   try {
     const r = await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:sendOobCode?key=${CHAVE_WEB}`, {
       method: "POST", headers: { "Content-Type": "application/json", Referer: APP_URL, "X-Firebase-Locale": "pt-BR" },
-      body: JSON.stringify({ requestType: "PASSWORD_RESET", email: normEmail(email), continueUrl: APP_URL }),
+      body: JSON.stringify({ requestType: "PASSWORD_RESET", email, continueUrl: APP_URL }),
     });
     if (!r.ok) console.error("e-mail de acesso falhou", r.status, (await r.text()).slice(0, 300));
     return r.ok;
@@ -303,15 +344,24 @@ app.post("/api/primeiro-acesso", async (req, res) => {
   } catch (e) { console.error(e); res.status(500).json({ erro: "Não foi possível criar a senha." }); }
 });
 
-// ---------- correção de e-mail digitado errado na compra ----------
-// Regras de segurança: o acesso é TRANSFERIDO (o e-mail antigo perde), cada compra só pode ser corrigida 1 vez sozinha,
-// e só se a conta do e-mail antigo nunca foi usada. Fora disso, vai para análise do administrador.
 const tentativas = new Map();
 function limite(ip, max = 6) {
   const agora = Date.now(); const t = (tentativas.get(ip) || []).filter((x) => agora - x < 3600000);
   t.push(agora); tentativas.set(ip, t); return t.length > max;
 }
 const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(e) && e.length < 120;
+app.post("/api/enviar-link", async (req, res) => {
+  const ip = (req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim();
+  const email = normEmail(req.body?.email);
+  if (!emailOk(email)) return res.status(400).json({ erro: "E-mail inválido." });
+  if (limite("link:" + ip, 8) || limite("link:" + email, 3)) return res.status(429).json({ erro: "Muitos pedidos. Espere alguns minutos e olhe também o spam." });
+  try { await auth.getUserByEmail(email); await enviarLinkAcesso(email, "senha"); } catch {}
+  res.json({ ok: true });
+});
+
+// ---------- correção de e-mail digitado errado na compra ----------
+// Regras de segurança: o acesso é TRANSFERIDO (o e-mail antigo perde), cada compra só pode ser corrigida 1 vez sozinha,
+// e só se a conta do e-mail antigo nunca foi usada. Fora disso, vai para análise do administrador.
 async function acharCompraPorCartao(oferta, data, final) {
   const dia = new Date(data + "T00:00:00-03:00").getTime();
   if (!dia || !/^\d{4}$/.test(final)) return [];
@@ -551,6 +601,18 @@ adm.post("/reenviar-acesso", async (req, res) => {
   const e = normEmail(req.body?.email); if (!emailOk(e)) return res.status(400).json({ erro: "E-mail inválido." });
   res.json({ ok: await enviarLinkAcesso(e) });
 });
+adm.get("/email", async (req, res) => { const m = (await cfg()).email || {}; res.json({ configurado: !!(m.usuario && m.senha), usuario: m.usuario || "", nome: m.nome || "Shin Gi Tai" }); });
+adm.post("/email", async (req, res) => {
+  const usuario = normEmail(req.body?.usuario), senha = String(req.body?.senha || "").replace(/\s+/g, ""), nome = String(req.body?.nome || "Shin Gi Tai").slice(0, 60);
+  if (!emailOk(usuario) || senha.length < 16) return res.status(400).json({ erro: "Informe o Gmail e a senha de app de 16 letras." });
+  try {
+    const t = nodemailer.createTransport({ host: "smtp.gmail.com", port: 465, secure: true, auth: { user: usuario, pass: senha } });
+    await t.verify();
+  } catch (e) { return res.status(400).json({ erro: "O Gmail recusou o login. Confira o e-mail e a senha de app. (" + e.message.slice(0, 80) + ")" }); }
+  await db.doc("config_privada/app").set({ email: { usuario, senha, nome } }, { merge: true }); _cfg = null;
+  res.json({ ok: true });
+});
+adm.post("/email-teste", async (req, res) => { _cfg = null; res.json({ ok: await enviarLinkAcesso(req.user.email, "boasvindas") }); });
 app.use("/api/admin", adm);
 
 const porta = process.env.PORT || 8080;
