@@ -1,0 +1,48 @@
+name: Gerar imagem (Gemini no Vertex AI)
+on:
+  workflow_dispatch:
+    inputs:
+      pedido: { description: 'Prompt da imagem', required: true }
+      imagens: { description: 'IDs de imagens de referencia na pasta PARA EDITAR (virgula)', required: false, default: '' }
+      quadros: { description: 'idVideo@segundos@x1,y1,x2,y2;... (quadros recortados de video da PARA EDITAR)', required: false, default: '' }
+      n: { description: 'Quantas variacoes (1-4)', required: false, default: '1' }
+      proporcao: { description: 'Proporcao (ex.: 2:3, 1:1, 9:16)', required: false, default: '2:3' }
+      modelos: { description: 'Modelos em ordem', required: false, default: 'gemini-3-pro-image-preview,gemini-3.1-flash-image-preview' }
+      chave_publica: { description: 'Chave publica RSA (PEM) do Claude', required: true }
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - id: drive
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-repost@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - run: cp "${{ steps.drive.outputs.credentials_file_path }}" "$RUNNER_TEMP/drive.json"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth && sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python robo-video/gerar_imagem_vertex.py
+        env:
+          GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+          DRIVE_CREDS: ${{ runner.temp }}/drive.json
+          PEDIDO: ${{ inputs.pedido }}
+          IMAGENS: ${{ inputs.imagens }}
+          QUADROS: ${{ inputs.quadros }}
+          N: ${{ inputs.n }}
+          PROPORCAO: ${{ inputs.proporcao }}
+          MODELOS: ${{ inputs.modelos }}
+          CHAVE_PUBLICA: ${{ inputs.chave_publica }}
+      - name: Entregar (somente criptografado)
+        run: |
+          cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m "imagem ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:video-imagem-${{ github.run_id }}
