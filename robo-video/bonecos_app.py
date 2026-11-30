@@ -84,18 +84,18 @@ def extrair(resp):
             if "inlineData" in p: return p["inlineData"]["data"]
 
 def online(nome, cp):
-    for tent in range(3):
+    for tent in range(6):
         for mod in MODELOS:
             for loc in ("global", "us-central1"):
                 host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
                 try:
                     r = requests.post(f"https://{host}/v1/projects/{P}/locations/{loc}/publishers/google/models/{mod}:generateContent", headers=H(), json=cp, timeout=600)
                 except Exception as e: log(nome, mod, loc, "erro", e); continue
-                if not r.ok: log(nome, f"{mod}@{loc}", r.status_code, r.text[:160]); time.sleep(4); continue
+                if not r.ok: log(nome, f"{mod}@{loc}", r.status_code, r.text[:160]); time.sleep(20 if r.status_code == 429 else 4); continue
                 b = extrair(r.json())
                 if b:
                     open(f"saida/{nome}.png", "wb").write(base64.b64decode(b)); return f"{mod}@{loc}"
-        time.sleep(15)
+        time.sleep(45)
     return None
 
 def lote(lista, fase):
@@ -105,22 +105,25 @@ def lote(lista, fase):
     up = requests.post(f"https://storage.googleapis.com/upload/storage/v1/b/{BUCKET}/o", params={"uploadType": "media", "name": pref + "/entrada.jsonl"},
                        headers={**H(), "Content-Type": "application/jsonl"}, data=linhas.encode(), timeout=600)
     if not up.ok: log("lote: falha ao subir entrada", up.status_code, up.text[:200]); return set()
-    base = f"https://us-central1-aiplatform.googleapis.com/v1/projects/{P}/locations/us-central1/batchPredictionJobs"
-    job = requests.post(base, headers=H(), json={"displayName": f"bonecos-app-{fase}", "model": f"publishers/google/models/{MODELOS[0]}",
+    for loc in ("global", "us-central1"):
+        host = "aiplatform.googleapis.com" if loc == "global" else f"{loc}-aiplatform.googleapis.com"
+        job = requests.post(f"https://{host}/v1/projects/{P}/locations/{loc}/batchPredictionJobs", headers=H(), json={"displayName": f"bonecos-app-{fase}", "model": f"publishers/google/models/{MODELOS[0]}",
         "inputConfig": {"instancesFormat": "jsonl", "gcsSource": {"uris": [f"gs://{BUCKET}/{pref}/entrada.jsonl"]}},
         "outputConfig": {"predictionsFormat": "jsonl", "gcsDestination": {"outputUriPrefix": f"gs://{BUCKET}/{pref}/saida/"}}}, timeout=120)
-    if not job.ok: log("lote: não aceito", job.status_code, job.text[:300]); return set()
+        if job.ok: break
+        log("lote não aceito em", loc, job.status_code, job.text[:200])
+    if not job.ok: return set()
     nome_job = job.json()["name"]; log("lote criado:", nome_job)
     ini = time.time(); estado = ""
     while time.time() - ini < 75 * 60:
         time.sleep(30)
-        j = requests.get(f"https://us-central1-aiplatform.googleapis.com/v1/{nome_job}", headers=H(), timeout=60).json()
+        j = requests.get(f"https://{host}/v1/{nome_job}", headers=H(), timeout=60).json()
         estado = j.get("state", "")
         if estado in ("JOB_STATE_SUCCEEDED", "JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_PARTIALLY_SUCCEEDED", "JOB_STATE_EXPIRED"): break
     log("lote terminou:", estado, f"{int(time.time()-ini)} s")
     if estado not in ("JOB_STATE_SUCCEEDED", "JOB_STATE_PARTIALLY_SUCCEEDED"):
         if estado not in ("JOB_STATE_FAILED", "JOB_STATE_CANCELLED", "JOB_STATE_EXPIRED"):
-            requests.post(f"https://us-central1-aiplatform.googleapis.com/v1/{nome_job}:cancel", headers=H(), timeout=60)
+            requests.post(f"https://{host}/v1/{nome_job}:cancel", headers=H(), timeout=60)
         log("lote detalhe:", json.dumps(j.get("error", {}))[:300]); return set()
     feitos = set(); por_rotulo = {cp["labels"]["boneco"]: nome for nome, cp in lista}
     objs = requests.get(f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o", headers=H(), params={"prefix": pref + "/saida/"}, timeout=60).json().get("items", [])
@@ -146,7 +149,7 @@ for fase in ("P", "A", "B"):
     resto = [(n, cp) for n, cp in lista if n not in feitos]
     if resto:
         log(f"fase {fase}: {len(resto)} por chamada normal")
-        with ThreadPoolExecutor(6) as ex:
+        with ThreadPoolExecutor(2) as ex:
             for (n, _), usado in zip(resto, ex.map(lambda t: online(*t), resto)): log(n, "->", usado or "FALHOU")
 open("saida/relatorio.txt", "w").write("\n".join(rel))
 print("arquivos:", len([f for f in os.listdir("saida") if f.endswith(".png")]))
