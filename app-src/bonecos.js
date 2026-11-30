@@ -1,3 +1,4 @@
+import { PRONTOS } from "./bonecos-prontos.js";
 // Bonecos animados dos exercícios (SVG gerado por código, sem custo e sem arquivo de imagem).
 // Cada exercício tem duas poses (A = início, B = fim). O boneco é montado por cinemática inversa:
 // a pose diz onde ficam quadril, tronco, mãos e pés, e o código calcula cotovelos e joelhos.
@@ -119,6 +120,32 @@ export const POSES = {
 POSES.pranchaLateral.B = POSES.pranchaLateral.A;
 POSES.lsit.B = POSES.lsit.A;
 
+
+// ---------- bonecos 3D (imagens geradas no Vertex AI, pasta app/bonecos) ----------
+// Cada variação tem a pose A (início) e B (fim); o app alterna entre elas no ritmo do exercício.
+const SO_A = new Set(["prancha", "lsit"]);
+export function figura(p, nome = "") { const id = figura0(p, nome); return id && PRONTOS.has(id) ? id : null; }
+function figura0(p, nome = "") {
+  const n = nome.toLowerCase();
+  const ab = /aberta/.test(n) ? "aberta" : /fechada/.test(n) ? "fechada" : "militar";
+  const peg = /supinada/.test(n) ? "supinada" : "pronada";
+  switch (p) {
+    case "barra": return /false grip/.test(n) ? "barra-false-grip" : `barra-${peg}-${ab}`;
+    case "australiana": return `australiana-${peg}-${ab}`;
+    case "flexao": return `flexao-${ab}`;
+    case "paralela": return /barra reta/.test(n) ? "paralela-barra-reta" : "paralela";
+    case "abdominal": return /lateral/.test(n) ? "abdominal-lateral" : "abdominal-curtinho";
+    case "flexaoJoelho": return /rota/.test(n) ? null : "flexao-joelho";
+    default: return {
+      agachamento: "agachamento", afundo: "afundo", bulgaro: "bulgaro", elevacaoPelvica: "elevacao-pelvica", elevacaoPelvicaUni: "elevacao-pelvica-uni",
+      panturrilha: "panturrilha", pontaPes: "pontas-pes", lombar: "lombar", canivete: "canivete", remador: "remador", escalador: "escalador",
+      prancha: "prancha", pranchaLateral: "prancha-lateral", lsit: "lsit", extensaoQuadril: "extensao-quadril", abducaoQuadril: "abducao-quadril",
+    }[p] || null;
+  }
+}
+const src = (id, pose) => `bonecos/${id}-${SO_A.has(id) ? "a" : pose}.webp?v=1`;
+function img3d(id, modo) { return `<img class="b3d" src="${src(id, modo === "iso" ? "b" : "a")}" alt="" loading="lazy" decoding="async">`; }
+
 // ---------- desenho ----------
 function esqueleto(po) {
   const ombro = soma(po.q, dirv(po.t), L.tronco);
@@ -182,7 +209,8 @@ export function curva(modo, f) {
   if (modo === "neg") return f < 0.15 ? e(f / 0.15) : f < 0.25 ? 1 : f < 0.9 ? 1 - e((f - 0.25) / 0.65) : 0;
   return f < 0.45 ? e(f / 0.45) : f < 0.55 ? 1 : f < 0.95 ? 1 - e((f - 0.55) / 0.4) : 0;
 }
-export function svgEstatico(chave, modo = "rep") {
+export function svgEstatico(chave, modo = "rep", nome = "") {
+  const id = figura(chave, nome); if (id) return img3d(id, modo);
   const ex = POSES[chave] || POSES.agachamento, t = modo === "iso" ? 1 : 0.6;
   const s = esqueleto(interp(ex.A, ex.B, t));
   const pts = [s.cab, s.ombro, ...s.bracos.flat(), ...s.pernas.flat()];
@@ -192,8 +220,17 @@ export function svgEstatico(chave, modo = "rep") {
   return `<svg viewBox="${(cx - lado / 2).toFixed(0)} ${(cy - lado / 2).toFixed(0)} ${lado.toFixed(0)} ${lado.toFixed(0)}" xmlns="http://www.w3.org/2000/svg">${desenhar(chave, t, { borda: "#f4f5f7" })}</svg>`;
 }
 const vivos = new Set();
-export function animar(el, chave, modo = "rep", dur, cores) {
+export function animar(el, chave, modo = "rep", dur, cores, nome = "") {
   const d = dur || (modo === "neg" ? 4200 : modo === "iso" ? 3600 : modo === "lento" ? 4400 : 2400);
+  const id = figura(chave, nome);
+  if (id) { // boneco 3D: pose A embaixo, pose B por cima com a opacidade seguindo o movimento
+    el.innerHTML = `<div class="b3d-palco"><img class="b3d" src="${src(id, "a")}" alt=""><img class="b3d b" src="${src(id, "b")}" alt=""></div>`;
+    if (SO_A.has(id)) { el.querySelector(".b").remove(); return () => {}; }
+    const b = el.querySelector(".b"), ini = performance.now();
+    const passo = (agora) => { const t = curva(modo, ((agora - ini) % d) / d); const x = Math.min(1, Math.max(0, (t - 0.4) / 0.2)); b.style.opacity = (x * x * (3 - 2 * x)).toFixed(3); };
+    const item = { el, passo }; vivos.add(item); if (vivos.size === 1) requestAnimationFrame(loop);
+    return () => vivos.delete(item);
+  }
   el.innerHTML = `<svg viewBox="-10 10 220 205" xmlns="http://www.w3.org/2000/svg"></svg>`;
   const svg = el.firstChild; const ini = performance.now();
   const item = { el, passo: (agora) => { svg.innerHTML = desenhar(chave, curva(modo, ((agora - ini) % d) / d), cores); } };

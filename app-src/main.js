@@ -235,7 +235,7 @@ async function telaInicio(diaSel) {
     <div class="dias">${sem.dias.map((x) => `<a class="dia ${ls.get(chaveFeito(c.id, si, x.d), false) ? "ok" : ""}" href="#/dia/${c.id}/${si}/${x.d}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${DIAS_LONGO[x.d]}</b><span>${esc(x.foco)} · ${contaEx(x)} exercícios</span></span><span class="seta">›</span></a>`).join("")}</div>
     ${outrosCursos()}${instalarDica()}${avisoLegal(c.titulo)}`;
   const heroEx = dia ? (blocosDoDia(dia).find((b) => !b.aq) || blocosDoDia(dia)[0]).ex[0] : null;
-  if ($("#heroBon")) animar($("#heroBon"), heroEx.p, heroEx.m, undefined, { perto: "#ffffff", longe: "#6b707b", chao: "rgba(255,255,255,.12)", equip: "#6b707b", borda: "#24262d" });
+  if ($("#heroBon")) animar($("#heroBon"), heroEx.p, heroEx.m, undefined, { perto: "#ffffff", longe: "#6b707b", chao: "rgba(255,255,255,.12)", equip: "#6b707b", borda: "#24262d" }, heroEx.n);
   tela.querySelectorAll(".semana button").forEach((b) => (b.onclick = () => telaInicio(+b.dataset.d)));
   tela.querySelectorAll("#cursos .chip").forEach((b) => (b.onclick = () => { ls.set("curso", b.dataset.c); telaInicio(ds); }));
   tela.querySelectorAll("#semanas .chip").forEach((b) => (b.onclick = () => { ls.set("semana:" + c.id, +b.dataset.s); telaInicio(ds); }));
@@ -277,7 +277,7 @@ async function telaDia(cid, si, d) {
     <div class="resumo"><span>${contaEx(dia)} exercícios</span><span>⏱ Descanso ${esc(c.programa.descanso)}</span></div>
     <div class="dica">🔁 <b>Ciclo</b> = fazer os exercícios do bloco em sequência, sem intervalo. Descanse só no fim do ciclo. Toque em um exercício para ver como é.</div>
     ${blocos.map((b, bi) => `<div class="bloco ${b.aq ? "aq" : ""} ${b.extra ? "extra" : ""}"><div class="bloco-t">${esc(b.t)}</div><div class="lista">
-      ${b.ex.map((e, ei) => { const k = bi + "-" + ei; return `<div class="ex ${marc.includes(k) ? "marcado" : ""}" data-k="${k}"><span class="mini-b">${svgEstatico(e.p, e.m)}</span>
+      ${b.ex.map((e, ei) => { const k = bi + "-" + ei; return `<div class="ex ${marc.includes(k) ? "marcado" : ""}" data-k="${k}"><span class="mini-b">${svgEstatico(e.p, e.m, e.n)}</span>
         <span class="t"><b>${esc(e.n)}</b><span class="r"><span class="reps">${esc(e.r)}${/^\d/.test(e.r) && !/seg/.test(e.r) ? " reps" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</span></span>
         <span class="check" data-c="${k}">✓</span></div>`; }).join("")}
       ${b.obs ? `<div class="obs">${esc(b.obs)}</div>` : ""}</div></div>`).join("")}
@@ -315,7 +315,7 @@ function abrirExercicio(cid, todos, i) {
     ${EXPLICA[e.m] ? `<p class="explica">${EXPLICA[e.m]}</p>` : ""}
     <div class="acoes">${e.a ? `<a class="btn" href="#/aula/${cid}/${e.a}">▶ Assistir à aula deste exercício</a>` : ""}
       ${prox ? `<button class="btn sec" id="prox"><span class="sub peq" style="display:block;font-weight:500">Próximo exercício</span>${esc(prox.n)} →</button>` : `<button class="btn sec" id="fim">Fechar</button>`}</div>`;
-  pararAnim = animar($("#palco", f), e.p, e.m);
+  pararAnim = animar($("#palco", f), e.p, e.m, undefined, undefined, e.n);
   $(".fechar", f).onclick = fecharFolha;
   if ($("#prox", f)) $("#prox", f).onclick = () => abrirExercicio(cid, todos, i + 1);
   if ($("#fim", f)) $("#fim", f).onclick = fecharFolha;

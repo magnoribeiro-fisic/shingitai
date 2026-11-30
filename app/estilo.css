@@ -155,3 +155,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;b
 .aviso-legal{margin:32px -4px 8px;padding-top:20px;border-top:1px solid #e4e4e7;text-align:center;font-size:12px;line-height:1.5;color:#71717a}
 .aviso-legal b{display:block;color:#111113;font-size:14px;margin-bottom:8px}
 .aviso-legal p{margin:0 0 8px}
+
+/* bonecos 3D */
+.b3d-palco{position:relative;width:100%;height:100%}
+.b3d-palco .b3d{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.b3d-palco .b3d.b{opacity:0}
+.palco .b3d-palco{width:94%;height:94%;mix-blend-mode:multiply}
+.ex .mini-b{background:#fff}
+.ex .mini-b .b3d{width:100%;height:100%;object-fit:contain}
+.hero .bon .b3d-palco{aspect-ratio:1/1;background:#fff;border-radius:18px}
