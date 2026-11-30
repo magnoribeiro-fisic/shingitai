@@ -1,0 +1,174 @@
+# Bonecos 3D do app do aluno — 1 entrada por variação de exercício (pose A = início, B = fim).
+# Cores seguem o doc do projeto "mapa-muscular-exercicios": forte (nível 1), claro (nível 2), sem cor.
+# Gera robo-video/bonecos_app_spec.json (lido pelo workflow gerar-bonecos-app).
+import json, os
+
+BARRA_FIXA = "a horizontal steel pull-up bar held high above the head, mounted on two gray posts"
+BARRA_BAIXA = "a low horizontal steel bar at hip height mounted on two short gray posts"
+PARALELA = "two parallel gray dip bars at hip height"
+
+def barra(pegada, abertura):
+    mao = {"pronada": "overhand grip (palms facing AWAY from the body, knuckles toward the camera side)",
+           "supinada": "underhand grip (palms facing TOWARD the body/face)"}[pegada]
+    larg = {"aberta": "hands clearly WIDER than shoulder width",
+            "militar": "hands exactly at shoulder width",
+            "fechada": "hands CLOSE together, about one fist apart, in the middle of the bar"}[abertura]
+    return mao, larg
+
+V = []
+def add(id, view, equip, A, B, forte, claro, sem, single=False):
+    V.append(dict(id=id, view=view, equip=equip, A=A, B=None if single else B, forte=forte, claro=claro, sem=sem))
+
+# ---------------- BARRA FIXA ----------------
+VB = "seen from BEHIND, slightly to the side (3/4 back view), like the reference image"
+MAPA_BARRA = {
+    ("pronada", "aberta"): ("latissimus dorsi (upper/outer part) AND the whole upper back on both sides: middle and lower trapezius, rhomboids, infraspinatus, teres major and rear deltoids",
+                            "biceps (medium red, clearly visible)", "forearms, neck/upper trapezius, lower back, chest"),
+    ("pronada", "militar"): ("latissimus dorsi",
+                             "biceps (medium red, clearly visible), brachialis/brachioradialis, rhomboids and middle trapezius between the shoulder blades, teres major",
+                             "chest, front deltoids, upper trapezius, lower back"),
+    ("pronada", "fechada"): ("lower latissimus dorsi AND the middle of the back between the shoulder blades (rhomboids + middle trapezius)",
+                             "forearms (brachioradialis + flexors, clearly visible), biceps, brachialis",
+                             "all deltoids, neck/upper trapezius, lower back"),
+    ("supinada", "aberta"): ("latissimus dorsi, biceps", "brachialis", "chest, deltoids, forearms, lower back"),
+    ("supinada", "militar"): ("latissimus dorsi, biceps", "brachialis", "chest, deltoids, forearms, lower back"),
+    ("supinada", "fechada"): ("biceps, latissimus dorsi", "brachialis", "chest, deltoids, forearms, lower back"),
+}
+for (peg, ab), (fo, cl, se) in MAPA_BARRA.items():
+    mao, larg = barra(peg, ab)
+    add(f"barra-{peg}-{ab}", VB, BARRA_FIXA,
+        f"PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}, feet off the ground, legs straight and together, body vertical.",
+        f"PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, {mao}, {larg}, legs straight and together, body vertical.",
+        fo, cl, se)
+add("barra-false-grip", VB, BARRA_FIXA,
+    "FALSE GRIP HANG: hanging from the bar with arms straight, hands in FALSE GRIP (wrists bent over the top of the bar, the bar resting at the base of the palm, knuckles above the bar), hands at shoulder width, legs straight.",
+    "FALSE GRIP PULL HOLD: same false grip (wrists bent over the top of the bar), body pulled up with elbows bent at about 90 degrees, legs straight.",
+    "forearm flexors and wrist muscles, latissimus dorsi", "biceps, brachialis", "chest, deltoids, lower back")
+
+# ---------------- AUSTRALIANA (remada invertida) ----------------
+VA = "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible"
+for peg in ("pronada", "supinada"):
+    for ab in ("aberta", "militar", "fechada"):
+        mao, larg = barra(peg, ab)
+        if ab == "fechada": fo, cl = "middle of the back between the shoulder blades (rhomboids + middle trapezius), latissimus dorsi", "biceps, forearms, rear deltoids"
+        elif peg == "supinada": fo, cl = "latissimus dorsi, biceps", "rhomboids/middle trapezius, rear deltoids"
+        else: fo, cl = "middle of the back (rhomboids + middle trapezius), latissimus dorsi", "rear deltoids, biceps"
+        add(f"australiana-{peg}-{ab}", VA, BARRA_BAIXA,
+            f"AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+            f"AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+            fo, cl, "chest, front deltoids, lower back")
+
+# ---------------- FLEXÃO ----------------
+VF = "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration"
+FLEX = {
+    "aberta": ("hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees",
+               "middle of the chest (sternal pectoralis), wide area", "front deltoid", "triceps, side and rear deltoids, back"),
+    "militar": ("hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards",
+                "triceps, front deltoid", "upper and middle chest", "side and rear deltoids, back"),
+    "fechada": ("hands CLOSE together under the middle of the chest (narrow push-up)",
+                "triceps AND the inner chest (strip of the pectoralis next to the sternum)", "rest of the chest, front deltoid", "side and rear deltoids, back"),
+}
+for ab, (maos, fo, cl, se) in FLEX.items():
+    add(f"flexao-{ab}", VF, "the floor only (no equipment)",
+        f"PUSH-UP, TOP position: straight-arm plank on the floor, {maos}, body perfectly straight from head to heels, feet together on the toes.",
+        f"PUSH-UP, BOTTOM position: same hand placement ({maos}), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+        fo, cl, se)
+
+# ---------------- PARALELA ----------------
+VP = "seen from the side and slightly from the front (3/4 front-side view)"
+add("paralela", VP, PARALELA,
+    "PARALLEL BAR DIP, TOP: supported on the two parallel bars with arms fully straight, torso slightly leaning forward, knees bent and ankles crossed behind, feet off the ground.",
+    "PARALLEL BAR DIP, BOTTOM: elbows bent to about 90 degrees pointing backwards, shoulders slightly below the elbows' height line, torso leaning forward, knees bent, feet off the ground.",
+    "lower chest, triceps", "front deltoid", "back, biceps")
+add("paralela-barra-reta", VP, "a single horizontal straight steel bar at hip height in front of the body (straight bar dip)",
+    "STRAIGHT BAR DIP, TOP: both hands on top of ONE straight horizontal bar in front of the hips, arms fully straight, body leaning forward over the bar, legs hanging slightly forward, feet off the ground.",
+    "STRAIGHT BAR DIP, BOTTOM: same single bar, elbows bent to about 90 degrees pointing backwards, chest close to the bar, torso leaning forward, feet off the ground.",
+    "triceps, lower chest", "front deltoid", "back, biceps")
+
+# ---------------- PERNAS ----------------
+VL = "seen from the side and slightly from the front (3/4 front-side view)"
+add("agachamento", VL, "the floor only",
+    "BODYWEIGHT SQUAT, START: standing tall, feet shoulder-width apart, arms extended forward at shoulder height.",
+    "BODYWEIGHT SQUAT, BOTTOM: hips pushed back and down until thighs are parallel to the floor, knees over the toes, heels flat, chest up, arms extended forward for balance.",
+    "quadriceps, gluteus maximus", "adductors, calves", "hamstrings, upper body")
+add("afundo", VL, "the floor only",
+    "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
+    "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
+    "quadriceps and gluteus of the FRONT leg", "adductors and hamstrings of the front leg", "back leg, upper body")
+add("bulgaro", VL, "a gray flat bench behind the body",
+    "BULGARIAN SPLIT SQUAT, START: standing on the front leg, the top of the rear foot resting on the bench behind, torso upright, hands on the hips.",
+    "BULGARIAN SPLIT SQUAT, BOTTOM: front knee bent to 90 degrees, rear knee close to the floor, rear foot still on the bench, torso upright, hands on the hips.",
+    "quadriceps and gluteus of the FRONT leg", "adductors and hamstrings of the front leg", "rear leg, upper body")
+VG = "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear"
+add("elevacao-pelvica", VG, "the floor only",
+    "GLUTE BRIDGE, START: lying on the back on the floor, knees bent, both feet flat on the floor close to the glutes, arms along the body palms down, hips resting on the floor.",
+    "GLUTE BRIDGE, TOP: same position but the hips LIFTED high so knees, hips and shoulders form one straight diagonal line, upper back and shoulders still on the floor, both feet flat, arms on the floor. The body must not overlap itself; clear space between the hips and the floor.",
+    "gluteus maximus", "hamstrings, gluteus medius", "quadriceps, lower back, abs")
+add("elevacao-pelvica-uni", VG, "the floor only",
+    "SINGLE-LEG GLUTE BRIDGE, START: lying on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in line with the bent knee's thigh, arms on the floor, hips on the floor.",
+    "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
+    "gluteus maximus of the SUPPORT leg (the bent one)", "hamstrings and gluteus medius of the support leg", "quadriceps, lower back, raised leg")
+add("panturrilha", VL, "the floor only",
+    "STANDING CALF RAISE, START: standing tall, feet hip-width, heels flat on the floor, hands on the hips.",
+    "STANDING CALF RAISE, TOP: same, rising high on the balls of the feet / tiptoes, heels lifted, legs straight.",
+    "calves (gastrocnemius)", "soleus", "everything else")
+add("pontas-pes", "seen exactly from the SIDE (profile view), the shins clearly visible", "a light gray wall behind the back",
+    "TIBIALIS RAISE, START: standing with the back and glutes leaning against the wall, feet about one foot-length away from the wall, both feet flat on the floor.",
+    "TIBIALIS RAISE, TOP: same, toes and front of the feet LIFTED up toward the shins while the heels stay on the floor.",
+    "tibialis anterior (front of the shin)", "", "calves, thighs, upper body")
+
+# ---------------- ABDÔMEN / CORE ----------------
+VC = "seen from the side and slightly from the front and above (3/4 front-side view) so the abdomen is visible"
+add("abdominal-curtinho", VC, "the floor only",
+    "CRUNCH, START: lying on the back, knees bent, feet flat, hands lightly behind the ears, head and shoulders on the floor.",
+    "CRUNCH, TOP: same, head and shoulder blades lifted off the floor by curling the upper spine, lower back still on the floor, feet flat.",
+    "upper rectus abdominis", "lower rectus abdominis, obliques", "hip flexors, legs")
+add("abdominal-lateral", VC, "the floor only",
+    "LATERAL CRUNCH (heel touches), START: lying on the back, knees bent, feet flat and a bit apart, head and shoulders slightly lifted, arms straight along the body.",
+    "LATERAL CRUNCH (heel touches), END: same, shoulders lifted and the trunk bent sideways so the right hand reaches the right heel.",
+    "obliques (on the side that bends)", "rectus abdominis", "legs, chest")
+add("lombar", "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible", "the floor only",
+    "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
+    "SUPERMAN (skydiver), TOP: same, arms, chest and straight legs all lifted off the floor at the same time, only the belly and hips on the floor.",
+    "lower back (erector spinae)", "gluteus maximus, hamstrings, rear deltoids and upper back", "abs, chest")
+add("canivete", VC, "the floor only",
+    "V-UP, START: lying flat on the back, arms straight overhead on the floor, legs straight together.",
+    "V-UP, TOP: body folded into a V, balancing on the glutes, straight legs and straight arms raised so the hands reach the toes.",
+    "the whole rectus abdominis", "hip flexors", "chest, back")
+add("remador", VC, "the floor only",
+    "SIT-UP ROWER (abdominal remador), START: lying on the back, legs straight and slightly lifted off the floor, arms straight overhead.",
+    "SIT-UP ROWER, END: sitting up balanced on the glutes, knees pulled into the chest, arms hugging around the knees.",
+    "rectus abdominis", "hip flexors, obliques", "chest, back")
+add("escalador", VF, "the floor only",
+    "MOUNTAIN CLIMBER: straight-arm plank, hands under the shoulders, body straight, the RIGHT knee driven forward under the chest, left leg extended back.",
+    "MOUNTAIN CLIMBER: same plank, now the LEFT knee driven forward under the chest, right leg extended back.",
+    "lower abdominals, hip flexors", "front deltoids, quadriceps, obliques", "back")
+add("prancha", VF, "the floor only",
+    "FOREARM PLANK: on the forearms (elbows under the shoulders) and toes, body perfectly straight from head to heels, looking at the floor.",
+    None, "rectus abdominis", "obliques, front deltoids, gluteus, quadriceps", "back, chest", single=True)
+add("prancha-lateral", "seen from the FRONT, the body sideways to the camera with the belly facing the viewer", "the floor only",
+    "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips LOWERED close to the floor, top hand on the hip.",
+    "SIDE PLANK, HIGH: same, hips LIFTED so the body is a straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
+    "obliques of the BOTTOM side", "gluteus medius and shoulder of the bottom side", "top side, legs")
+add("lsit", VP, "two low parallettes (small parallel bars) on the floor",
+    "L-SIT: supported on two low parallettes with arms fully straight, shoulders pushed down, legs straight together and lifted HORIZONTAL forming an L with the torso, feet off the floor.",
+    None, "rectus abdominis, hip flexors", "triceps, quadriceps, latissimus dorsi", "chest", single=True)
+
+# ---------------- QUADRIL / POSTERIOR ----------------
+add("extensao-quadril", "seen exactly from the SIDE (profile view)", "the floor only",
+    "QUADRUPED HIP EXTENSION, START: on hands and knees (all fours), hands under the shoulders, knees under the hips, back flat.",
+    "QUADRUPED HIP EXTENSION, TOP: same all fours, one leg extended straight back and lifted to hip height in line with the back, back flat.",
+    "gluteus maximus of the moving leg", "hamstrings of the moving leg", "arms, chest, support leg")
+add("abducao-quadril", "seen from the FRONT, the body lying sideways with the belly facing the viewer", "the floor only",
+    "SIDE-LYING HIP ABDUCTION, START: lying on one side supported on the bottom forearm, legs straight and stacked together.",
+    "SIDE-LYING HIP ABDUCTION, TOP: same, the TOP leg raised straight up to about 45 degrees, toes pointing forward.",
+    "gluteus medius of the top leg (side of the hip)", "upper gluteus maximus of the top leg", "bottom leg, upper body")
+add("flexao-joelho", "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible", "a light gray wall in front of the body",
+    "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
+    "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
+    "hamstrings of the moving leg", "calf of the moving leg", "upper body, support leg")
+
+if __name__ == "__main__":
+    out = os.path.join(os.path.dirname(__file__), "bonecos_app_spec.json")
+    json.dump(V, open(out, "w"), ensure_ascii=False, indent=1)
+    print(len(V), "variações,", sum(2 if v["B"] else 1 for v in V), "imagens")

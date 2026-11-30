@@ -1,0 +1,372 @@
+[
+ {
+  "id": "barra-pronada-aberta",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
+  "forte": "latissimus dorsi (upper/outer part) AND the whole upper back on both sides: middle and lower trapezius, rhomboids, infraspinatus, teres major and rear deltoids",
+  "claro": "biceps (medium red, clearly visible)",
+  "sem": "forearms, neck/upper trapezius, lower back, chest"
+ },
+ {
+  "id": "barra-pronada-militar",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands exactly at shoulder width, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands exactly at shoulder width, legs straight and together, body vertical.",
+  "forte": "latissimus dorsi",
+  "claro": "biceps (medium red, clearly visible), brachialis/brachioradialis, rhomboids and middle trapezius between the shoulder blades, teres major",
+  "sem": "chest, front deltoids, upper trapezius, lower back"
+ },
+ {
+  "id": "barra-pronada-fechada",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
+  "forte": "lower latissimus dorsi AND the middle of the back between the shoulder blades (rhomboids + middle trapezius)",
+  "claro": "forearms (brachioradialis + flexors, clearly visible), biceps, brachialis",
+  "sem": "all deltoids, neck/upper trapezius, lower back"
+ },
+ {
+  "id": "barra-supinada-aberta",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
+  "forte": "latissimus dorsi, biceps",
+  "claro": "brachialis",
+  "sem": "chest, deltoids, forearms, lower back"
+ },
+ {
+  "id": "barra-supinada-militar",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, legs straight and together, body vertical.",
+  "forte": "latissimus dorsi, biceps",
+  "claro": "brachialis",
+  "sem": "chest, deltoids, forearms, lower back"
+ },
+ {
+  "id": "barra-supinada-fechada",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
+  "forte": "biceps, latissimus dorsi",
+  "claro": "brachialis",
+  "sem": "chest, deltoids, forearms, lower back"
+ },
+ {
+  "id": "barra-false-grip",
+  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "FALSE GRIP HANG: hanging from the bar with arms straight, hands in FALSE GRIP (wrists bent over the top of the bar, the bar resting at the base of the palm, knuckles above the bar), hands at shoulder width, legs straight.",
+  "B": "FALSE GRIP PULL HOLD: same false grip (wrists bent over the top of the bar), body pulled up with elbows bent at about 90 degrees, legs straight.",
+  "forte": "forearm flexors and wrist muscles, latissimus dorsi",
+  "claro": "biceps, brachialis",
+  "sem": "chest, deltoids, lower back"
+ },
+ {
+  "id": "australiana-pronada-aberta",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "middle of the back (rhomboids + middle trapezius), latissimus dorsi",
+  "claro": "rear deltoids, biceps",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "australiana-pronada-militar",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands exactly at shoulder width, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "middle of the back (rhomboids + middle trapezius), latissimus dorsi",
+  "claro": "rear deltoids, biceps",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "australiana-pronada-fechada",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "middle of the back between the shoulder blades (rhomboids + middle trapezius), latissimus dorsi",
+  "claro": "biceps, forearms, rear deltoids",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "australiana-supinada-aberta",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "latissimus dorsi, biceps",
+  "claro": "rhomboids/middle trapezius, rear deltoids",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "australiana-supinada-militar",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "latissimus dorsi, biceps",
+  "claro": "rhomboids/middle trapezius, rear deltoids",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "australiana-supinada-fechada",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible",
+  "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
+  "B": "AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+  "forte": "middle of the back between the shoulder blades (rhomboids + middle trapezius), latissimus dorsi",
+  "claro": "biceps, forearms, rear deltoids",
+  "sem": "chest, front deltoids, lower back"
+ },
+ {
+  "id": "flexao-aberta",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
+  "equip": "the floor only (no equipment)",
+  "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees, body perfectly straight from head to heels, feet together on the toes.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "forte": "middle of the chest (sternal pectoralis), wide area",
+  "claro": "front deltoid",
+  "sem": "triceps, side and rear deltoids, back"
+ },
+ {
+  "id": "flexao-militar",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
+  "equip": "the floor only (no equipment)",
+  "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards, body perfectly straight from head to heels, feet together on the toes.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "forte": "triceps, front deltoid",
+  "claro": "upper and middle chest",
+  "sem": "side and rear deltoids, back"
+ },
+ {
+  "id": "flexao-fechada",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
+  "equip": "the floor only (no equipment)",
+  "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands CLOSE together under the middle of the chest (narrow push-up), body perfectly straight from head to heels, feet together on the toes.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands CLOSE together under the middle of the chest (narrow push-up)), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "forte": "triceps AND the inner chest (strip of the pectoralis next to the sternum)",
+  "claro": "rest of the chest, front deltoid",
+  "sem": "side and rear deltoids, back"
+ },
+ {
+  "id": "paralela",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "two parallel gray dip bars at hip height",
+  "A": "PARALLEL BAR DIP, TOP: supported on the two parallel bars with arms fully straight, torso slightly leaning forward, knees bent and ankles crossed behind, feet off the ground.",
+  "B": "PARALLEL BAR DIP, BOTTOM: elbows bent to about 90 degrees pointing backwards, shoulders slightly below the elbows' height line, torso leaning forward, knees bent, feet off the ground.",
+  "forte": "lower chest, triceps",
+  "claro": "front deltoid",
+  "sem": "back, biceps"
+ },
+ {
+  "id": "paralela-barra-reta",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "a single horizontal straight steel bar at hip height in front of the body (straight bar dip)",
+  "A": "STRAIGHT BAR DIP, TOP: both hands on top of ONE straight horizontal bar in front of the hips, arms fully straight, body leaning forward over the bar, legs hanging slightly forward, feet off the ground.",
+  "B": "STRAIGHT BAR DIP, BOTTOM: same single bar, elbows bent to about 90 degrees pointing backwards, chest close to the bar, torso leaning forward, feet off the ground.",
+  "forte": "triceps, lower chest",
+  "claro": "front deltoid",
+  "sem": "back, biceps"
+ },
+ {
+  "id": "agachamento",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "the floor only",
+  "A": "BODYWEIGHT SQUAT, START: standing tall, feet shoulder-width apart, arms extended forward at shoulder height.",
+  "B": "BODYWEIGHT SQUAT, BOTTOM: hips pushed back and down until thighs are parallel to the floor, knees over the toes, heels flat, chest up, arms extended forward for balance.",
+  "forte": "quadriceps, gluteus maximus",
+  "claro": "adductors, calves",
+  "sem": "hamstrings, upper body"
+ },
+ {
+  "id": "afundo",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "the floor only",
+  "A": "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
+  "B": "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
+  "forte": "quadriceps and gluteus of the FRONT leg",
+  "claro": "adductors and hamstrings of the front leg",
+  "sem": "back leg, upper body"
+ },
+ {
+  "id": "bulgaro",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "a gray flat bench behind the body",
+  "A": "BULGARIAN SPLIT SQUAT, START: standing on the front leg, the top of the rear foot resting on the bench behind, torso upright, hands on the hips.",
+  "B": "BULGARIAN SPLIT SQUAT, BOTTOM: front knee bent to 90 degrees, rear knee close to the floor, rear foot still on the bench, torso upright, hands on the hips.",
+  "forte": "quadriceps and gluteus of the FRONT leg",
+  "claro": "adductors and hamstrings of the front leg",
+  "sem": "rear leg, upper body"
+ },
+ {
+  "id": "elevacao-pelvica",
+  "view": "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear",
+  "equip": "the floor only",
+  "A": "GLUTE BRIDGE, START: lying on the back on the floor, knees bent, both feet flat on the floor close to the glutes, arms along the body palms down, hips resting on the floor.",
+  "B": "GLUTE BRIDGE, TOP: same position but the hips LIFTED high so knees, hips and shoulders form one straight diagonal line, upper back and shoulders still on the floor, both feet flat, arms on the floor. The body must not overlap itself; clear space between the hips and the floor.",
+  "forte": "gluteus maximus",
+  "claro": "hamstrings, gluteus medius",
+  "sem": "quadriceps, lower back, abs"
+ },
+ {
+  "id": "elevacao-pelvica-uni",
+  "view": "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear",
+  "equip": "the floor only",
+  "A": "SINGLE-LEG GLUTE BRIDGE, START: lying on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in line with the bent knee's thigh, arms on the floor, hips on the floor.",
+  "B": "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
+  "forte": "gluteus maximus of the SUPPORT leg (the bent one)",
+  "claro": "hamstrings and gluteus medius of the support leg",
+  "sem": "quadriceps, lower back, raised leg"
+ },
+ {
+  "id": "panturrilha",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "the floor only",
+  "A": "STANDING CALF RAISE, START: standing tall, feet hip-width, heels flat on the floor, hands on the hips.",
+  "B": "STANDING CALF RAISE, TOP: same, rising high on the balls of the feet / tiptoes, heels lifted, legs straight.",
+  "forte": "calves (gastrocnemius)",
+  "claro": "soleus",
+  "sem": "everything else"
+ },
+ {
+  "id": "pontas-pes",
+  "view": "seen exactly from the SIDE (profile view), the shins clearly visible",
+  "equip": "a light gray wall behind the back",
+  "A": "TIBIALIS RAISE, START: standing with the back and glutes leaning against the wall, feet about one foot-length away from the wall, both feet flat on the floor.",
+  "B": "TIBIALIS RAISE, TOP: same, toes and front of the feet LIFTED up toward the shins while the heels stay on the floor.",
+  "forte": "tibialis anterior (front of the shin)",
+  "claro": "",
+  "sem": "calves, thighs, upper body"
+ },
+ {
+  "id": "abdominal-curtinho",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view) so the abdomen is visible",
+  "equip": "the floor only",
+  "A": "CRUNCH, START: lying on the back, knees bent, feet flat, hands lightly behind the ears, head and shoulders on the floor.",
+  "B": "CRUNCH, TOP: same, head and shoulder blades lifted off the floor by curling the upper spine, lower back still on the floor, feet flat.",
+  "forte": "upper rectus abdominis",
+  "claro": "lower rectus abdominis, obliques",
+  "sem": "hip flexors, legs"
+ },
+ {
+  "id": "abdominal-lateral",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view) so the abdomen is visible",
+  "equip": "the floor only",
+  "A": "LATERAL CRUNCH (heel touches), START: lying on the back, knees bent, feet flat and a bit apart, head and shoulders slightly lifted, arms straight along the body.",
+  "B": "LATERAL CRUNCH (heel touches), END: same, shoulders lifted and the trunk bent sideways so the right hand reaches the right heel.",
+  "forte": "obliques (on the side that bends)",
+  "claro": "rectus abdominis",
+  "sem": "legs, chest"
+ },
+ {
+  "id": "lombar",
+  "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible",
+  "equip": "the floor only",
+  "A": "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
+  "B": "SUPERMAN (skydiver), TOP: same, arms, chest and straight legs all lifted off the floor at the same time, only the belly and hips on the floor.",
+  "forte": "lower back (erector spinae)",
+  "claro": "gluteus maximus, hamstrings, rear deltoids and upper back",
+  "sem": "abs, chest"
+ },
+ {
+  "id": "canivete",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view) so the abdomen is visible",
+  "equip": "the floor only",
+  "A": "V-UP, START: lying flat on the back, arms straight overhead on the floor, legs straight together.",
+  "B": "V-UP, TOP: body folded into a V, balancing on the glutes, straight legs and straight arms raised so the hands reach the toes.",
+  "forte": "the whole rectus abdominis",
+  "claro": "hip flexors",
+  "sem": "chest, back"
+ },
+ {
+  "id": "remador",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view) so the abdomen is visible",
+  "equip": "the floor only",
+  "A": "SIT-UP ROWER (abdominal remador), START: lying on the back, legs straight and slightly lifted off the floor, arms straight overhead.",
+  "B": "SIT-UP ROWER, END: sitting up balanced on the glutes, knees pulled into the chest, arms hugging around the knees.",
+  "forte": "rectus abdominis",
+  "claro": "hip flexors, obliques",
+  "sem": "chest, back"
+ },
+ {
+  "id": "escalador",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
+  "equip": "the floor only",
+  "A": "MOUNTAIN CLIMBER: straight-arm plank, hands under the shoulders, body straight, the RIGHT knee driven forward under the chest, left leg extended back.",
+  "B": "MOUNTAIN CLIMBER: same plank, now the LEFT knee driven forward under the chest, right leg extended back.",
+  "forte": "lower abdominals, hip flexors",
+  "claro": "front deltoids, quadriceps, obliques",
+  "sem": "back"
+ },
+ {
+  "id": "prancha",
+  "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
+  "equip": "the floor only",
+  "A": "FOREARM PLANK: on the forearms (elbows under the shoulders) and toes, body perfectly straight from head to heels, looking at the floor.",
+  "B": null,
+  "forte": "rectus abdominis",
+  "claro": "obliques, front deltoids, gluteus, quadriceps",
+  "sem": "back, chest"
+ },
+ {
+  "id": "prancha-lateral",
+  "view": "seen from the FRONT, the body sideways to the camera with the belly facing the viewer",
+  "equip": "the floor only",
+  "A": "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips LOWERED close to the floor, top hand on the hip.",
+  "B": "SIDE PLANK, HIGH: same, hips LIFTED so the body is a straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
+  "forte": "obliques of the BOTTOM side",
+  "claro": "gluteus medius and shoulder of the bottom side",
+  "sem": "top side, legs"
+ },
+ {
+  "id": "lsit",
+  "view": "seen from the side and slightly from the front (3/4 front-side view)",
+  "equip": "two low parallettes (small parallel bars) on the floor",
+  "A": "L-SIT: supported on two low parallettes with arms fully straight, shoulders pushed down, legs straight together and lifted HORIZONTAL forming an L with the torso, feet off the floor.",
+  "B": null,
+  "forte": "rectus abdominis, hip flexors",
+  "claro": "triceps, quadriceps, latissimus dorsi",
+  "sem": "chest"
+ },
+ {
+  "id": "extensao-quadril",
+  "view": "seen exactly from the SIDE (profile view)",
+  "equip": "the floor only",
+  "A": "QUADRUPED HIP EXTENSION, START: on hands and knees (all fours), hands under the shoulders, knees under the hips, back flat.",
+  "B": "QUADRUPED HIP EXTENSION, TOP: same all fours, one leg extended straight back and lifted to hip height in line with the back, back flat.",
+  "forte": "gluteus maximus of the moving leg",
+  "claro": "hamstrings of the moving leg",
+  "sem": "arms, chest, support leg"
+ },
+ {
+  "id": "abducao-quadril",
+  "view": "seen from the FRONT, the body lying sideways with the belly facing the viewer",
+  "equip": "the floor only",
+  "A": "SIDE-LYING HIP ABDUCTION, START: lying on one side supported on the bottom forearm, legs straight and stacked together.",
+  "B": "SIDE-LYING HIP ABDUCTION, TOP: same, the TOP leg raised straight up to about 45 degrees, toes pointing forward.",
+  "forte": "gluteus medius of the top leg (side of the hip)",
+  "claro": "upper gluteus maximus of the top leg",
+  "sem": "bottom leg, upper body"
+ },
+ {
+  "id": "flexao-joelho",
+  "view": "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible",
+  "equip": "a light gray wall in front of the body",
+  "A": "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
+  "B": "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
+  "forte": "hamstrings of the moving leg",
+  "claro": "calf of the moving leg",
+  "sem": "upper body, support leg"
+ }
+]

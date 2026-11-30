@@ -1,0 +1,37 @@
+name: Gerar bonecos 3D do app (Vertex AI)
+on:
+  workflow_dispatch:
+    inputs:
+      modo: { description: 'lote (Batch, mais barato) | online', required: false, default: 'lote' }
+      fases: { description: 'AB | A | B', required: false, default: 'AB' }
+      so: { description: 'IDs separados por virgula (vazio = todos)', required: false, default: '' }
+      extra: { description: 'Instrucao extra no prompt (refacao)', required: false, default: '' }
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth
+      - run: python robo-video/bonecos_app.py
+        env:
+          GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+          BUCKET: shingitai-cursos-348938527666
+          MODO: ${{ inputs.modo }}
+          FASES: ${{ inputs.fases }}
+          SO: ${{ inputs.so }}
+          EXTRA: ${{ inputs.extra }}
+      - name: Entregar
+        if: always()
+        run: |
+          mkdir -p saida && cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m "bonecos ${{ github.run_id }}" && \
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:bonecos-app-${{ github.run_id }}
