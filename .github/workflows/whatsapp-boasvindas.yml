@@ -22,5 +22,5 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests google-auth
-      - run: sleep 90  # espera o GitHub Pages publicar a mídia
+      - run: sleep 240  # espera o Pages publicar a mídia e o robô novo subir
       - run: python robo-app/whatsapp-boasvindas.py
