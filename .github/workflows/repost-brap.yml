@@ -21,7 +21,7 @@ jobs:
           service_account: robo-repost@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq ffmpeg > /dev/null
       - run: pip install -q requests pillow imagehash google-auth yt-dlp
       - run: python robo-repost/repost.py
         env:
