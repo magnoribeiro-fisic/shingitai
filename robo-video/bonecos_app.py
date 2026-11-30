@@ -27,7 +27,7 @@ def H():
 ESTILO_TXT = ("Create ONE image: a full-body anatomical fitness illustration of ONE man in EXACTLY the same art style and the same character as the "
               "FIRST reference image (semi-realistic hand-drawn 3D illustration, light gray/white skin with clear muscle definition, black baseball cap, "
               "light gray sweatpants with white side stripes, white sneakers, shirtless; highlighted muscles drawn in red with visible fiber texture). "
-              "Pure plain WHITE background (#FFFFFF), at most a very soft contact shadow, NO text, NO labels, NO arrows, NO logos, NO extra people. "
+              "Pure plain WHITE background (#FFFFFF) everywhere - no gray floor plane, no gray rectangle - at most a very soft contact shadow, NO text, NO labels, NO arrows, NO logos, NO extra people. "
               "Square image. The WHOLE body and the WHOLE equipment fully visible and centered with about 8% empty margin on every side - nothing cropped. "
               "Equipment in neutral gray metal. Anatomy, grip and joint angles must be biomechanically correct, as drawn by a professional physical "
               "education teacher; no limbs merging, bending the wrong way or passing through the body or the equipment.")
@@ -43,6 +43,7 @@ def pedido_a(v):
 def pedido_b(v):
     return (f"{ESTILO_TXT} The SECOND reference image shows the START position of this same exercise: draw the SAME man, SAME art style, SAME camera angle, "
             f"SAME size and position of the equipment on the canvas, SAME muscle colors - change ONLY the body to the END position. "
+            f"IMPORTANT: the END pose must be CLEARLY DIFFERENT from the start image - do NOT copy the start pose. "
             f"Camera: {v['view']}. Equipment: {v['equip']}. END POSE: {v['B']}{cores(v)} {EXTRA}").strip()
 
 def corpo(partes, rotulo):

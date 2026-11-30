@@ -31,7 +31,7 @@
  },
  {
   "id": "barra-supinada-aberta",
-  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
@@ -41,7 +41,7 @@
  },
  {
   "id": "barra-supinada-militar",
-  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, legs straight and together, body vertical.",
@@ -51,7 +51,7 @@
  },
  {
   "id": "barra-supinada-fechada",
-  "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
+  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
@@ -134,7 +134,7 @@
   "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
   "equip": "the floor only (no equipment)",
   "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees, body perfectly straight from head to heels, feet together on the toes.",
-  "B": "PUSH-UP, BOTTOM position: same hand placement (hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands placed clearly WIDER than the shoulders, elbows flaring to about 60-70 degrees), elbows BENT to about 90 degrees, the whole body LOWERED so the chest is only a few centimeters above the floor (much lower than in the start image), body still perfectly straight from head to heels.",
   "forte": "middle of the chest (sternal pectoralis), wide area",
   "claro": "front deltoid",
   "sem": "triceps, side and rear deltoids, back"
@@ -144,7 +144,7 @@
   "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
   "equip": "the floor only (no equipment)",
   "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards, body perfectly straight from head to heels, feet together on the toes.",
-  "B": "PUSH-UP, BOTTOM position: same hand placement (hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards), elbows BENT to about 90 degrees, the whole body LOWERED so the chest is only a few centimeters above the floor (much lower than in the start image), body still perfectly straight from head to heels.",
   "forte": "triceps, front deltoid",
   "claro": "upper and middle chest",
   "sem": "side and rear deltoids, back"
@@ -154,7 +154,7 @@
   "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
   "equip": "the floor only (no equipment)",
   "A": "PUSH-UP, TOP position: straight-arm plank on the floor, hands CLOSE together under the middle of the chest (narrow push-up), body perfectly straight from head to heels, feet together on the toes.",
-  "B": "PUSH-UP, BOTTOM position: same hand placement (hands CLOSE together under the middle of the chest (narrow push-up)), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+  "B": "PUSH-UP, BOTTOM position: same hand placement (hands CLOSE together under the middle of the chest (narrow push-up)), elbows BENT to about 90 degrees, the whole body LOWERED so the chest is only a few centimeters above the floor (much lower than in the start image), body still perfectly straight from head to heels.",
   "forte": "triceps AND the inner chest (strip of the pectoralis next to the sternum)",
   "claro": "rest of the chest, front deltoid",
   "sem": "side and rear deltoids, back"
@@ -213,7 +213,7 @@
   "id": "elevacao-pelvica",
   "view": "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear",
   "equip": "the floor only",
-  "A": "GLUTE BRIDGE, START: lying on the back on the floor, knees bent, both feet flat on the floor close to the glutes, arms along the body palms down, hips resting on the floor.",
+  "A": "GLUTE BRIDGE, START: lying flat on the back on the floor, knees bent pointing up, both feet flat on the floor close to the glutes, arms along the body palms down. The hips and glutes are RESTING ON THE FLOOR, NOT lifted - the whole back, pelvis and glutes touch the floor.",
   "B": "GLUTE BRIDGE, TOP: same position but the hips LIFTED high so knees, hips and shoulders form one straight diagonal line, upper back and shoulders still on the floor, both feet flat, arms on the floor. The body must not overlap itself; clear space between the hips and the floor.",
   "forte": "gluteus maximus",
   "claro": "hamstrings, gluteus medius",
@@ -223,7 +223,7 @@
   "id": "elevacao-pelvica-uni",
   "view": "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear",
   "equip": "the floor only",
-  "A": "SINGLE-LEG GLUTE BRIDGE, START: lying on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in line with the bent knee's thigh, arms on the floor, hips on the floor.",
+  "A": "SINGLE-LEG GLUTE BRIDGE, START: lying flat on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in the air, arms on the floor. The hips and glutes are RESTING ON THE FLOOR, NOT lifted.",
   "B": "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
   "forte": "gluteus maximus of the SUPPORT leg (the bent one)",
   "claro": "hamstrings and gluteus medius of the support leg",

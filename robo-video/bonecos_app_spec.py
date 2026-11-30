@@ -20,6 +20,7 @@ def add(id, view, equip, A, B, forte, claro, sem, single=False):
     V.append(dict(id=id, view=view, equip=equip, A=A, B=None if single else B, forte=forte, claro=claro, sem=sem))
 
 # ---------------- BARRA FIXA ----------------
+VS = "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious"
 VB = "seen from BEHIND, slightly to the side (3/4 back view), like the reference image"
 MAPA_BARRA = {
     ("pronada", "aberta"): ("latissimus dorsi (upper/outer part) AND the whole upper back on both sides: middle and lower trapezius, rhomboids, infraspinatus, teres major and rear deltoids",
@@ -36,7 +37,7 @@ MAPA_BARRA = {
 }
 for (peg, ab), (fo, cl, se) in MAPA_BARRA.items():
     mao, larg = barra(peg, ab)
-    add(f"barra-{peg}-{ab}", VB, BARRA_FIXA,
+    add(f"barra-{peg}-{ab}", VB if peg == "pronada" else VS, BARRA_FIXA,
         f"PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}, feet off the ground, legs straight and together, body vertical.",
         f"PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, {mao}, {larg}, legs straight and together, body vertical.",
         fo, cl, se)
@@ -71,7 +72,7 @@ FLEX = {
 for ab, (maos, fo, cl, se) in FLEX.items():
     add(f"flexao-{ab}", VF, "the floor only (no equipment)",
         f"PUSH-UP, TOP position: straight-arm plank on the floor, {maos}, body perfectly straight from head to heels, feet together on the toes.",
-        f"PUSH-UP, BOTTOM position: same hand placement ({maos}), elbows bent, chest a few centimeters above the floor, body still perfectly straight from head to heels.",
+        f"PUSH-UP, BOTTOM position: same hand placement ({maos}), elbows BENT to about 90 degrees, the whole body LOWERED so the chest is only a few centimeters above the floor (much lower than in the start image), body still perfectly straight from head to heels.",
         fo, cl, se)
 
 # ---------------- PARALELA ----------------
@@ -101,11 +102,11 @@ add("bulgaro", VL, "a gray flat bench behind the body",
     "quadriceps and gluteus of the FRONT leg", "adductors and hamstrings of the front leg", "rear leg, upper body")
 VG = "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear"
 add("elevacao-pelvica", VG, "the floor only",
-    "GLUTE BRIDGE, START: lying on the back on the floor, knees bent, both feet flat on the floor close to the glutes, arms along the body palms down, hips resting on the floor.",
+    "GLUTE BRIDGE, START: lying flat on the back on the floor, knees bent pointing up, both feet flat on the floor close to the glutes, arms along the body palms down. The hips and glutes are RESTING ON THE FLOOR, NOT lifted - the whole back, pelvis and glutes touch the floor.",
     "GLUTE BRIDGE, TOP: same position but the hips LIFTED high so knees, hips and shoulders form one straight diagonal line, upper back and shoulders still on the floor, both feet flat, arms on the floor. The body must not overlap itself; clear space between the hips and the floor.",
     "gluteus maximus", "hamstrings, gluteus medius", "quadriceps, lower back, abs")
 add("elevacao-pelvica-uni", VG, "the floor only",
-    "SINGLE-LEG GLUTE BRIDGE, START: lying on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in line with the bent knee's thigh, arms on the floor, hips on the floor.",
+    "SINGLE-LEG GLUTE BRIDGE, START: lying flat on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in the air, arms on the floor. The hips and glutes are RESTING ON THE FLOOR, NOT lifted.",
     "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
     "gluteus maximus of the SUPPORT leg (the bent one)", "hamstrings and gluteus medius of the support leg", "quadriceps, lower back, raised leg")
 add("panturrilha", VL, "the floor only",
