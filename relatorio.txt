@@ -1,0 +1,8 @@
+== fase P: 6 imagens, modo online
+fase P: 6 por chamada normal
+barra-supinada-militar-par -> gemini-3-pro-image@global
+australiana-pronada-militar-par -> gemini-3-pro-image@global
+flexao-militar-par -> gemini-3-pro-image@global
+elevacao-pelvica-par -> gemini-3-pro-image@global
+lombar-par -> gemini-3-pro-image@global
+prancha-lateral-par -> gemini-3-pro-image@global
