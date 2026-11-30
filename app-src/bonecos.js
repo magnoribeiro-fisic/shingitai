@@ -143,7 +143,7 @@ function figura0(p, nome = "") {
     }[p] || null;
   }
 }
-const src = (id, pose) => `bonecos/${id}-${SO_A.has(id) ? "a" : pose}.webp?v=2`;
+const src = (id, pose) => `bonecos/${id}-${SO_A.has(id) ? "a" : pose}.webp?v=3`;
 function img3d(id, modo) { return `<img class="b3d" src="${src(id, modo === "iso" ? "b" : "a")}" alt="" loading="lazy" decoding="async">`; }
 
 // ---------- desenho ----------
