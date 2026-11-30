@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from google.auth.transport.requests import Request
 
 P = os.environ["GCP_PROJECT"]; BUCKET = os.environ["BUCKET"]
-MODO = os.environ.get("MODO", "lote"); FASES = os.environ.get("FASES", "AB").upper()
+MODO = os.environ.get("MODO", "lote"); FASES = os.environ.get("FASES", "P").upper()
 SO = [x.strip() for x in (os.environ.get("SO") or "").split(",") if x.strip()]
 EXTRA = (os.environ.get("EXTRA") or "").strip()
 MODELOS = [m.strip() for m in (os.environ.get("MODELOS") or "gemini-3-pro-image,gemini-3.1-flash-image").split(",")]
@@ -51,8 +51,22 @@ def corpo(partes, rotulo):
             "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "1:1"}}}
 def img(b64): return {"inlineData": {"mimeType": "image/png", "data": b64}}
 
+def pedido_par(v):
+    return (f"{ESTILO_TXT.replace('Create ONE image: a full-body anatomical fitness illustration of ONE man', 'Create ONE wide image with TWO PANELS side by side showing the same man twice')} "
+            f"LEFT PANEL = START position, RIGHT PANEL = END position. The two panels are separated by a wide empty white gap in the exact middle; "
+            f"each figure (with its own copy of the equipment) is centered in its half and fully inside it. Same man, same camera angle, same scale and same "
+            f"equipment position in both panels; ONLY the body pose changes, and the two poses must be CLEARLY DIFFERENT. "
+            f"Camera: {v['view']}. Equipment: {v['equip']}. LEFT (START): {v['A']} RIGHT (END): {v['B']}{cores(v)} {EXTRA}").strip()
+
 def tarefas(fase):
     out = []
+    if fase == "P":
+        for v in SPEC:
+            if v["B"]:
+                cp = corpo([img(ESTILO), {"text": pedido_par(v)}], v["id"].replace("-", "_") + "_par")
+                cp["generationConfig"]["imageConfig"]["aspectRatio"] = "16:9"; out.append((v["id"] + "-par", cp))
+            else: out.append((v["id"] + "-a", corpo([img(ESTILO), {"text": pedido_a(v)}], v["id"].replace("-", "_") + "_a")))
+        return out
     for v in SPEC:
         if fase == "A":
             out.append((v["id"] + "-a", corpo([img(ESTILO), {"text": pedido_a(v)}], v["id"].replace("-", "_") + "_a")))
@@ -122,7 +136,7 @@ def lote(lista, fase):
         requests.delete(f"https://storage.googleapis.com/storage/v1/b/{BUCKET}/o/{requests.utils.quote(o['name'], safe='')}", headers=H(), timeout=60)
     return feitos
 
-for fase in ("A", "B"):
+for fase in ("P", "A", "B"):
     if fase not in FASES: continue
     lista = tarefas(fase)
     if not lista: continue

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       modo: { description: 'lote (Batch, mais barato) | online', required: false, default: 'lote' }
-      fases: { description: 'AB | A | B', required: false, default: 'AB' }
+      fases: { description: 'P (A e B na mesma imagem) | A | B', required: false, default: 'P' }
       so: { description: 'IDs separados por virgula (vazio = todos)', required: false, default: '' }
       extra: { description: 'Instrucao extra no prompt (refacao)', required: false, default: '' }
 permissions:

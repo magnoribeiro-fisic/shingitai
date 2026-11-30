@@ -47,7 +47,7 @@ add("barra-false-grip", VB, BARRA_FIXA,
     "forearm flexors and wrist muscles, latissimus dorsi", "biceps, brachialis", "chest, deltoids, lower back")
 
 # ---------------- AUSTRALIANA (remada invertida) ----------------
-VA = "seen from the side and slightly from behind and above (3/4 rear-side view) so the back AND the hands on the bar are both visible"
+VA = "seen exactly from the SIDE (profile view) so it is obvious that the body hangs UNDER the bar facing up"
 for peg in ("pronada", "supinada"):
     for ab in ("aberta", "militar", "fechada"):
         mao, larg = barra(peg, ab)
@@ -55,8 +55,8 @@ for peg in ("pronada", "supinada"):
         elif peg == "supinada": fo, cl = "latissimus dorsi, biceps", "rhomboids/middle trapezius, rear deltoids"
         else: fo, cl = "middle of the back (rhomboids + middle trapezius), latissimus dorsi", "rear deltoids, biceps"
         add(f"australiana-{peg}-{ab}", VA, BARRA_BAIXA,
-            f"AUSTRALIAN PULL-UP (inverted row), START: lying UNDER the low bar, hanging with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}, heels on the floor, body perfectly straight like a plank from heels to head, inclined about 30 degrees.",
-            f"AUSTRALIAN PULL-UP (inverted row), TOP: same setup, chest pulled up TOUCHING the bar, elbows bent and back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
+            f"AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
+            f"AUSTRALIAN PULL-UP (inverted row), TOP: still UNDERNEATH the bar facing up, chest pulled up TOUCHING the underside of the bar, elbows bent and pointing down/back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
             fo, cl, "chest, front deltoids, lower back")
 
 # ---------------- FLEXÃO ----------------
