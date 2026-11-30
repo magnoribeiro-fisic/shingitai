@@ -223,11 +223,11 @@
   "id": "elevacao-pelvica-uni",
   "view": "seen exactly from the SIDE (profile view), so the hips, knees and shoulders line is clear",
   "equip": "the floor only",
-  "A": "SINGLE-LEG GLUTE BRIDGE, START: lying flat on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in the air, arms on the floor. The hips and glutes are RESTING ON THE FLOOR, NOT lifted.",
-  "B": "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
+  "A": "SINGLE-LEG GLUTE BRIDGE with the free leg STRAIGHT FORWARD, START: lying flat on the back, one knee bent with that foot flat on the floor; the OTHER leg fully STRAIGHT and extended FORWARD (pointing away from the head, toward the feet direction), held in the air in line with the thigh of the bent leg - NOT pointing up to the ceiling; hips and glutes RESTING ON THE FLOOR.",
+  "B": "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so shoulders, hips and the knee form a straight line; the free leg stays STRAIGHT and extended FORWARD in line with the body (continuing the line of the support thigh), NOT raised toward the ceiling. Shoulders on the floor, arms on the floor.",
   "forte": "gluteus maximus of the SUPPORT leg (the bent one)",
   "claro": "hamstrings and gluteus medius of the support leg",
-  "sem": "quadriceps, lower back, raised leg"
+  "sem": "quadriceps, lower back, the straight free leg"
  },
  {
   "id": "panturrilha",
@@ -265,9 +265,9 @@
   "equip": "the floor only",
   "A": "LATERAL CRUNCH (heel touches), START: lying on the back, knees bent, feet flat and a bit apart, head and shoulders slightly lifted, arms straight along the body.",
   "B": "LATERAL CRUNCH (heel touches), END: same, shoulders lifted and the trunk bent sideways so the right hand reaches the right heel.",
-  "forte": "obliques (on the side that bends)",
-  "claro": "rectus abdominis",
-  "sem": "legs, chest"
+  "forte": "the OBLIQUES (external obliques on the SIDES of the waist, especially the side that bends) - the obliques are the main muscle here",
+  "claro": "a light touch on the rectus abdominis only",
+  "sem": "the central six-pack must NOT be strong red; legs, chest"
  },
  {
   "id": "lombar",
@@ -332,12 +332,12 @@
  {
   "id": "lsit",
   "view": "seen from the side and slightly from the front (3/4 front-side view)",
-  "equip": "two low parallettes (small parallel bars) on the floor",
-  "A": "L-SIT: supported on two low parallettes with arms fully straight, shoulders pushed down, legs straight together and lifted HORIZONTAL forming an L with the torso, feet off the floor.",
+  "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
+  "A": "HANGING L-SIT on the PULL-UP BAR: hanging from the high bar with BOTH ARMS FULLY STRAIGHT, overhand grip at shoulder width, both legs straight and together lifted HORIZONTAL in front, forming an L (90 degrees) with the torso, feet high off the ground. NOT on the floor, NOT on parallettes.",
   "B": null,
   "forte": "rectus abdominis, hip flexors",
-  "claro": "triceps, quadriceps, latissimus dorsi",
-  "sem": "chest"
+  "claro": "quadriceps, forearms, latissimus dorsi",
+  "sem": "chest, lower back"
  },
  {
   "id": "extensao-quadril",
@@ -361,12 +361,12 @@
  },
  {
   "id": "flexao-joelho",
-  "view": "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible",
+  "view": "seen from the SIDE and slightly from behind (3/4 rear-side view) so the back of the thighs is visible",
   "equip": "a light gray wall in front of the body",
-  "A": "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
-  "B": "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
-  "forte": "hamstrings of the moving leg",
+  "A": "STANDING KNEE FLEXION (standing leg curl), START: standing tall facing the wall, both hands resting on the wall at chest height, both legs straight, both feet on the floor.",
+  "B": "STANDING KNEE FLEXION, END: same upright stance; the moving leg keeps its THIGH VERTICAL, in line with the support leg (the knee points DOWN to the floor, it does NOT come forward or up); only the knee bends, bringing the HEEL BACKWARDS AND UP toward the glute, like a biceps curl with the back of the thigh; the support leg straight.",
+  "forte": "HAMSTRINGS (back of the thigh) of the MOVING leg - the one that bends",
   "claro": "calf of the moving leg",
-  "sem": "upper body, support leg"
+  "sem": "the SUPPORT leg must stay completely gray; quadriceps, upper body"
  }
 ]

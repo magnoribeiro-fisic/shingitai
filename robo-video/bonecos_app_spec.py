@@ -106,9 +106,9 @@ add("elevacao-pelvica", VG, "the floor only",
     "GLUTE BRIDGE, TOP: same position but the hips LIFTED high so knees, hips and shoulders form one straight diagonal line, upper back and shoulders still on the floor, both feet flat, arms on the floor. The body must not overlap itself; clear space between the hips and the floor.",
     "gluteus maximus", "hamstrings, gluteus medius", "quadriceps, lower back, abs")
 add("elevacao-pelvica-uni", VG, "the floor only",
-    "SINGLE-LEG GLUTE BRIDGE, START: lying flat on the back, one knee bent with that foot flat on the floor, the OTHER leg fully straight and raised in the air, arms on the floor. The hips and glutes are RESTING ON THE FLOOR, NOT lifted.",
-    "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so knee, hips and shoulders form a straight line, the other leg kept straight and extended in the air in line with the body, shoulders on the floor. No body parts overlapping.",
-    "gluteus maximus of the SUPPORT leg (the bent one)", "hamstrings and gluteus medius of the support leg", "quadriceps, lower back, raised leg")
+    "SINGLE-LEG GLUTE BRIDGE with the free leg STRAIGHT FORWARD, START: lying flat on the back, one knee bent with that foot flat on the floor; the OTHER leg fully STRAIGHT and extended FORWARD (pointing away from the head, toward the feet direction), held in the air in line with the thigh of the bent leg - NOT pointing up to the ceiling; hips and glutes RESTING ON THE FLOOR.",
+    "SINGLE-LEG GLUTE BRIDGE, TOP: hips lifted high on the support leg so shoulders, hips and the knee form a straight line; the free leg stays STRAIGHT and extended FORWARD in line with the body (continuing the line of the support thigh), NOT raised toward the ceiling. Shoulders on the floor, arms on the floor.",
+    "gluteus maximus of the SUPPORT leg (the bent one)", "hamstrings and gluteus medius of the support leg", "quadriceps, lower back, the straight free leg")
 add("panturrilha", VL, "the floor only",
     "STANDING CALF RAISE, START: standing tall, feet hip-width, heels flat on the floor, hands on the hips.",
     "STANDING CALF RAISE, TOP: same, rising high on the balls of the feet / tiptoes, heels lifted, legs straight.",
@@ -127,7 +127,7 @@ add("abdominal-curtinho", VC, "the floor only",
 add("abdominal-lateral", VC, "the floor only",
     "LATERAL CRUNCH (heel touches), START: lying on the back, knees bent, feet flat and a bit apart, head and shoulders slightly lifted, arms straight along the body.",
     "LATERAL CRUNCH (heel touches), END: same, shoulders lifted and the trunk bent sideways so the right hand reaches the right heel.",
-    "obliques (on the side that bends)", "rectus abdominis", "legs, chest")
+    "the OBLIQUES (external obliques on the SIDES of the waist, especially the side that bends) - the obliques are the main muscle here", "a light touch on the rectus abdominis only", "the central six-pack must NOT be strong red; legs, chest")
 add("lombar", "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible", "NO equipment at all (no bar, no stick), only the man",
     "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
     "SUPERMAN (skydiver), TOP: arms, head, chest AND both straight legs all lifted HIGH off the floor at the same time (feet and hands clearly in the air, about 25 cm up), the body forms an arched banana shape, only the belly and hips touch the floor.",
@@ -151,9 +151,9 @@ add("prancha-lateral", "seen from the FRONT, the body sideways to the camera wit
     "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, the side of the HIP RESTING ON THE FLOOR (hips dropped down, body bent at the waist, the hip clearly touching the ground), top hand on the hip.",
     "SIDE PLANK, HIGH: same, hips LIFTED HIGH off the floor so the body is a perfectly straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
     "obliques of the BOTTOM side", "gluteus medius and shoulder of the bottom side", "top side, legs")
-add("lsit", VP, "two low parallettes (small parallel bars) on the floor",
-    "L-SIT: supported on two low parallettes with arms fully straight, shoulders pushed down, legs straight together and lifted HORIZONTAL forming an L with the torso, feet off the floor.",
-    None, "rectus abdominis, hip flexors", "triceps, quadriceps, latissimus dorsi", "chest", single=True)
+add("lsit", "seen from the side and slightly from the front (3/4 front-side view)", BARRA_FIXA,
+    "HANGING L-SIT on the PULL-UP BAR: hanging from the high bar with BOTH ARMS FULLY STRAIGHT, overhand grip at shoulder width, both legs straight and together lifted HORIZONTAL in front, forming an L (90 degrees) with the torso, feet high off the ground. NOT on the floor, NOT on parallettes.",
+    None, "rectus abdominis, hip flexors", "quadriceps, forearms, latissimus dorsi", "chest, lower back", single=True)
 
 # ---------------- QUADRIL / POSTERIOR ----------------
 VQ = "seen from BEHIND and slightly to the side (3/4 rear view) so the glutes of the moving leg are clearly visible"
@@ -166,10 +166,10 @@ add("abducao-quadril", "seen from BEHIND (rear view) so the OUTER side of the hi
     "STANDING HIP ABDUCTION, START: standing tall, one hand holding the post at his side, legs together, torso upright.",
     "STANDING HIP ABDUCTION, END: still standing, the outer leg (away from the post) lifted STRAIGHT OUT TO THE SIDE to about 40 degrees, knee straight, toes pointing forward, torso upright (not leaning).",
     "ONLY the gluteus medius of the LIFTED leg: the fan-shaped muscle on the upper OUTER SIDE of the hip, just below the waistband, on the side of the pelvis above the hip joint", "a thin strip on the upper outer edge of the buttock of the lifted leg", "the round CENTRAL part of BOTH buttocks must stay gray (no strong red there), the other side of the body, support leg, hamstrings, lower back")
-add("flexao-joelho", "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible", "a light gray wall in front of the body",
-    "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
-    "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
-    "hamstrings of the moving leg", "calf of the moving leg", "upper body, support leg")
+add("flexao-joelho", "seen from the SIDE and slightly from behind (3/4 rear-side view) so the back of the thighs is visible", "a light gray wall in front of the body",
+    "STANDING KNEE FLEXION (standing leg curl), START: standing tall facing the wall, both hands resting on the wall at chest height, both legs straight, both feet on the floor.",
+    "STANDING KNEE FLEXION, END: same upright stance; the moving leg keeps its THIGH VERTICAL, in line with the support leg (the knee points DOWN to the floor, it does NOT come forward or up); only the knee bends, bringing the HEEL BACKWARDS AND UP toward the glute, like a biceps curl with the back of the thigh; the support leg straight.",
+    "HAMSTRINGS (back of the thigh) of the MOVING leg - the one that bends", "calf of the moving leg", "the SUPPORT leg must stay completely gray; quadriceps, upper body")
 
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(__file__), "bonecos_app_spec.json")
