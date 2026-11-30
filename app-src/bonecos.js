@@ -123,7 +123,7 @@ POSES.lsit.B = POSES.lsit.A;
 
 // ---------- bonecos 3D (imagens geradas no Vertex AI, pasta app/bonecos) ----------
 // Cada variação tem a pose A (início) e B (fim); o app alterna entre elas no ritmo do exercício.
-const SO_A = new Set(["prancha", "lsit"]);
+const SO_A = new Set(["prancha", "lsit", "barra-pronada-fechada", "barra-supinada-fechada"]); // só uma pose (as fechadas: a IA não manteve a pegada no topo)
 export function figura(p, nome = "") { const id = figura0(p, nome); return id && PRONTOS.has(id) ? id : null; }
 function figura0(p, nome = "") {
   const n = nome.toLowerCase();
