@@ -9,7 +9,7 @@ PARALELA = "two parallel gray dip bars at hip height"
 
 def barra(pegada, abertura):
     mao = {"pronada": "overhand grip (palms facing AWAY from the body, knuckles toward the camera side)",
-           "supinada": "underhand grip (palms facing TOWARD the body/face)"}[pegada]
+           "supinada": "UNDERHAND / CHIN-UP grip (supinated): the PALMS face TOWARD the man's face and toward the camera, the camera sees the palms and the fingers wrapping over the top of the bar toward the back; the inner forearms and the biceps face the camera; the backs of the hands and the knuckles are NOT visible from the front"}[pegada]
     larg = {"aberta": "a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V",
             "militar": "hands exactly at shoulder width",
             "fechada": "a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders"}[abertura]
@@ -156,14 +156,16 @@ add("lsit", VP, "two low parallettes (small parallel bars) on the floor",
     None, "rectus abdominis, hip flexors", "triceps, quadriceps, latissimus dorsi", "chest", single=True)
 
 # ---------------- QUADRIL / POSTERIOR ----------------
-add("extensao-quadril", "seen exactly from the SIDE (profile view)", "the floor only",
-    "QUADRUPED HIP EXTENSION, START: on hands and knees (all fours), hands under the shoulders, knees under the hips, back flat.",
-    "QUADRUPED HIP EXTENSION, TOP: same all fours, one leg extended straight back and lifted to hip height in line with the back, back flat.",
-    "gluteus maximus of the moving leg", "hamstrings of the moving leg", "arms, chest, support leg")
-add("abducao-quadril", "seen from the FRONT, the body lying sideways with the belly facing the viewer", "the floor only",
-    "SIDE-LYING HIP ABDUCTION, START: lying on one side supported on the bottom forearm, legs straight and stacked together.",
-    "SIDE-LYING HIP ABDUCTION, TOP: same, the TOP leg raised straight up to about 45 degrees, toes pointing forward.",
-    "gluteus medius of the top leg (side of the hip)", "upper gluteus maximus of the top leg", "bottom leg, upper body")
+VQ = "seen from BEHIND and slightly to the side (3/4 rear view) so the glutes of the moving leg are clearly visible"
+POSTE = "a vertical gray steel post in front of the man to hold for balance"
+add("extensao-quadril", VQ, POSTE,
+    "STANDING HIP EXTENSION, START: standing tall, both hands holding the post in front at chest height, both feet on the floor, torso upright.",
+    "STANDING HIP EXTENSION, END: still standing, one leg extended straight BACKWARDS (knee straight, foot about 40 cm off the floor behind the body), glute squeezed, torso upright and only slightly forward, the support leg straight.",
+    "gluteus maximus of the moving leg - the CENTRAL/main body of the glute (the round middle part of the buttock)", "hamstrings of the moving leg", "gluteus medius (upper outer side of the hip), lower back, support leg, upper body")
+add("abducao-quadril", "seen from BEHIND (rear view) so the OUTER side of the hip of the moving leg is clearly visible", "a vertical gray steel post at the side of the man to hold for balance",
+    "STANDING HIP ABDUCTION, START: standing tall, one hand holding the post at his side, legs together, torso upright.",
+    "STANDING HIP ABDUCTION, END: still standing, the outer leg (away from the post) lifted STRAIGHT OUT TO THE SIDE to about 40 degrees, knee straight, toes pointing forward, torso upright (not leaning).",
+    "gluteus medius of the moving leg - the OUTER/upper side of the glute on the side of the hip", "upper outer part of the gluteus maximus of the moving leg", "central part of the glute, hamstrings, support leg, lower back")
 add("flexao-joelho", "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible", "a light gray wall in front of the body",
     "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
     "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
