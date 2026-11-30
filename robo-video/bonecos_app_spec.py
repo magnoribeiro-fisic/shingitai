@@ -12,7 +12,7 @@ def barra(pegada, abertura):
            "supinada": "underhand grip (palms facing TOWARD the body/face)"}[pegada]
     larg = {"aberta": "a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V",
             "militar": "hands exactly at shoulder width",
-            "fechada": "a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar"}[abertura]
+            "fechada": "a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders"}[abertura]
     return mao, larg
 
 V = []
@@ -66,7 +66,7 @@ FLEX = {
                "middle of the chest (sternal pectoralis), wide area", "front deltoid", "triceps, side and rear deltoids, back"),
     "militar": ("hands at shoulder width under the shoulders, elbows tucked CLOSE to the body pointing backwards",
                 "triceps, front deltoid", "upper and middle chest", "side and rear deltoids, back"),
-    "fechada": ("hands CLOSE together under the middle of the chest (narrow push-up)",
+    "fechada": ("the two hands TOUCHING each other on the floor directly under the sternum (thumbs and index fingers almost forming a triangle), NOT at shoulder width",
                 "triceps AND the inner chest (strip of the pectoralis next to the sternum)", "rest of the chest, front deltoid", "side and rear deltoids, back"),
 }
 for ab, (maos, fo, cl, se) in FLEX.items():
@@ -92,11 +92,11 @@ add("agachamento", VL, "the floor only",
     "BODYWEIGHT SQUAT, START: standing tall, feet shoulder-width apart, arms extended forward at shoulder height.",
     "BODYWEIGHT SQUAT, BOTTOM: hips pushed back and down until thighs are parallel to the floor, knees over the toes, heels flat, chest up, arms extended forward for balance.",
     "quadriceps, gluteus maximus", "adductors, calves", "hamstrings, upper body")
-add("afundo", VL, "the floor only",
+add("afundo", "seen exactly from the SIDE (profile view)", "the floor only",
     "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
     "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
     "quadriceps and gluteus of the FRONT leg ONLY", "adductors and hamstrings of the front leg", "the whole REAR leg must stay completely gray (no red at all on the rear leg), upper body")
-add("bulgaro", VL, "a gray flat bench behind the body",
+add("bulgaro", "seen exactly from the SIDE (profile view)", "a gray flat bench behind the body",
     "BULGARIAN SPLIT SQUAT, START: standing on the front leg, the top of the rear foot resting on the bench behind, torso upright, hands on the hips.",
     "BULGARIAN SPLIT SQUAT, BOTTOM: front knee bent to 90 degrees, rear knee close to the floor, rear foot still on the bench, torso upright, hands on the hips.",
     "quadriceps and gluteus of the FRONT leg ONLY", "adductors and hamstrings of the front leg", "the whole REAR leg (the one on the bench) must stay completely gray, upper body")
