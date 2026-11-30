@@ -33,4 +33,5 @@ echo "::notice::revisao anterior (para voltar): $ANT"
 (cd $D/src && rm Dockerfile && zip -q -r ../novo.zip .) && gcloud storage cp $D/novo.zip "gs://run-sources-$GCP_PROJECT-$R/services/$S/app-$(date +%s).zip" -q
 U=$(gcloud run services describe $S --region $R --format='value(status.url)'); echo "::notice::GET / -> $(curl -s -o /dev/null -w '%{http_code}' $U/)"
 echo "::notice::ofertas: $(curl -s https://app-cursos-348938527666.us-central1.run.app/api/ofertas | head -c 900)"
+for o in iniciantes forca nutricao; do echo "::notice::comprar/$o -> $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' https://app-cursos-348938527666.us-central1.run.app/comprar/$o | cut -c1-60)"; done
 echo "::notice::ROBO WHATSAPP ATUALIZADO"

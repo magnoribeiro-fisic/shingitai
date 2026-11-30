@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['robo-app/whatsapp-acao.txt', 'robo-app/whatsapp-app.py']
+    paths: ['robo-app/whatsapp-acao.txt', 'robo-app/whatsapp-app.py', 'robo-app/whatsapp-index.enc']
 permissions:
   contents: write
   id-token: write
@@ -21,6 +21,9 @@ jobs:
           workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
           service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
       - uses: google-github-actions/setup-gcloud@v2
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth
       - run: bash robo-app/whatsapp-robo.sh
       - name: Entregar (somente criptografado)
         if: hashFiles('saida/chave.enc') != ''

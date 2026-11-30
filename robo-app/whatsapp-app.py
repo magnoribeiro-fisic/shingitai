@@ -1,0 +1,16 @@
+"""Troca o index.js do robô do WhatsApp pela versão nova, que fica só criptografada no repositório público
+(robo-app/whatsapp-index.enc + whatsapp-chave.enc, com a chave pública do robô; a privada está em config_privada/app.programaChave).
+Versão 29/11/2026: venda pelo app próprio (links /comprar da Stripe), fim da Hotmart, boas-vindas avisando do aplicativo."""
+import os, sys, subprocess, requests, google.auth
+from google.auth.transport.requests import Request
+P = os.environ["GCP_PROJECT"]; destino = sys.argv[1]
+cred, _ = google.auth.default(scopes=["https://www.googleapis.com/auth/cloud-platform"]); cred.refresh(Request())
+r = requests.get(f"https://firestore.googleapis.com/v1/projects/{P}/databases/(default)/documents/config_privada/app",
+                 headers={"Authorization": "Bearer " + cred.token}, timeout=60); r.raise_for_status()
+open("/tmp/robo.pem", "w").write(r.json()["fields"]["programaChave"]["stringValue"])
+sh = lambda *a: subprocess.run(a, check=True)
+sh("openssl", "pkeyutl", "-decrypt", "-inkey", "/tmp/robo.pem", "-pkeyopt", "rsa_padding_mode:oaep", "-pkeyopt", "rsa_oaep_md:sha256",
+   "-in", "robo-app/whatsapp-chave.enc", "-out", "/tmp/k.txt")
+sh("openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-in", "robo-app/whatsapp-index.enc", "-out", destino, "-pass", "file:/tmp/k.txt")
+for f in ["/tmp/robo.pem", "/tmp/k.txt"]: os.remove(f)
+print("index.js novo aplicado")
