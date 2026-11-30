@@ -1,0 +1,4 @@
+== fase P: 13 imagens, modo lote
+lote criado: projects/348938527666/locations/global/batchPredictionJobs/6499296107472879616
+lote terminou: JOB_STATE_SUCCEEDED 455 s
+fase P: 13 pelo lote (Batch, ~50% mais barato)
