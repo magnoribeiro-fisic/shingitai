@@ -1,0 +1,32 @@
+== fase A: 6 imagens, modo online
+fase A: 6 por chamada normal
+barra-supinada-militar-a -> gemini-3-pro-image@global
+australiana-pronada-militar-a -> gemini-3-pro-image@global
+flexao-militar-a -> gemini-3-pro-image@global
+elevacao-pelvica-a -> gemini-3-pro-image@global
+lombar-a -> gemini-3-pro-image@global
+prancha-lateral-a -> gemini-3-pro-image@global
+== fase B: 6 imagens, modo online
+fase B: 6 por chamada normal
+lombar-b gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-militar-b gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-b gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-militar-b gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-militar-b -> gemini-3-pro-image@global
+australiana-pronada-militar-b -> gemini-3.1-flash-image@global
+flexao-militar-b -> gemini-3-pro-image@global
+elevacao-pelvica-b -> gemini-3-pro-image@global
+lombar-b -> gemini-3.1-flash-image@global
+prancha-lateral-b -> gemini-3-pro-image@global
