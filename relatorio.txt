@@ -1,0 +1,1128 @@
+== fase P: 37 imagens, modo lote
+lote: não aceito 404 {
+  "error": {
+    "code": 404,
+    "message": "The PublisherModel gemini-3-pro-image does not exist.",
+    "status": "NOT_FOUND"
+  }
+}
+
+fase P: 0 pelo lote (Batch, ~50% mais barato)
+fase P: 37 por chamada normal
+barra-supinada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-pronada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-pronada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-pronada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-false-grip-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-false-grip-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-false-grip-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-false-grip-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-pronada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-false-grip-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-false-grip-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-militar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-militar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-militar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-militar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-supinada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+barra-pronada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-supinada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-pronada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+barra-pronada-aberta-par -> FALHOU
+barra-pronada-militar-par -> gemini-3-pro-image@global
+barra-pronada-fechada-par -> gemini-3.1-flash-image@global
+barra-supinada-aberta-par -> gemini-3.1-flash-image@global
+barra-supinada-militar-par -> gemini-3-pro-image@global
+barra-supinada-fechada-par -> FALHOU
+barra-false-grip-par -> gemini-3.1-flash-image@global
+australiana-pronada-aberta-par -> gemini-3-pro-image@global
+australiana-pronada-militar-par -> gemini-3-pro-image@global
+australiana-pronada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-aberta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-militar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-militar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-pronada-fechada-par -> FALHOU
+australiana-supinada-aberta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+australiana-supinada-aberta-par -> FALHOU
+flexao-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-militar-par -> gemini-3-pro-image@global
+flexao-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+agachamento-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-barra-reta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+agachamento-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-militar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+australiana-supinada-fechada-par -> gemini-3-pro-image@global
+flexao-aberta-par -> gemini-3.1-flash-image@global
+paralela-barra-reta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-fechada-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+afundo-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-fechada-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+afundo-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+bulgaro-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-fechada-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+afundo-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-fechada-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+afundo-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-militar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-militar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-barra-reta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+afundo-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+afundo-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+bulgaro-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-militar-par -> FALHOU
+flexao-fechada-par -> gemini-3-pro-image@global
+paralela-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+bulgaro-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+elevacao-pelvica-uni-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-uni-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+elevacao-pelvica-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-uni-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+paralela-par -> FALHOU
+paralela-barra-reta-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+elevacao-pelvica-uni-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+bulgaro-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+pontas-pes-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+pontas-pes-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+paralela-barra-reta-par -> FALHOU
+agachamento-par -> gemini-3.1-flash-image@global
+afundo-par -> gemini-3.1-flash-image@global
+bulgaro-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-uni-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+bulgaro-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-uni-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-lateral-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+elevacao-pelvica-uni-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-lateral-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+elevacao-pelvica-uni-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+bulgaro-par -> FALHOU
+elevacao-pelvica-par -> gemini-3-pro-image@global
+abdominal-curtinho-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-lateral-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-lateral-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lombar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-lateral-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-curtinho-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-lateral-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lombar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-curtinho-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+panturrilha-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+elevacao-pelvica-uni-par -> gemini-3-pro-image@global
+panturrilha-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+remador-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+remador-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lombar-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+escalador-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+panturrilha-par -> FALHOU
+pontas-pes-par -> gemini-3.1-flash-image@global
+remador-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-curtinho-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+remador-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lombar-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-curtinho-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lombar-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+abdominal-curtinho-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+escalador-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+abdominal-curtinho-par -> FALHOU
+abdominal-lateral-par -> gemini-3.1-flash-image@global
+lombar-par -> gemini-3.1-flash-image@global
+lsit-a gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+canivete-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+extensao-quadril-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-a gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lsit-a gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-lateral-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+escalador-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+extensao-quadril-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-lateral-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lsit-a gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+extensao-quadril-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-a gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lsit-a gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+extensao-quadril-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+canivete-par -> FALHOU
+remador-par -> gemini-3-pro-image@global
+escalador-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+escalador-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lsit-a gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+extensao-quadril-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-a gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lsit-a gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-lateral-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+extensao-quadril-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+escalador-par -> gemini-3.1-flash-image@global
+prancha-lateral-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+lsit-a gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-joelho-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+extensao-quadril-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+lsit-a gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-joelho-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+extensao-quadril-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-joelho-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-joelho-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-a -> FALHOU
+prancha-lateral-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+extensao-quadril-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+extensao-quadril-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-lateral-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-joelho-par gemini-3-pro-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+prancha-lateral-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-joelho-par gemini-3-pro-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+flexao-joelho-par gemini-3.1-flash-image@global 429 {
+  "error": {
+    "code": 429,
+    "message": "Resource exhausted. Please try again later. Please refer to https://cloud.google.com/vertex-ai/generative-ai/doc
+flexao-joelho-par gemini-3.1-flash-image@us-central1 404 {
+  "error": {
+    "code": 404,
+    "message": "Publisher model `projects/project-ca1348c0-fd1f-46bf-b8c/locations/us-central1/publishers/google/models/gemini-3
+prancha-lateral-par -> FALHOU
+lsit-a -> gemini-3-pro-image@global
+extensao-quadril-par -> gemini-3.1-flash-image@global
+abducao-quadril-par -> gemini-3-pro-image@global
+flexao-joelho-par -> gemini-3-pro-image@global
