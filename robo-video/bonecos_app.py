@@ -54,7 +54,8 @@ def img(b64): return {"inlineData": {"mimeType": "image/png", "data": b64}}
 def pedido_par(v):
     return (f"{ESTILO_TXT.replace('Create ONE image: a full-body anatomical fitness illustration of ONE man', 'Create ONE wide image with TWO PANELS side by side showing the same man twice')} "
             f"LEFT PANEL = START position, RIGHT PANEL = END position. The two panels are separated by a wide empty white gap in the exact middle; "
-            f"each figure (with its own copy of the equipment) is centered in its half and fully inside it. Same man, same camera angle, same scale and same "
+            f"each figure (with its own copy of the equipment) is centered in its half and fully inside it. EXACTLY ONE man in each panel (two figures in total, never more). "
+            f"The man faces the SAME direction in both panels (head on the same side of the image). Same man, same camera angle, same scale and same "
             f"equipment position in both panels; ONLY the body pose changes, and the two poses must be CLEARLY DIFFERENT. "
             f"Camera: {v['view']}. Equipment: {v['equip']}. LEFT (START): {v['A']} RIGHT (END): {v['B']}{cores(v)} {EXTRA}").strip()
 

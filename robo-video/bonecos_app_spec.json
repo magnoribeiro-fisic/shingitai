@@ -3,8 +3,8 @@
   "id": "barra-pronada-aberta",
   "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
-  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V, legs straight and together, body vertical.",
   "forte": "latissimus dorsi (upper/outer part) AND the whole upper back on both sides: middle and lower trapezius, rhomboids, infraspinatus, teres major and rear deltoids",
   "claro": "biceps (medium red, clearly visible)",
   "sem": "forearms, neck/upper trapezius, lower back, chest"
@@ -23,25 +23,25 @@
   "id": "barra-pronada-fechada",
   "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
-  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar, legs straight and together, body vertical.",
   "forte": "lower latissimus dorsi AND the middle of the back between the shoulder blades (rhomboids + middle trapezius)",
   "claro": "forearms (brachioradialis + flexors, clearly visible), biceps, brachialis",
   "sem": "all deltoids, neck/upper trapezius, lower back"
  },
  {
   "id": "barra-supinada-aberta",
-  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen from the FRONT, slightly to the side (3/4 FRONT view, the man faces the camera) so the biceps and the underhand grip (palms facing the man's face) are clearly visible, and the latissimus dorsi is visible on the sides of the torso",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
-  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V, legs straight and together, body vertical.",
   "forte": "latissimus dorsi, biceps",
   "claro": "brachialis",
   "sem": "chest, deltoids, forearms, lower back"
  },
  {
   "id": "barra-supinada-militar",
-  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen from the FRONT, slightly to the side (3/4 FRONT view, the man faces the camera) so the biceps and the underhand grip (palms facing the man's face) are clearly visible, and the latissimus dorsi is visible on the sides of the torso",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, legs straight and together, body vertical.",
@@ -51,10 +51,10 @@
  },
  {
   "id": "barra-supinada-fechada",
-  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen from the FRONT, slightly to the side (3/4 FRONT view, the man faces the camera) so the biceps and the underhand grip (palms facing the man's face) are clearly visible, and the latissimus dorsi is visible on the sides of the torso",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
-  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
+  "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar, feet off the ground, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar, legs straight and together, body vertical.",
   "forte": "biceps, latissimus dorsi",
   "claro": "brachialis",
   "sem": "chest, deltoids, forearms, lower back"
@@ -73,7 +73,7 @@
   "id": "australiana-pronada-aberta",
   "view": "seen exactly from the SIDE (profile view) so it is obvious that the body hangs UNDER the bar facing up",
   "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
-  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands clearly WIDER than shoulder width; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
   "B": "AUSTRALIAN PULL-UP (inverted row), TOP: still UNDERNEATH the bar facing up, chest pulled up TOUCHING the underside of the bar, elbows bent and pointing down/back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
   "forte": "middle of the back (rhomboids + middle trapezius), latissimus dorsi",
   "claro": "rear deltoids, biceps",
@@ -93,7 +93,7 @@
   "id": "australiana-pronada-fechada",
   "view": "seen exactly from the SIDE (profile view) so it is obvious that the body hangs UNDER the bar facing up",
   "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
-  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), hands CLOSE together, about one fist apart, in the middle of the bar; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
   "B": "AUSTRALIAN PULL-UP (inverted row), TOP: still UNDERNEATH the bar facing up, chest pulled up TOUCHING the underside of the bar, elbows bent and pointing down/back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
   "forte": "middle of the back between the shoulder blades (rhomboids + middle trapezius), latissimus dorsi",
   "claro": "biceps, forearms, rear deltoids",
@@ -103,7 +103,7 @@
   "id": "australiana-supinada-aberta",
   "view": "seen exactly from the SIDE (profile view) so it is obvious that the body hangs UNDER the bar facing up",
   "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
-  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), a VERY WIDE grip: hands about 1.5 times shoulder width apart, near the ends of the bar, arms forming a wide V; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
   "B": "AUSTRALIAN PULL-UP (inverted row), TOP: still UNDERNEATH the bar facing up, chest pulled up TOUCHING the underside of the bar, elbows bent and pointing down/back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
   "forte": "latissimus dorsi, biceps",
   "claro": "rhomboids/middle trapezius, rear deltoids",
@@ -123,7 +123,7 @@
   "id": "australiana-supinada-fechada",
   "view": "seen exactly from the SIDE (profile view) so it is obvious that the body hangs UNDER the bar facing up",
   "equip": "a low horizontal steel bar at hip height mounted on two short gray posts",
-  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
+  "A": "AUSTRALIAN PULL-UP (inverted row), START: the man is UNDERNEATH the low bar, FACING UP toward the ceiling (chest and face pointing up), hanging below the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), a NARROW grip: both hands almost TOUCHING each other (only a few centimeters apart) in the CENTER of the bar; heels on the floor in front, body perfectly straight like a reverse plank from heels to head, inclined about 30 degrees; the bar is ABOVE his chest. He is NOT on top of the bar and NOT doing a push-up.",
   "B": "AUSTRALIAN PULL-UP (inverted row), TOP: still UNDERNEATH the bar facing up, chest pulled up TOUCHING the underside of the bar, elbows bent and pointing down/back, shoulder blades squeezed, body still perfectly straight from heels to head, heels on the floor.",
   "forte": "middle of the back between the shoulder blades (rhomboids + middle trapezius), latissimus dorsi",
   "claro": "biceps, forearms, rear deltoids",
@@ -164,7 +164,7 @@
   "view": "seen from the side and slightly from the front (3/4 front-side view)",
   "equip": "two parallel gray dip bars at hip height",
   "A": "PARALLEL BAR DIP, TOP: supported on the two parallel bars with arms fully straight, torso slightly leaning forward, knees bent and ankles crossed behind, feet off the ground.",
-  "B": "PARALLEL BAR DIP, BOTTOM: elbows bent to about 90 degrees pointing backwards, shoulders slightly below the elbows' height line, torso leaning forward, knees bent, feet off the ground.",
+  "B": "PARALLEL BAR DIP, BOTTOM (deep): the body LOWERED a lot between the bars, elbows bent to 90 degrees pointing backwards, upper arms parallel to the floor, shoulders at the height of the elbows, torso leaning forward, knees bent, feet off the ground.",
   "forte": "lower chest, triceps",
   "claro": "front deltoid",
   "sem": "back, biceps"
@@ -172,9 +172,9 @@
  {
   "id": "paralela-barra-reta",
   "view": "seen from the side and slightly from the front (3/4 front-side view)",
-  "equip": "a single horizontal straight steel bar at hip height in front of the body (straight bar dip)",
+  "equip": "a single horizontal straight steel bar at chest height mounted on two vertical gray posts (straight bar dip station)",
   "A": "STRAIGHT BAR DIP, TOP: both hands on top of ONE straight horizontal bar in front of the hips, arms fully straight, body leaning forward over the bar, legs hanging slightly forward, feet off the ground.",
-  "B": "STRAIGHT BAR DIP, BOTTOM: same single bar, elbows bent to about 90 degrees pointing backwards, chest close to the bar, torso leaning forward, feet off the ground.",
+  "B": "STRAIGHT BAR DIP, BOTTOM (deep): same single bar, the body LOWERED until the chest is at the height of the bar, elbows bent to 90 degrees pointing backwards, torso leaning forward, feet off the ground.",
   "forte": "triceps, lower chest",
   "claro": "front deltoid",
   "sem": "back, biceps"
@@ -195,9 +195,9 @@
   "equip": "the floor only",
   "A": "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
   "B": "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
-  "forte": "quadriceps and gluteus of the FRONT leg",
+  "forte": "quadriceps and gluteus of the FRONT leg ONLY",
   "claro": "adductors and hamstrings of the front leg",
-  "sem": "back leg, upper body"
+  "sem": "the whole REAR leg must stay completely gray (no red at all on the rear leg), upper body"
  },
  {
   "id": "bulgaro",
@@ -205,9 +205,9 @@
   "equip": "a gray flat bench behind the body",
   "A": "BULGARIAN SPLIT SQUAT, START: standing on the front leg, the top of the rear foot resting on the bench behind, torso upright, hands on the hips.",
   "B": "BULGARIAN SPLIT SQUAT, BOTTOM: front knee bent to 90 degrees, rear knee close to the floor, rear foot still on the bench, torso upright, hands on the hips.",
-  "forte": "quadriceps and gluteus of the FRONT leg",
+  "forte": "quadriceps and gluteus of the FRONT leg ONLY",
   "claro": "adductors and hamstrings of the front leg",
-  "sem": "rear leg, upper body"
+  "sem": "the whole REAR leg (the one on the bench) must stay completely gray, upper body"
  },
  {
   "id": "elevacao-pelvica",
@@ -245,9 +245,9 @@
   "equip": "a light gray wall behind the back",
   "A": "TIBIALIS RAISE, START: standing with the back and glutes leaning against the wall, feet about one foot-length away from the wall, both feet flat on the floor.",
   "B": "TIBIALIS RAISE, TOP: same, toes and front of the feet LIFTED up toward the shins while the heels stay on the floor.",
-  "forte": "tibialis anterior (front of the shin)",
+  "forte": "tibialis anterior = the long thin muscle on the FRONT of the shin bone, between knee and ankle (front side of the lower leg)",
   "claro": "",
-  "sem": "calves, thighs, upper body"
+  "sem": "the CALVES on the back of the lower leg must stay completely gray, thighs, upper body"
  },
  {
   "id": "abdominal-curtinho",
@@ -272,7 +272,7 @@
  {
   "id": "lombar",
   "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible",
-  "equip": "the floor only",
+  "equip": "NO equipment at all (no bar, no stick), only the man",
   "A": "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
   "B": "SUPERMAN (skydiver), TOP: arms, head, chest AND both straight legs all lifted HIGH off the floor at the same time (feet and hands clearly in the air, about 25 cm up), the body forms an arched banana shape, only the belly and hips touch the floor.",
   "forte": "lower back (erector spinae)",
@@ -303,7 +303,7 @@
   "id": "escalador",
   "view": "seen from the side and slightly from the front and above (3/4 front-side view), like a fitness app illustration",
   "equip": "the floor only",
-  "A": "MOUNTAIN CLIMBER: straight-arm plank, hands under the shoulders, body straight, the RIGHT knee driven forward under the chest, left leg extended back.",
+  "A": "MOUNTAIN CLIMBER (only ONE man): straight-arm plank, hands under the shoulders, body straight, the RIGHT knee driven forward under the chest, left leg extended back.",
   "B": "MOUNTAIN CLIMBER: same plank, now the LEFT knee driven forward under the chest, right leg extended back.",
   "forte": "lower abdominals, hip flexors",
   "claro": "front deltoids, quadriceps, obliques",
@@ -323,7 +323,7 @@
   "id": "prancha-lateral",
   "view": "seen from the FRONT, the body sideways to the camera with the belly facing the viewer",
   "equip": "the floor only",
-  "A": "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips SAGGING DOWN until the side of the hip touches the floor (body bent at the waist), top hand on the hip.",
+  "A": "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, the side of the HIP RESTING ON THE FLOOR (hips dropped down, body bent at the waist, the hip clearly touching the ground), top hand on the hip.",
   "B": "SIDE PLANK, HIGH: same, hips LIFTED HIGH off the floor so the body is a perfectly straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
   "forte": "obliques of the BOTTOM side",
   "claro": "gluteus medius and shoulder of the bottom side",
