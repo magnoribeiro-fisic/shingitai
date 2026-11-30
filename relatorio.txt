@@ -1,0 +1,10 @@
+== fase A: 3 imagens, modo online
+fase A: 3 por chamada normal
+barra-supinada-militar-a -> gemini-3-pro-image@global
+flexao-militar-a -> gemini-3-pro-image@global
+elevacao-pelvica-a -> gemini-3-pro-image@global
+== fase B: 3 imagens, modo online
+fase B: 3 por chamada normal
+barra-supinada-militar-b -> gemini-3-pro-image@global
+flexao-militar-b -> gemini-3-pro-image@global
+elevacao-pelvica-b -> gemini-3-pro-image@global
