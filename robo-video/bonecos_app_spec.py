@@ -161,11 +161,11 @@ POSTE = "a vertical gray steel post in front of the man to hold for balance"
 add("extensao-quadril", VQ, POSTE,
     "STANDING HIP EXTENSION, START: standing tall, both hands holding the post in front at chest height, both feet on the floor, torso upright.",
     "STANDING HIP EXTENSION, END: still standing, one leg extended straight BACKWARDS (knee straight, foot about 40 cm off the floor behind the body), glute squeezed, torso upright and only slightly forward, the support leg straight.",
-    "gluteus maximus of the moving leg - the CENTRAL/main body of the glute (the round middle part of the buttock)", "hamstrings of the moving leg", "gluteus medius (upper outer side of the hip), lower back, support leg, upper body")
+    "ONLY the buttock of the LIFTED leg: gluteus maximus, its CENTRAL/main round body", "hamstrings of the LIFTED leg only", "the OTHER buttock and the whole SUPPORT leg must stay completely gray; gluteus medius (upper outer side of the hip), lower back, upper body")
 add("abducao-quadril", "seen from BEHIND (rear view) so the OUTER side of the hip of the moving leg is clearly visible", "a vertical gray steel post at the side of the man to hold for balance",
     "STANDING HIP ABDUCTION, START: standing tall, one hand holding the post at his side, legs together, torso upright.",
     "STANDING HIP ABDUCTION, END: still standing, the outer leg (away from the post) lifted STRAIGHT OUT TO THE SIDE to about 40 degrees, knee straight, toes pointing forward, torso upright (not leaning).",
-    "gluteus medius of the moving leg - the OUTER/upper side of the glute on the side of the hip", "upper outer part of the gluteus maximus of the moving leg", "central part of the glute, hamstrings, support leg, lower back")
+    "ONLY the gluteus medius of the LIFTED leg: the fan-shaped muscle on the upper OUTER SIDE of the hip, just below the waistband, on the side of the pelvis above the hip joint", "a thin strip on the upper outer edge of the buttock of the lifted leg", "the round CENTRAL part of BOTH buttocks must stay gray (no strong red there), the other side of the body, support leg, hamstrings, lower back")
 add("flexao-joelho", "seen from the side and slightly from behind (3/4 rear-side view) so the back of the thigh is visible", "a light gray wall in front of the body",
     "STANDING KNEE FLEXION, START: standing tall facing the wall, both hands resting on the wall at chest height, both feet on the floor.",
     "STANDING KNEE FLEXION, TOP: same, one knee bent so that heel comes up toward the glute, thigh stays vertical, the other leg straight.",
