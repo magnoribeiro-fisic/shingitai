@@ -20,7 +20,7 @@ def add(id, view, equip, A, B, forte, claro, sem, single=False):
     V.append(dict(id=id, view=view, equip=equip, A=A, B=None if single else B, forte=forte, claro=claro, sem=sem))
 
 # ---------------- BARRA FIXA ----------------
-VS = "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious"
+VS = "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious"
 VB = "seen from BEHIND, slightly to the side (3/4 back view), like the reference image"
 MAPA_BARRA = {
     ("pronada", "aberta"): ("latissimus dorsi (upper/outer part) AND the whole upper back on both sides: middle and lower trapezius, rhomboids, infraspinatus, teres major and rear deltoids",
@@ -130,7 +130,7 @@ add("abdominal-lateral", VC, "the floor only",
     "obliques (on the side that bends)", "rectus abdominis", "legs, chest")
 add("lombar", "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible", "the floor only",
     "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
-    "SUPERMAN (skydiver), TOP: same, arms, chest and straight legs all lifted off the floor at the same time, only the belly and hips on the floor.",
+    "SUPERMAN (skydiver), TOP: arms, head, chest AND both straight legs all lifted HIGH off the floor at the same time (feet and hands clearly in the air, about 25 cm up), the body forms an arched banana shape, only the belly and hips touch the floor.",
     "lower back (erector spinae)", "gluteus maximus, hamstrings, rear deltoids and upper back", "abs, chest")
 add("canivete", VC, "the floor only",
     "V-UP, START: lying flat on the back, arms straight overhead on the floor, legs straight together.",
@@ -148,8 +148,8 @@ add("prancha", VF, "the floor only",
     "FOREARM PLANK: on the forearms (elbows under the shoulders) and toes, body perfectly straight from head to heels, looking at the floor.",
     None, "rectus abdominis", "obliques, front deltoids, gluteus, quadriceps", "back, chest", single=True)
 add("prancha-lateral", "seen from the FRONT, the body sideways to the camera with the belly facing the viewer", "the floor only",
-    "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips LOWERED close to the floor, top hand on the hip.",
-    "SIDE PLANK, HIGH: same, hips LIFTED so the body is a straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
+    "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips SAGGING DOWN until the side of the hip touches the floor (body bent at the waist), top hand on the hip.",
+    "SIDE PLANK, HIGH: same, hips LIFTED HIGH off the floor so the body is a perfectly straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
     "obliques of the BOTTOM side", "gluteus medius and shoulder of the bottom side", "top side, legs")
 add("lsit", VP, "two low parallettes (small parallel bars) on the floor",
     "L-SIT: supported on two low parallettes with arms fully straight, shoulders pushed down, legs straight together and lifted HORIZONTAL forming an L with the torso, feet off the floor.",

@@ -31,7 +31,7 @@
  },
  {
   "id": "barra-supinada-aberta",
-  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands clearly WIDER than shoulder width, legs straight and together, body vertical.",
@@ -41,7 +41,7 @@
  },
  {
   "id": "barra-supinada-militar",
-  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands exactly at shoulder width, legs straight and together, body vertical.",
@@ -51,7 +51,7 @@
  },
  {
   "id": "barra-supinada-fechada",
-  "view": "seen from the SIDE and slightly from behind (side/rear 3/4 view) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
+  "view": "seen in PROFILE (camera exactly at 90 degrees to the side of the man, NOT from behind) so the latissimus dorsi on the side of the back AND the biceps of the near arm are both clearly visible, and the underhand grip (palms facing the face) is obvious",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, feet off the ground, legs straight and together, body vertical.",
   "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), hands CLOSE together, about one fist apart, in the middle of the bar, legs straight and together, body vertical.",
@@ -274,7 +274,7 @@
   "view": "seen from the side and slightly from behind and above (3/4 rear-side view) so the lower back is visible",
   "equip": "the floor only",
   "A": "SUPERMAN, START: lying face down on the floor, arms straight forward overhead, legs straight, everything resting on the floor.",
-  "B": "SUPERMAN (skydiver), TOP: same, arms, chest and straight legs all lifted off the floor at the same time, only the belly and hips on the floor.",
+  "B": "SUPERMAN (skydiver), TOP: arms, head, chest AND both straight legs all lifted HIGH off the floor at the same time (feet and hands clearly in the air, about 25 cm up), the body forms an arched banana shape, only the belly and hips touch the floor.",
   "forte": "lower back (erector spinae)",
   "claro": "gluteus maximus, hamstrings, rear deltoids and upper back",
   "sem": "abs, chest"
@@ -323,8 +323,8 @@
   "id": "prancha-lateral",
   "view": "seen from the FRONT, the body sideways to the camera with the belly facing the viewer",
   "equip": "the floor only",
-  "A": "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips LOWERED close to the floor, top hand on the hip.",
-  "B": "SIDE PLANK, HIGH: same, hips LIFTED so the body is a straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
+  "A": "SIDE PLANK, LOW: lying on one side supported on the bottom forearm (elbow under the shoulder), legs straight and stacked, hips SAGGING DOWN until the side of the hip touches the floor (body bent at the waist), top hand on the hip.",
+  "B": "SIDE PLANK, HIGH: same, hips LIFTED HIGH off the floor so the body is a perfectly straight line from head to feet, supported on the forearm and the side of the bottom foot, top hand on the hip.",
   "forte": "obliques of the BOTTOM side",
   "claro": "gluteus medius and shoulder of the bottom side",
   "sem": "top side, legs"

@@ -27,7 +27,7 @@ def H():
 ESTILO_TXT = ("Create ONE image: a full-body anatomical fitness illustration of ONE man in EXACTLY the same art style and the same character as the "
               "FIRST reference image (semi-realistic hand-drawn 3D illustration, light gray/white skin with clear muscle definition, black baseball cap, "
               "light gray sweatpants with white side stripes, white sneakers, shirtless; highlighted muscles drawn in red with visible fiber texture). "
-              "Pure plain WHITE background (#FFFFFF) everywhere - no gray floor plane, no gray rectangle - at most a very soft contact shadow, NO text, NO labels, NO arrows, NO logos, NO extra people. "
+              "Pure plain WHITE background (#FFFFFF) everywhere. Do NOT draw the floor: no gray ground plane, no gray rectangle, no mat - the man and the equipment stand/lie on invisible ground on pure white, with only a very faint soft shadow under the contact points; NO text, NO labels, NO arrows, NO logos, NO extra people. "
               "Square image. The WHOLE body and the WHOLE equipment fully visible and centered with about 8% empty margin on every side - nothing cropped. "
               "Equipment in neutral gray metal. Anatomy, grip and joint angles must be biomechanically correct, as drawn by a professional physical "
               "education teacher; no limbs merging, bending the wrong way or passing through the body or the equipment.")
