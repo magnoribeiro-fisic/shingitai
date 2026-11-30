@@ -39,7 +39,7 @@ for (peg, ab), (fo, cl, se) in MAPA_BARRA.items():
     mao, larg = barra(peg, ab)
     add(f"barra-{peg}-{ab}", VB if peg == "pronada" else VS, BARRA_FIXA,
         f"PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, {mao}, {larg}, feet off the ground, legs straight and together, body vertical.",
-        f"PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, {mao}, {larg}, legs straight and together, body vertical.",
+        f"PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, {mao}, {larg}" + (" - the hands stay TOUCHING each other in the center of the bar exactly like in the START panel, they do NOT move apart" if ab == "fechada" else "") + ", legs straight and together, body vertical.",
         fo, cl, se)
 add("barra-false-grip", VB, BARRA_FIXA,
     "FALSE GRIP HANG: hanging from the bar with arms straight, hands in FALSE GRIP (wrists bent over the top of the bar, the bar resting at the base of the palm, knuckles above the bar), hands at shoulder width, legs straight.",
@@ -93,7 +93,7 @@ add("agachamento", VL, "the floor only",
     "BODYWEIGHT SQUAT, BOTTOM: hips pushed back and down until thighs are parallel to the floor, knees over the toes, heels flat, chest up, arms extended forward for balance.",
     "quadriceps, gluteus maximus", "adductors, calves", "hamstrings, upper body")
 add("afundo", "seen exactly from the SIDE (profile view)", "the floor only",
-    "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
+    "LUNGE, START: standing still in a long split stance (front foot far forward, rear foot far back on its toes), both legs straight, torso upright, hands on the hips - NOT walking.",
     "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
     "quadriceps and gluteus of the FRONT leg ONLY", "adductors and hamstrings of the front leg", "the whole REAR leg must stay completely gray (no red at all on the rear leg), upper body")
 add("bulgaro", "seen exactly from the SIDE (profile view)", "a gray flat bench behind the body",

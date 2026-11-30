@@ -24,7 +24,7 @@
   "view": "seen from BEHIND, slightly to the side (3/4 back view), like the reference image",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, overhand grip (palms facing AWAY from the body, knuckles toward the camera side), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders - the hands stay TOUCHING each other in the center of the bar exactly like in the START panel, they do NOT move apart, legs straight and together, body vertical.",
   "forte": "lower latissimus dorsi AND the middle of the back between the shoulder blades (rhomboids + middle trapezius)",
   "claro": "forearms (brachioradialis + flexors, clearly visible), biceps, brachialis",
   "sem": "all deltoids, neck/upper trapezius, lower back"
@@ -54,7 +54,7 @@
   "view": "seen from the FRONT, slightly to the side (3/4 FRONT view, the man faces the camera) so the biceps and the underhand grip (palms facing the man's face) are clearly visible, and the latissimus dorsi is visible on the sides of the torso",
   "equip": "a horizontal steel pull-up bar held high above the head, mounted on two gray posts",
   "A": "PULL-UP, START position: dead hang from the bar with BOTH ARMS FULLY STRAIGHT, underhand grip (palms facing TOWARD the body/face), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders, feet off the ground, legs straight and together, body vertical.",
-  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders, legs straight and together, body vertical.",
+  "B": "PULL-UP, TOP position: chin clearly ABOVE the bar, elbows bent and pulled down close to the ribs, underhand grip (palms facing TOWARD the body/face), a CLOSE GRIP: the two hands TOUCHING each other in the exact CENTER of the bar (thumbs side by side, zero gap between the hands), NOT at shoulder width; the arms form a narrow upside-down V from the hands down to the shoulders - the hands stay TOUCHING each other in the center of the bar exactly like in the START panel, they do NOT move apart, legs straight and together, body vertical.",
   "forte": "biceps, latissimus dorsi",
   "claro": "brachialis",
   "sem": "chest, deltoids, forearms, lower back"
@@ -193,7 +193,7 @@
   "id": "afundo",
   "view": "seen exactly from the SIDE (profile view)",
   "equip": "the floor only",
-  "A": "LUNGE, START: standing tall in a long split stance, one foot forward and one back, hands on the hips.",
+  "A": "LUNGE, START: standing still in a long split stance (front foot far forward, rear foot far back on its toes), both legs straight, torso upright, hands on the hips - NOT walking.",
   "B": "LUNGE, BOTTOM: front knee bent to 90 degrees over the ankle, back knee just above the floor, torso upright, hands on the hips.",
   "forte": "quadriceps and gluteus of the FRONT leg ONLY",
   "claro": "adductors and hamstrings of the front leg",
