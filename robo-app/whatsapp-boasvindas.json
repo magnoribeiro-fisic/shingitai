@@ -1,6 +1,6 @@
 [
   {"tipo": "texto", "texto": "Fala! 👊 Aqui é o time Shin Gi Tai.\n\nNovidade: o método do Magno agora tem *aplicativo próprio* 📲 Você abre, toca no dia da semana e o treino já aparece pronto, com um bonequinho mostrando cada exercício e a videoaula de cada um. Funciona no celular e no computador.\n\nOlha aqui como é por dentro 👇"},
-  {"tipo": "video", "produto": "iniciantes", "link": "https://magnoribeiro-fisic.github.io/shingitai/iniciantes/img/app-iniciantes.mp4", "legenda": "Por dentro do app: Físico de Lutador: Iniciantes"},
-  {"tipo": "video", "produto": "forca", "link": "https://magnoribeiro-fisic.github.io/shingitai/forca/img/app-forca.mp4", "legenda": "Por dentro do app: Força de Lutador"},
+  {"tipo": "video", "produto": "iniciantes", "link": "https://magnoribeiro-fisic.github.io/shingitai/iniciantes/img/app-iniciantes.mp4?v=20261201", "legenda": "Por dentro do app: Físico de Lutador: Iniciantes"},
+  {"tipo": "video", "produto": "forca", "link": "https://magnoribeiro-fisic.github.io/shingitai/forca/img/app-forca.mp4?v=20261201", "legenda": "Por dentro do app: Força de Lutador"},
   {"tipo": "video", "produto": "nutricao", "link": "https://magnoribeiro-fisic.github.io/shingitai/nutricao/img/app-nutricao.mp4", "legenda": "Por dentro do app: 20 Hipercalóricos Naturais"}
 ]

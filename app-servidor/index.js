@@ -224,13 +224,21 @@ async function tratarEvento(ev) {
       const fim = sub.items?.data?.[0]?.current_period_end || sub.current_period_end;
       ate = (fim + 3 * 86400) * 1000; // 3 dias de tolerância para a renovação
     }
+    let cursos = [...oferta.cursos], bump = false;
+    if (oferta.bumpPrice && o.mode === "payment") {
+      const itens = await s.checkout.sessions.listLineItems(o.id, { limit: 20 });
+      if (itens.data.some((i) => i.price?.id === oferta.bumpPrice)) {
+        bump = true;
+        for (const c of oferta.bumpCursos || []) if (!cursos.includes(c)) cursos.push(c);
+      }
+    }
     const user = await liberar({
       email, nome: o.customer_details?.name, telefone: o.customer_details?.phone,
-      cursos: oferta.cursos, dias: oferta.tipo === "anual" ? (oferta.dias || 365) : null, ate,
+      cursos, dias: oferta.tipo === "anual" ? (oferta.dias || 365) : null, ate,
       origem: "stripe", ofertaId: oferta.id, ref,
     });
     await db.doc(`app_pagamentos/${ref}`).set({
-      status: "pago", uid: user.uid, email: normEmail(email), oferta: oferta.id, cursos: oferta.cursos,
+      status: "pago", uid: user.uid, email: normEmail(email), oferta: oferta.id, cursos, bump,
       valor: o.amount_total, moeda: o.currency, sessao: o.id, modo: o.mode, criadoEm: FieldValue.serverTimestamp(),
     }, { merge: true });
     const aluno = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
@@ -280,13 +288,16 @@ app.get("/comprar/:oferta", async (req, res) => {
       base.subscription_data = { metadata: { oferta: oferta.id } };
     }
     if (req.query.email) base.customer_email = normEmail(req.query.email);
-    let sessao;
-    try {
-      sessao = await s.checkout.sessions.create(recorrente ? base : { ...base, payment_method_options: { card: { installments: { enabled: true } } } });
-    } catch (e) {
-      console.warn("sem parcelamento:", e.message);
-      sessao = await s.checkout.sessions.create(base);
+    // Order bump (ex.: Hipercalóricos no Força): item opcional que o cliente marca no próprio checkout
+    const bump = !recorrente && oferta.bumpPrice ? { optional_items: [{ price: oferta.bumpPrice, quantity: 1 }] } : {};
+    const parcelas = recorrente ? {} : { payment_method_options: { card: { installments: { enabled: true } } } };
+    const tentativas = [{ ...base, ...bump, ...parcelas }, { ...base, ...bump }, { ...base, ...parcelas }, base];
+    let sessao, erro;
+    for (const t of tentativas) {
+      try { sessao = await s.checkout.sessions.create(t); break; }
+      catch (e) { erro = e; console.warn("checkout: tentando sem um recurso:", e.message); }
     }
+    if (!sessao) throw erro;
     res.redirect(303, sessao.url);
   } catch (e) { console.error(e); res.status(500).send("Não foi possível abrir o pagamento agora. Tente de novo em instantes."); }
 });
@@ -516,6 +527,7 @@ adm.put("/oferta/:id", async (req, res) => {
     precoCentavos: Number(b.precoCentavos ?? atual.precoCentavos), ativo: b.ativo ?? atual.ativo ?? false,
     paginaVenda: b.paginaVenda ?? atual.paginaVenda ?? null, parcelasTexto: b.parcelasTexto ?? atual.parcelasTexto ?? null,
     stripeProduto: atual.stripeProduto || b.stripeProduto || null, stripePrice: atual.stripePrice || b.stripePrice || null,
+    bumpPrice: atual.bumpPrice || null, bumpCursos: atual.bumpCursos || [],
   };
   if (!of.nome || !of.cursos.length || !(of.precoCentavos > 0)) return res.status(400).json({ erro: "Oferta precisa de nome, cursos e preço." });
   const s = await stripe();
