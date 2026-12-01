@@ -54,3 +54,15 @@ if not bprice:
     bprice = S("POST", "prices", data={"product": bp, "currency": "brl", "unit_amount": 990, "metadata[bump]": "nutricao-forca"})["id"]
 fs_patch("app_ofertas/forca", {"bumpPrice": bprice, "bumpCursos": ["nutricao"]})
 aviso(f"bump forca: produto={bp} price={bprice} (R$ 9,90 -> libera nutricao)")
+
+# Conferência: abre os 3 links de compra, lê a sessão na Stripe e expira (não fica checkout pendurado)
+import re, time
+time.sleep(5)
+for oid in NOVOS:
+    r = requests.get(f"https://app-cursos-348938527666.us-central1.run.app/comprar/{oid}", allow_redirects=False, timeout=60)
+    m = re.search(r"(cs_(?:live|test)_[A-Za-z0-9]+)", r.headers.get("location", ""))
+    if not m: aviso(f"conferencia {oid}: sem sessao ({r.status_code})"); continue
+    s = S("GET", f"checkout/sessions/{m.group(1)}")
+    aviso(f"conferencia {oid}: total={s['amount_total']} opcionais={[(i['price'], i['quantity']) for i in (s.get('optional_items') or [])]} "
+          f"parcelas={((s.get('payment_method_options') or {}).get('card') or {}).get('installments')} metodos={s.get('payment_method_types')}")
+    S("POST", f"checkout/sessions/{m.group(1)}/expire")
