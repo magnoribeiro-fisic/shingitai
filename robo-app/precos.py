@@ -66,3 +66,14 @@ for oid in NOVOS:
     aviso(f"conferencia {oid}: total={s['amount_total']} opcionais={[(i['price'], i['quantity']) for i in (s.get('optional_items') or [])]} "
           f"parcelas={((s.get('payment_method_options') or {}).get('card') or {}).get('installments')} metodos={s.get('payment_method_types')}")
     S("POST", f"checkout/sessions/{m.group(1)}/expire")
+
+# Diagnóstico do order bump: cria a sessão direto na Stripe e mostra o erro, se houver
+f = fs_get("app_ofertas/forca")
+base = {"mode": "payment", "line_items[0][price]": f["stripePrice"]["stringValue"], "line_items[0][quantity]": 1,
+        "optional_items[0][price]": f["bumpPrice"]["stringValue"], "optional_items[0][quantity]": 1,
+        "success_url": "https://magnoribeiro-fisic.github.io/shingitai/app/", "locale": "pt-BR"}
+for nome, extra in [("so-bump", {}), ("bump+parcelas", {"payment_method_options[card][installments][enabled]": "true"})]:
+    r = requests.post("https://api.stripe.com/v1/checkout/sessions", auth=(SK, ""), data={**base, **extra}, timeout=60)
+    j = r.json()
+    aviso(f"diag {nome}: {r.status_code} {j.get('error', {}).get('message') if not r.ok else ('opcionais=' + str(j.get('optional_items')))}")
+    if r.ok: requests.post(f"https://api.stripe.com/v1/checkout/sessions/{j['id']}/expire", auth=(SK, ""), timeout=60)
