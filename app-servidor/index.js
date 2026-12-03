@@ -72,17 +72,27 @@ async function usuarioPorEmail(email, nome) {
   }
 }
 // Libera os cursos de uma oferta para um e-mail. ref = id do pagamento (idempotente).
-async function liberar({ email, nome, telefone, cursos, dias, ate, origem, ofertaId, ref }) {
+// semPrazo = cursos que ficam vitalícios mesmo numa oferta anual (ex.: bump do Hipercalórico).
+// atePorCurso = { curso: millis | null } sobrepõe o prazo (usado na transferência de e-mail).
+// Nunca piora um acesso que o aluno já tem válido (vitalício antigo continua vitalício; prazo maior continua).
+async function liberar({ email, nome, telefone, cursos, dias, ate, origem, ofertaId, ref, semPrazo = [], atePorCurso = null }) {
   const user = await usuarioPorEmail(email, nome);
   const alunoRef = db.doc(`app_alunos/${user.uid}`);
-  const fim = ate ? Timestamp.fromMillis(ate) : (dias ? Timestamp.fromMillis(Date.now() + dias * DIA) : null);
+  const fimPadrao = ate ? Timestamp.fromMillis(ate) : (dias ? Timestamp.fromMillis(Date.now() + dias * DIA) : null);
   const upd = { email: normEmail(email), atualizadoEm: FieldValue.serverTimestamp() };
   if (nome) upd.nome = nome;
   if (telefone) upd.telefone = telefone;
+  const snap = await alunoRef.get();
+  const atuais = (snap.exists && snap.data().acessos) || {};
+  const ms = (t) => (t ? (t.toMillis ? t.toMillis() : new Date(t).getTime()) : null);
   for (const c of cursos) {
+    let fim = fimPadrao;
+    if (semPrazo.includes(c)) fim = null;
+    if (atePorCurso && c in atePorCurso) fim = atePorCurso[c] ? Timestamp.fromMillis(atePorCurso[c]) : null;
+    const ja = atuais[c];
+    if (fim && origem !== "manual" && acessoValido(ja) && (!ja.ate || ms(ja.ate) >= fim.toMillis())) continue; // já tem acesso igual ou melhor
     upd[`acessos.${c}`] = { status: "ativo", origem, ofertaId: ofertaId || null, ref: ref || null, desde: Timestamp.now(), ate: fim };
   }
-  const snap = await alunoRef.get();
   if (!snap.exists) await alunoRef.set({ email: normEmail(email), criadoEm: FieldValue.serverTimestamp(), senhaDefinida: false, acessos: {} });
   await alunoRef.update(upd);
   return user;
@@ -163,13 +173,13 @@ async function transferirPagamento(ref, novoEmail, motivo, quem) {
   if (!p || p.status !== "pago") throw new Error("Compra não está ativa.");
   if (p.email === novoEmail) throw new Error("Esse já é o e-mail da compra.");
   const antigoRef = db.doc(`app_alunos/${p.uid}`); const antigo = (await antigoRef.get()).data() || {};
-  let ate = null; const tirar = {};
+  const atePorCurso = {}; const tirar = {};
   for (const c of p.cursos) {
     const a = antigo.acessos?.[c];
-    if (a && (a.ref === ref || !a.ref)) { if (a.ate) ate = a.ate.toMillis(); tirar[`acessos.${c}.status`] = "transferido"; tirar[`acessos.${c}.transferidoPara`] = novoEmail; }
+    if (a && (a.ref === ref || !a.ref)) { atePorCurso[c] = a.ate ? a.ate.toMillis() : null; tirar[`acessos.${c}.status`] = "transferido"; tirar[`acessos.${c}.transferidoPara`] = novoEmail; }
   }
   if (Object.keys(tirar).length) await antigoRef.update(tirar);
-  const user = await liberar({ email: novoEmail, nome: antigo.nome, telefone: antigo.telefone, cursos: p.cursos, ate, origem: "stripe", ofertaId: p.oferta, ref });
+  const user = await liberar({ email: novoEmail, nome: antigo.nome, telefone: antigo.telefone, cursos: p.cursos, atePorCurso, origem: "stripe", ofertaId: p.oferta, ref });
   await pRef.update({ uid: user.uid, email: novoEmail, emailOriginal: p.emailOriginal || p.email, correcoes: FieldValue.increment(1),
     historicoEmails: FieldValue.arrayUnion({ de: p.email, para: novoEmail, quando: Timestamp.now(), motivo, quem }) });
   const novo = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
@@ -224,21 +234,22 @@ async function tratarEvento(ev) {
       const fim = sub.items?.data?.[0]?.current_period_end || sub.current_period_end;
       ate = (fim + 3 * 86400) * 1000; // 3 dias de tolerância para a renovação
     }
-    let cursos = [...oferta.cursos], bump = false;
+    let cursos = [...oferta.cursos], bump = false; const semPrazo = [];
     if (oferta.bumpPrice && o.mode === "payment") {
       const itens = await s.checkout.sessions.listLineItems(o.id, { limit: 20 });
       if (itens.data.some((i) => i.price?.id === oferta.bumpPrice)) {
         bump = true;
-        for (const c of oferta.bumpCursos || []) if (!cursos.includes(c)) cursos.push(c);
+        for (const c of oferta.bumpCursos || []) if (!cursos.includes(c)) { cursos.push(c); semPrazo.push(c); } // bump (Hipercalórico) é vitalício
       }
     }
     const user = await liberar({
       email, nome: o.customer_details?.name, telefone: o.customer_details?.phone,
-      cursos, dias: oferta.tipo === "anual" ? (oferta.dias || 365) : null, ate,
+      cursos, dias: oferta.tipo === "anual" ? (oferta.dias || 365) : null, ate, semPrazo,
       origem: "stripe", ofertaId: oferta.id, ref,
     });
     await db.doc(`app_pagamentos/${ref}`).set({
       status: "pago", uid: user.uid, email: normEmail(email), oferta: oferta.id, cursos, bump,
+      tipoAcesso: oferta.tipo || "vitalicio", diasAcesso: oferta.tipo === "anual" ? (oferta.dias || 365) : null,
       valor: o.amount_total, moeda: o.currency, sessao: o.id, modo: o.mode, criadoEm: FieldValue.serverTimestamp(),
     }, { merge: true });
     const aluno = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
@@ -279,7 +290,9 @@ app.get("/comprar/:oferta", async (req, res) => {
       cancel_url: oferta.paginaVenda || SITE_URL,
       metadata: { oferta: oferta.id },
       allow_promotion_codes: true,
-      custom_text: { submit: { message: "Acesso liberado na hora no app Shin Gi Tai. Garantia de 7 dias." } },
+      custom_text: { submit: { message: oferta.tipo === "anual"
+        ? `Acesso liberado na hora no app Shin Gi Tai, válido por 1 ano a partir da compra. Garantia de 7 dias.`
+        : "Acesso vitalício, liberado na hora no app Shin Gi Tai. Garantia de 7 dias." } },
     };
     if (!recorrente) {
       base.customer_creation = "always";
@@ -305,7 +318,7 @@ app.get("/comprar/:oferta", async (req, res) => {
 // Ofertas públicas (para mostrar cursos bloqueados com botão de compra)
 app.get("/api/ofertas", async (req, res) => {
   const q = await db.collection("app_ofertas").where("ativo", "==", true).get();
-  res.json(q.docs.map((d) => { const o = d.data(); return { id: d.id, nome: o.nome, cursos: o.cursos, tipo: o.tipo, preco: o.precoCentavos, parcelas: o.parcelasTexto || null }; }));
+  res.json(q.docs.map((d) => { const o = d.data(); return { id: d.id, nome: o.nome, cursos: o.cursos, tipo: o.tipo, dias: o.tipo === "anual" ? (o.dias || 365) : null, preco: o.precoCentavos, parcelas: o.parcelasTexto || null }; }));
 });
 
 // Primeiro acesso logo após a compra: confere a sessão paga e deixa criar a senha
@@ -523,7 +536,7 @@ adm.put("/oferta/:id", async (req, res) => {
   const of = {
     nome: String(b.nome || atual.nome || "").slice(0, 120), cursos: b.cursos || atual.cursos || [],
     tipo: ["vitalicio", "anual", "mensal"].includes(b.tipo) ? b.tipo : (atual.tipo || "vitalicio"),
-    dias: b.tipo === "anual" ? (Number(b.dias) || 365) : null,
+    dias: (["vitalicio", "anual", "mensal"].includes(b.tipo) ? b.tipo : atual.tipo) === "anual" ? (Number(b.dias) || atual.dias || 365) : null,
     precoCentavos: Number(b.precoCentavos ?? atual.precoCentavos), ativo: b.ativo ?? atual.ativo ?? false,
     paginaVenda: b.paginaVenda ?? atual.paginaVenda ?? null, parcelasTexto: b.parcelasTexto ?? atual.parcelasTexto ?? null,
     stripeProduto: atual.stripeProduto || b.stripeProduto || null, stripePrice: atual.stripePrice || b.stripePrice || null,
