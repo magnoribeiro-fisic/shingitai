@@ -26,7 +26,7 @@ def limpar(t):
 NIVEL = {
     "iniciantes": "NÍVEL 1 — para quem faz de 0 a 5 barras.",
     "forca": "NÍVEL 2 — para quem já faz 6 ou mais barras e 10 flexões.",
-    "nutricao": "RECEITAS — 20 receitas caseiras para ganhar peso.",
+    "nutricao": "RECEITAS — para quem treina e não ganha peso.",
 }
 # Os produtos não têm metadata "oferta": identificar pelo id
 POR_ID = {"prod_Vab0GvxVXjZVpV": "iniciantes", "prod_Vab0LPeV3FRdYF": "forca", "prod_Vab06XNuLyW1HW": "nutricao"}
