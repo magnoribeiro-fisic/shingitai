@@ -1,5 +1,6 @@
 """Troca o index.js do robô do WhatsApp pela versão nova, que fica só criptografada no repositório público
 (robo-app/whatsapp-index.enc + whatsapp-chave.enc, com a chave pública do robô; a privada está em config_privada/app.programaChave).
+Versão 03/12/2026: acesso de 1 ano (Força e Iniciantes) / vitalício (Hipercalóricos) e valor em 12x junto do preço.
 Versão 30/11/2026: benefícios dos cursos sempre em 1ª pessoa (experiência do Magno), nunca promessa ao cliente."""
 import os, sys, subprocess, requests, google.auth
 from google.auth.transport.requests import Request
