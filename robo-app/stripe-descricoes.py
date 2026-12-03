@@ -28,6 +28,8 @@ NIVEL = {
     "forca": "NÍVEL 2 — para quem já faz 6 ou mais barras e 10 flexões.",
     "nutricao": "RECEITAS — 20 receitas caseiras para ganhar peso.",
 }
+# Os produtos não têm metadata "oferta": identificar pelo id
+POR_ID = {"prod_Vab0GvxVXjZVpV": "iniciantes", "prod_Vab0LPeV3FRdYF": "forca", "prod_Vab06XNuLyW1HW": "nutricao"}
 PREFIXO = re.compile(r"^(N[IÍ]VEL \d|RECEITAS) — [^.]*\.\s*")
 
 def com_nivel(oferta, t):
@@ -42,7 +44,7 @@ url, params = "products", {"limit": 100}
 while True:
     j = S("GET", url, params=params).json()
     for p in j.get("data", []):
-        oferta = (p.get("metadata") or {}).get("oferta")
+        oferta = (p.get("metadata") or {}).get("oferta") or POR_ID.get(p["id"])
         for campo in ("description", "name"):
             atual = p.get(campo) or ""
             novo = FIXOS[oferta] if (campo == "description" and oferta in FIXOS and re.search("calist", atual, re.I)) else limpar(atual)
