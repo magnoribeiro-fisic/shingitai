@@ -20,19 +20,21 @@ h1 span{color:var(--red2)}
 .cap{font-size:11px;color:#77777f;margin-top:7px}
 .ask{margin:26px 0 12px;font-weight:800;font-size:15px}
 .ask small{display:block;color:var(--mut);font-weight:500;font-size:13px;margin-top:2px}
-.row{display:grid;grid-template-columns:1fr 1.18fr 1fr;gap:10px;align-items:center;perspective:800px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:stretch;margin-top:6px}
 .pc{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:7px 7px 10px;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s;animation:fl 4.5s ease-in-out infinite;box-shadow:0 8px 24px rgba(0,0,0,.08);text-align:center;font:inherit;color:inherit}
 .pc:nth-child(1){animation-delay:-1.5s}.pc:nth-child(3){animation-delay:-3s}
 @keyframes fl{0%,100%{translate:0 0}50%{translate:0 -7px}}
 .pc img{border-radius:11px;aspect-ratio:1;object-fit:cover;width:100%}
-.pc .t{font-family:"Bebas Neue",sans-serif;font-size:17px;line-height:1;margin-top:8px}
-.pc .l{font-size:9.5px;font-weight:800;letter-spacing:1px;color:var(--red2);margin-top:4px;text-transform:uppercase}
+.pc .t{font-family:"Bebas Neue",sans-serif;font-size:17px;line-height:1;margin-top:8px;min-height:2em;display:flex;align-items:center;justify-content:center}
+.pc .l{font-size:10.5px;font-weight:700;color:#3f3f46;margin-top:5px;line-height:1.25}
+.pc .l b{color:#111113;font-weight:900}
 .pc .p{font-size:13px;font-weight:800;margin-top:5px}
 .pc .pz{font-size:9.5px;font-weight:700;color:var(--mut);margin-top:2px;line-height:1.2}
 .pc .p s{color:var(--mut);font-weight:500;font-size:10.5px;margin-right:3px}
 .pc.on{border-color:var(--red);box-shadow:0 0 0 2px var(--red),0 14px 40px rgba(225,6,0,.18)}
-.pc.mid .t{font-size:20px}
-.pc .tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#ffc83d;color:#1a1200;font-size:9px;font-weight:900;letter-spacing:.8px;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.pc{padding-top:16px}
+.pc .tag{position:absolute;top:-10px;left:50%;transform:translateX(-50%);color:#fff;font-size:9.5px;font-weight:900;letter-spacing:1.1px;padding:4px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.tag.n1{background:#12a84b}.tag.n2{background:var(--red)}.tag.rc{background:#e8a200}
 .info{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left}
 .info h2{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:28px;line-height:1}
 .info .pr{font-size:13px;color:var(--mut);margin-top:3px}
@@ -46,7 +48,7 @@ a.pc{display:block;text-decoration:none}
 .info a.go{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);color:#111113;text-decoration:none;font-size:14px}
 .info a.go:first-of-type{border-top:0}
 .info a.go b{color:var(--red2);font-weight:800;white-space:nowrap}
-@media(max-width:360px){.pc .t{font-size:15px}.pc.mid .t{font-size:17px}}
+@media(max-width:360px){.pc .t{font-size:15px}.pc .l{font-size:9.5px}}
 </style></head>
 <body>
 <main class="w">
@@ -56,17 +58,17 @@ a.pc{display:block;text-decoration:none}
   <div class="ba"><img src="img/antes-depois.jpg" alt="Magno antes e depois"><b class="a">ANTES</b><b class="d">DEPOIS</b></div>
   <p class="cap">Minha transformação. Resultados individuais podem variar.</p>
 
-  <p class="ask">Escolha o seu ponto de partida<small>Toque no produto para ver tudo o que vem nele</small></p>
+  <p class="ask">Escolha pelo seu nível de hoje<small>Toque no produto para ver tudo o que vem nele</small></p>
   <div class="row">
-    <a class="pc" href="forca/"><img src="img/capa-forca.jpg" alt=""><div class="t">Força de Lutador</div><div class="l">6+ barras</div><div class="p"><s>R$216</s>R$67</div><div class="pz">ou 12x R$5,59</div><div class="pz">Acesso 1 ano</div></a>
-    <a class="pc mid on" href="iniciantes/"><span class="tag">COMECE AQUI</span><img src="img/capa-iniciantes.jpg" alt=""><div class="t">Físico de Lutador: Iniciantes</div><div class="l">Do zero</div><div class="p"><s>R$136</s>R$47</div><div class="pz">ou 12x R$3,92</div><div class="pz">Acesso 1 ano</div></a>
-    <a class="pc" href="nutricao/"><img src="img/capa-nutricao.jpg" alt="" style="object-position:top"><div class="t">20 Hipercalóricos Naturais</div><div class="l">Ganho de peso</div><div class="p"><s>R$79</s>R$17</div><div class="pz">ou 12x R$1,42</div><div class="pz">Vitalício</div></a>
+    <a class="pc" href="iniciantes/"><span class="tag n1">NÍVEL 1</span><img src="img/capa-iniciantes.jpg" alt=""><div class="t">Físico de Lutador: Iniciantes</div><div class="l">Faz de <b>0 a 5 barras</b></div><div class="p"><s>R$136</s>R$47</div><div class="pz">ou 12x R$3,92</div><div class="pz">Acesso 1 ano</div></a>
+    <a class="pc" href="forca/"><span class="tag n2">NÍVEL 2</span><img src="img/capa-forca.jpg" alt=""><div class="t">Força de Lutador</div><div class="l">Já faz <b>6+ barras</b> e 10 flexões</div><div class="p"><s>R$216</s>R$67</div><div class="pz">ou 12x R$5,59</div><div class="pz">Acesso 1 ano</div></a>
+    <a class="pc" href="nutricao/"><span class="tag rc">RECEITAS</span><img src="img/capa-nutricao.jpg" alt="" style="object-position:top"><div class="t">20 Hipercalóricos Naturais</div><div class="l"><b>Receitas caseiras</b> para ganhar peso</div><div class="p"><s>R$79</s>R$17</div><div class="pz">ou 12x R$1,42</div><div class="pz">Vitalício</div></a>
   </div>
 
-  <div class="info"><h2>Qual é o seu?</h2>
-    <a class="go" href="iniciantes/"><span>Faz de 0 a 5 barras (ou nenhuma)</span><b>Iniciantes →</b></a>
-    <a class="go" href="forca/"><span>Já faz 6+ barras e 10 flexões</span><b>Força →</b></a>
-    <a class="go" href="nutricao/"><span>Treina e não ganha peso</span><b>Hipercalóricos →</b></a>
+  <div class="info"><h2>Na dúvida? Veja pelo seu nível</h2>
+    <a class="go" href="iniciantes/"><span>Faz de 0 a 5 barras (ou nenhuma)</span><b>Nível 1 →</b></a>
+    <a class="go" href="forca/"><span>Já faz 6+ barras e 10 flexões</span><b>Nível 2 →</b></a>
+    <a class="go" href="nutricao/"><span>Treina e não ganha peso</span><b>Receitas →</b></a>
   </div>
 
   <a class="cta" href="https://wa.me/5561991840814?text=Oi%21%20Vim%20pelo%20site%20e%20quero%20ajuda%20para%20escolher%20meu%20treino" target="_blank" rel="noopener">💬 Ficou na dúvida? Chama no WhatsApp</a>

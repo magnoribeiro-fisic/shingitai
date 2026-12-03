@@ -21,6 +21,19 @@ def limpar(t):
     t = re.sub(r"\bcalistenia\b", "exercícios livres", t, flags=re.I)
     return t
 
+# Nível no início da descrição (aparece no checkout) — pedido do Magno em 03/12/2026,
+# para ninguém comprar o produto errado. Idempotente: troca o prefixo antigo, se houver.
+NIVEL = {
+    "iniciantes": "NÍVEL 1 — para quem faz de 0 a 5 barras.",
+    "forca": "NÍVEL 2 — para quem já faz 6 ou mais barras e 10 flexões.",
+    "nutricao": "RECEITAS — 20 receitas caseiras para ganhar peso.",
+}
+PREFIXO = re.compile(r"^(N[IÍ]VEL \d|RECEITAS) — [^.]*\.\s*")
+
+def com_nivel(oferta, t):
+    if oferta not in NIVEL: return t
+    return (NIVEL[oferta] + " " + PREFIXO.sub("", t or "")).strip()
+
 def aviso(msg):
     print(msg); print("::notice::" + msg.replace("\n", " "))
 
@@ -33,6 +46,7 @@ while True:
         for campo in ("description", "name"):
             atual = p.get(campo) or ""
             novo = FIXOS[oferta] if (campo == "description" and oferta in FIXOS and re.search("calist", atual, re.I)) else limpar(atual)
+            if campo == "description": novo = com_nivel(oferta, novo)
             if novo != atual:
                 r = S("POST", f"products/{p['id']}", data={campo: novo})
                 alterados += 1

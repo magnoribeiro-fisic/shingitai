@@ -129,3 +129,10 @@ footer p{margin-bottom:8px}
 .rv{opacity:0;transform:translateY(16px);transition:opacity .55s,transform .55s}
 .rv.in{opacity:1;transform:none}
 @media(max-width:380px){.acc{grid-template-columns:1fr}.men{grid-template-columns:100px 1fr}}
+
+/* Selo de nível logo abaixo da promessa (03/12) */
+.fit{display:flex;align-items:center;gap:10px;max-width:440px;margin:16px auto 0;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;text-align:left;font-size:13.5px;line-height:1.3;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+.fit .nv{flex:none;color:#fff;font-size:10px;font-weight:900;letter-spacing:1.1px;padding:5px 9px;border-radius:99px}
+.fit .nv.n1{background:#12a84b}.fit .nv.n2{background:#e10600}.fit .nv.rc{background:#e8a200}
+.fit b{font-weight:800}
+.fit a{display:block;color:#6b6b74;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-top:2px}
