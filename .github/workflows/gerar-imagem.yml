@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - run: pip install -q requests google-auth && sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
-      - run: python robo-video/gerar_imagem_vertex.py
+      - run: python robo-video/gerar_video_veo.py
         env:
           GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
           DRIVE_CREDS: ${{ runner.temp }}/drive.json
@@ -39,8 +39,10 @@ jobs:
           IMAGENS: ${{ inputs.imagens }}
           QUADROS: ${{ inputs.quadros }}
           N: ${{ inputs.n }}
+          ENTRADA: ${{ inputs.imagens }}
+          DURACAO: ${{ inputs.quadros }}
           PROPORCAO: ${{ inputs.proporcao }}
-          MODELOS: ${{ inputs.modelos }}
+          MODELOS: veo-3.1-generate-001,veo-3.1-fast-generate-001
           CHAVE_PUBLICA: ${{ inputs.chave_publica }}
       - name: Entregar (somente criptografado)
         run: |
