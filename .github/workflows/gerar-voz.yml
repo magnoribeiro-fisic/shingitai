@@ -1,0 +1,35 @@
+name: Gerar narracao (Text-to-Speech)
+on:
+  workflow_dispatch:
+    inputs:
+      linhas: { description: 'JSON com a lista de frases', required: true }
+      voz: { description: 'Voz', required: false, default: 'pt-BR-Chirp3-HD-Fenrir' }
+      velocidade: { description: 'speakingRate', required: false, default: '1.08' }
+      chave_publica: { description: 'Chave publica RSA (PEM) do Claude', required: true }
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  voz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth
+      - run: python robo-video/gerar_voz.py
+        env:
+          GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+          LINHAS: ${{ inputs.linhas }}
+          VOZ: ${{ inputs.voz }}
+          VELOCIDADE: ${{ inputs.velocidade }}
+          CHAVE_PUBLICA: ${{ inputs.chave_publica }}
+      - name: Entregar (somente criptografado)
+        run: |
+          cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m "voz ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:video-voz-${{ github.run_id }}

@@ -4,6 +4,7 @@ on:
     inputs:
       pedido: { description: 'Prompt da imagem', required: true }
       imagens: { description: 'IDs de imagens de referencia na pasta PARA EDITAR (virgula)', required: false, default: '' }
+      arquivos: { description: 'Imagens de referencia do proprio repositorio (caminhos, virgula)', required: false, default: '' }
       quadros: { description: 'idVideo@segundos@x1,y1,x2,y2;... (quadros recortados de video da PARA EDITAR)', required: false, default: '' }
       n: { description: 'Quantas variacoes (1-4)', required: false, default: '1' }
       proporcao: { description: 'Proporcao (ex.: 2:3, 1:1, 9:16)', required: false, default: '2:3' }
@@ -38,6 +39,7 @@ jobs:
           PEDIDO: ${{ inputs.pedido }}
           IMAGENS: ${{ inputs.imagens }}
           QUADROS: ${{ inputs.quadros }}
+          ARQUIVOS: ${{ inputs.arquivos }}
           N: ${{ inputs.n }}
           PROPORCAO: ${{ inputs.proporcao }}
           MODELOS: ${{ inputs.modelos }}

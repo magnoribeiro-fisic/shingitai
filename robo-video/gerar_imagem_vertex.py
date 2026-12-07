@@ -30,6 +30,11 @@ for i, fid in enumerate([x.strip() for x in (os.environ.get("IMAGENS") or "").sp
     m = baixar(fid, f"ref{i}")
     print("referência:", m["name"], flush=True)
     partes.append({"inlineData": {"mimeType": m["mimeType"], "data": base64.b64encode(open(f"ref{i}", "rb").read()).decode()}})
+for fp in [x.strip() for x in (os.environ.get("ARQUIVOS") or "").split(",") if x.strip()]:
+    if ".." in fp or fp.startswith("/"): sys.exit("caminho inválido")
+    mt = "image/webp" if fp.endswith(".webp") else "image/jpeg" if fp.endswith((".jpg", ".jpeg")) else "image/png"
+    print("referência do repositório:", fp, flush=True)
+    partes.append({"inlineData": {"mimeType": mt, "data": base64.b64encode(open(fp, "rb").read()).decode()}})
 videos = {}
 for j, q in enumerate([x for x in (os.environ.get("QUADROS") or "").split(";") if x.strip()]):
     vid, t, caixa = q.split("@")
