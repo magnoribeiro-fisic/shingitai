@@ -47,7 +47,7 @@ for j, q in enumerate([x for x in (os.environ.get("QUADROS") or "").split(";") i
 partes.append({"text": pedido})
 
 corpo = {"contents": [{"role": "user", "parts": partes}],
-         "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": os.environ.get("PROPORCAO") or "2:3"}}}
+         "generationConfig": {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": os.environ.get("PROPORCAO") or "2:3", **({"imageSize": os.environ["TAMANHO"]} if os.environ.get("TAMANHO") else {})}}}
 os.makedirs("saida", exist_ok=True); feitas = 0; usado = None
 for k in range(n):
     for mod in MODELOS:

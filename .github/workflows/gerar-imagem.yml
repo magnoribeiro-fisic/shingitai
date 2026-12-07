@@ -7,6 +7,7 @@ on:
       arquivos: { description: 'Imagens de referencia do proprio repositorio (caminhos, virgula)', required: false, default: '' }
       quadros: { description: 'idVideo@segundos@x1,y1,x2,y2;... (quadros recortados de video da PARA EDITAR)', required: false, default: '' }
       n: { description: 'Quantas variacoes (1-4)', required: false, default: '1' }
+      tamanho: { description: 'Resolucao (1K, 2K, 4K) - vazio = padrao', required: false, default: '' }
       proporcao: { description: 'Proporcao (ex.: 2:3, 1:1, 9:16)', required: false, default: '2:3' }
       modelos: { description: 'Modelos em ordem', required: false, default: 'gemini-3-pro-image,gemini-3.1-flash-image' }
       chave_publica: { description: 'Chave publica RSA (PEM) do Claude', required: true }
@@ -42,6 +43,7 @@ jobs:
           ARQUIVOS: ${{ inputs.arquivos }}
           N: ${{ inputs.n }}
           PROPORCAO: ${{ inputs.proporcao }}
+          TAMANHO: ${{ inputs.tamanho }}
           MODELOS: ${{ inputs.modelos }}
           CHAVE_PUBLICA: ${{ inputs.chave_publica }}
       - name: Entregar (somente criptografado)
