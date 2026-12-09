@@ -13,11 +13,11 @@
   "metricas": {
    "curtidas": 10,
    "comentarios": 0,
-   "views": 250,
-   "reach": 205,
-   "shares": 0,
+   "views": 292,
+   "reach": 246,
+   "shares": 1,
    "saved": 2,
-   "em": "2026-12-09T21:00:37.534343+00:00"
+   "em": "2026-12-09T22:00:27.572141+00:00"
   }
  },
  {
@@ -34,11 +34,11 @@
   "metricas": {
    "curtidas": 2,
    "comentarios": 0,
-   "views": 124,
-   "reach": 111,
+   "views": 130,
+   "reach": 114,
    "shares": 0,
    "saved": 0,
-   "em": "2026-12-09T21:00:37.534343+00:00"
+   "em": "2026-12-09T22:00:27.572141+00:00"
   }
  },
  {
@@ -55,11 +55,11 @@
   "metricas": {
    "curtidas": 4,
    "comentarios": 0,
-   "views": 143,
-   "reach": 129,
+   "views": 156,
+   "reach": 142,
    "shares": 1,
    "saved": 1,
-   "em": "2026-12-09T21:00:37.534343+00:00"
+   "em": "2026-12-09T22:00:27.572141+00:00"
   }
  },
  {
@@ -76,11 +76,11 @@
   "metricas": {
    "curtidas": 3,
    "comentarios": 0,
-   "views": 110,
-   "reach": 98,
+   "views": 112,
+   "reach": 111,
    "shares": 0,
    "saved": 1,
-   "em": "2026-12-09T21:00:37.534343+00:00"
+   "em": "2026-12-09T22:00:27.572141+00:00"
   }
  },
  {
@@ -95,13 +95,13 @@
   "publicado_em": "2026-12-09T21:00:35.774097+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 0,
+   "curtidas": 2,
    "comentarios": 0,
-   "views": 0,
-   "reach": 0,
+   "views": 124,
+   "reach": 102,
    "shares": 0,
-   "saved": 0,
-   "em": "2026-12-09T21:00:37.534343+00:00"
+   "saved": 1,
+   "em": "2026-12-09T22:00:27.572141+00:00"
   }
  },
  {
@@ -114,7 +114,16 @@
   "permalink": "https://www.instagram.com/reel/DgvmgK_O020/",
   "no_feed": false,
   "publicado_em": "2026-12-09T22:00:26.106993+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-09T22:00:27.572141+00:00"
+  }
  },
  {
   "id": "C2",
