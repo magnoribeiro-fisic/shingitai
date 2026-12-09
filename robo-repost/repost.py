@@ -137,7 +137,9 @@ def publicar(item):
     sid, legenda = item['_id'], item['legenda_pronta']
     src = g(sid, fields='id,caption,media_type,media_url,thumbnail_url,permalink,is_shared_to_feed,'
                         'children{media_type,media_url,thumbnail_url}')
-    if src.get('is_shared_to_feed') is False:
+    # Ordem do Magno (09/12/2026): SO vai para o brap o que esta no FEED do riibeiro.
+    # Reel precisa vir com is_shared_to_feed == True (False ou ausente = Reel de teste -> pula).
+    if src.get('media_type') == 'VIDEO' and src.get('is_shared_to_feed') is not True:
         marcar(sid, status='pular', obs='Reel de teste (nao esta no feed)'); print('PULADO', sid); return False
     dup = ja_no_brap(src)
     if dup:
@@ -179,7 +181,46 @@ def publicar(item):
     return True
 
 
+def novos_do_feed():
+    """Poe no fim da fila os posts NOVOS do feed do riibeiro (videos que o Magno subiu para o feed).
+    Reels de teste (is_shared_to_feed != True) nunca entram. Legenda = a do proprio post do feed."""
+    RIB = _cfg.get('INSTAGRAM_RIBEIRO_ID', {}).get('stringValue') or '17841461785918428'
+    todos, tok = {}, None
+    while True:
+        p = {'pageSize': 300, 'mask.fieldPaths': 'ordem', **({'pageToken': tok} if tok else {})}
+        r = requests.get(FS, headers=FH, params=p, timeout=60).json()
+        for d in r.get('documents', []):
+            todos[d['name'].split('/')[-1]] = int(d.get('fields', {}).get('ordem', {}).get('integerValue', 0))
+        tok = r.get('nextPageToken')
+        if not tok: break
+    ordem = max(todos.values(), default=0)
+    url, p, novos = f'{G}/{RIB}/media', {'fields': 'id,caption,timestamp,media_type,is_shared_to_feed',
+                                         'limit': 50, 'access_token': T}, []
+    while url:  # da mais nova para a mais antiga; para quando chega nos que ja estao na fila
+        r = requests.get(url, params=p, timeout=60).json(); p = None
+        lote = r.get('data', [])
+        for m in lote:
+            if m['id'] in todos: continue
+            if m.get('media_type') == 'VIDEO' and m.get('is_shared_to_feed') is not True: continue
+            novos.append(m)
+        if any(m['id'] in todos for m in lote): break
+        url = r.get('paging', {}).get('next')
+    for m in reversed(novos):  # mais antigo primeiro
+        ordem += 1
+        f = {'ordem': {'integerValue': str(ordem)}, 'status': {'stringValue': 'pendente'},
+             'legenda_original': {'stringValue': m.get('caption') or ''},
+             'legenda_pronta': {'stringValue': m.get('caption') or ''},
+             'origem_timestamp': {'stringValue': m.get('timestamp', '')},
+             'obs': {'stringValue': 'entrou sozinho: post novo do feed do riibeiro'}}
+        requests.patch(f'{FS}/{m["id"]}', headers=FH, json={'fields': f}, timeout=60).raise_for_status()
+    print('novos do feed adicionados a fila:', len(novos))
+
+
 if __name__ == '__main__':
+    try:
+        novos_do_feed()
+    except Exception as e:
+        print('aviso: nao consegui olhar posts novos do feed:', e)
     itens = fila()
     print('pendentes com legenda:', len(itens))
     for item in itens[:5]:  # pula itens sem video/duplicados ate publicar 1
