@@ -14,6 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: fila-reels }
+      - uses: actions/checkout@v4
+        with: { ref: main, path: codigo, sparse-checkout: robo-reels }
       - name: Fila vazia?
         id: chk
         run: python3 -c "import json;f=json.load(open('fila.json'));print('ativo=' + ('1' if any(i.get('status','pendente') in ('pendente','publicado') for i in f) else '0'))" >> $GITHUB_OUTPUT
@@ -26,10 +28,10 @@ jobs:
         if: steps.chk.outputs.ativo == '1'
         with: { python-version: '3.12' }
       - if: steps.chk.outputs.ativo == '1'
-        run: pip install -q requests google-auth && curl -s -o publicar_teste.py https://raw.githubusercontent.com/${{ github.repository }}/main/robo-reels/publicar_teste.py && python publicar_teste.py
+        run: pip install -q requests google-auth && python codigo/robo-reels/publicar_teste.py
         env: { GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c }
       - if: steps.chk.outputs.ativo == '1'
         run: |
-          rm -f publicar_teste.py
+          rm -rf codigo
           git -c user.name=robo -c user.email=robo@shingitai commit -qam "fila: atualizacao $(date -u +%FT%TZ)" || true
           git push -q
