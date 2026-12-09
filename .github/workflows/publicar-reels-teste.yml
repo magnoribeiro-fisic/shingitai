@@ -1,0 +1,35 @@
+name: Publicar Reels de teste (fila)
+on:
+  schedule:
+    - cron: '2,17,32,47 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  id-token: write
+concurrency: publicar-reels-teste
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: fila-reels }
+      - name: Fila vazia?
+        id: chk
+        run: python3 -c "import json;f=json.load(open('fila.json'));print('ativo=' + ('1' if any(i.get('status','pendente') in ('pendente','publicado') for i in f) else '0'))" >> $GITHUB_OUTPUT
+      - uses: google-github-actions/auth@v2
+        if: steps.chk.outputs.ativo == '1'
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-repost@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        if: steps.chk.outputs.ativo == '1'
+        with: { python-version: '3.12' }
+      - if: steps.chk.outputs.ativo == '1'
+        run: pip install -q requests google-auth && curl -s -o publicar_teste.py https://raw.githubusercontent.com/${{ github.repository }}/main/robo-reels/publicar_teste.py && python publicar_teste.py
+        env: { GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c }
+      - if: steps.chk.outputs.ativo == '1'
+        run: |
+          rm -f publicar_teste.py
+          git -c user.name=robo -c user.email=robo@shingitai commit -qam "fila: atualizacao $(date -u +%FT%TZ)" || true
+          git push -q
