@@ -5,7 +5,8 @@ R=europe-west1; S=instagram-comentarios; ALVO=instagramWebhook; REG=us-central1-
 D=/tmp/$S; rm -rf $D; mkdir -p $D
 FONTE=$(gcloud run services describe $S --region $R --format=json | python3 -c 'import json,sys;a=json.load(sys.stdin)["metadata"]["annotations"];print(a.get("run.googleapis.com/build-source-location","").split("#")[0])')
 if [ -z "$FONTE" ]; then FONTE=$(gcloud storage ls "gs://run-sources-$GCP_PROJECT-$R/services/$S/" | sort | tail -1); fi
-ULT=$(gcloud storage ls "gs://run-sources-$GCP_PROJECT-$R/services/$S/" | grep -E 'vertex-|cartao-' | sort | tail -1 || true)
+ULT=$(gcloud storage ls "gs://run-sources-$GCP_PROJECT-$R/services/$S/" | grep -E 'cartao-' | sort | tail -1 || true)
+[ -z "$ULT" ] && ULT=$(gcloud storage ls "gs://run-sources-$GCP_PROJECT-$R/services/$S/" | grep -E 'vertex-' | sort | tail -1 || true)
 [ -n "$ULT" ] && FONTE=$ULT
 echo "fonte: $FONTE"
 gcloud storage cp "$FONTE" $D/fonte.zip -q && (cd $D && unzip -q fonte.zip -d src)
