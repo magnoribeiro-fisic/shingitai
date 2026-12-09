@@ -3,18 +3,26 @@ on:
   workflow_dispatch:
     inputs:
       acao:
-        description: 'configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex | emails | stripe'
+        description: 'comentarios-ver | comentarios-aplicar | configurar | publicar | importar | catalogo | catalogo-forcar | testar | inspecionar | vertex | emails | stripe'
         required: true
         default: publicar
       pastas:
         description: 'Para importar: JSON {"curso-id":"idDaPastaNoDrive"}'
         required: false
         default: '{}'
+      patch:
+        description: 'comentarios-aplicar: caminho do patch .py'
+        required: false
+        default: ''
+      chave_publica:
+        description: 'comentarios-ver: chave publica RSA'
+        required: false
+        default: ''
   push:
     branches: [main]
     paths: ['app-servidor/**']
 permissions:
-  contents: read
+  contents: write
   id-token: write   # login no Google sem chave (Workload Identity Federation)
 concurrency: app-robo-${{ inputs.acao || 'publicar' }}
 env:
@@ -93,3 +101,13 @@ jobs:
         run: |
           sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq ffmpeg > /dev/null
           python robo-app/importar.py
+
+      - name: Robo de comentarios (ver codigo / aplicar patch)
+        if: inputs.acao == 'comentarios-ver' || inputs.acao == 'comentarios-aplicar'
+        env:
+          MODO: ${{ inputs.acao == 'comentarios-ver' && 'ver' || 'aplicar' }}
+          PATCH: ${{ inputs.patch }}
+          CHAVE_PUBLICA: ${{ inputs.chave_publica }}
+        run: |
+          bash robo-app/comentarios-cartao.sh
+          if [ "$MODO" = "ver" ]; then cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m codigo && git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:video-codigo-${{ github.run_id }}; fi
