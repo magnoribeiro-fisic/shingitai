@@ -13,11 +13,11 @@
   "metricas": {
    "curtidas": 10,
    "comentarios": 0,
-   "views": 292,
-   "reach": 246,
+   "views": 337,
+   "reach": 272,
    "shares": 1,
    "saved": 2,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -34,11 +34,11 @@
   "metricas": {
    "curtidas": 2,
    "comentarios": 0,
-   "views": 130,
-   "reach": 114,
+   "views": 131,
+   "reach": 115,
    "shares": 0,
    "saved": 0,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -55,11 +55,11 @@
   "metricas": {
    "curtidas": 4,
    "comentarios": 0,
-   "views": 156,
-   "reach": 142,
+   "views": 163,
+   "reach": 148,
    "shares": 1,
    "saved": 1,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -76,11 +76,11 @@
   "metricas": {
    "curtidas": 3,
    "comentarios": 0,
-   "views": 112,
-   "reach": 111,
+   "views": 117,
+   "reach": 116,
    "shares": 0,
    "saved": 1,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -95,13 +95,13 @@
   "publicado_em": "2026-12-09T21:00:35.774097+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 2,
+   "curtidas": 3,
    "comentarios": 0,
-   "views": 124,
-   "reach": 102,
+   "views": 138,
+   "reach": 124,
    "shares": 0,
    "saved": 1,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -116,13 +116,13 @@
   "publicado_em": "2026-12-09T22:00:26.106993+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 0,
+   "curtidas": 3,
    "comentarios": 0,
-   "views": 0,
-   "reach": 0,
+   "views": 128,
+   "reach": 99,
    "shares": 0,
-   "saved": 0,
-   "em": "2026-12-09T22:00:27.572141+00:00"
+   "saved": 1,
+   "em": "2026-12-09T23:00:46.176473+00:00"
   }
  },
  {
@@ -135,7 +135,16 @@
   "permalink": "https://www.instagram.com/reel/DgvtX1pIXVl/",
   "no_feed": false,
   "publicado_em": "2026-12-09T23:00:44.607554+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-09T23:00:46.176473+00:00"
+  }
  },
  {
   "id": "D2",
