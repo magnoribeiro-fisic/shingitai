@@ -10,7 +10,7 @@ concurrency: publicar-reels-teste
 jobs:
   publicar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 140
     steps:
       - uses: actions/checkout@v4
         with: { ref: fila-reels }
@@ -22,6 +22,8 @@ jobs:
       - uses: google-github-actions/auth@v2
         if: steps.chk.outputs.ativo == '1'
         with:
+          create_credentials_file: true
+          export_environment_variables: true
           workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
           service_account: robo-repost@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
       - uses: actions/setup-python@v5

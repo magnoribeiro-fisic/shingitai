@@ -51,8 +51,23 @@ def publicar(it):
     it['tentativas'] = it.get('tentativas', 0) + 1; it['erro'] = (erro or '')[:300]
     if it['tentativas'] >= 3: it['status'] = 'erro'
 
-pend = sorted([i for i in fila if i.get('status', 'pendente') == 'pendente' and datetime.datetime.fromisoformat(i['quando']) <= agora], key=lambda i: i['quando'])
-if pend: publicar(pend[0])
+JANELA = int(os.environ.get('JANELA_MIN', '110'))
+def salvar(msg):
+    json.dump(fila, open(FILA, 'w'), ensure_ascii=False, indent=1)
+    os.system(f'git -c user.name=robo -c user.email=robo@shingitai commit -qam "{msg}" && git push -q')
+inicio = time.time()
+while True:
+    agora = datetime.datetime.now(datetime.timezone.utc)
+    pend = sorted([i for i in fila if i.get('status', 'pendente') == 'pendente'], key=lambda i: i['quando'])
+    if not pend: break
+    quando = datetime.datetime.fromisoformat(pend[0]['quando'])
+    espera = (quando - agora).total_seconds()
+    if espera > 0:
+        # espera dentro do próprio job (o cron do GitHub atrasa muito), até JANELA minutos desde o início
+        if (time.time() - inicio) + espera > JANELA * 60: break
+        print(f'aguardando {int(espera)} s para publicar {pend[0]["id"]}'); time.sleep(espera)
+    publicar(pend[0]); salvar(f'fila: {pend[0]["id"]} {pend[0].get("status")}')
+agora = datetime.datetime.now(datetime.timezone.utc)
 # métricas dos publicados
 for it in fila:
     if it.get('status') != 'publicado': continue
