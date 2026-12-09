@@ -11,13 +11,13 @@
   "publicado_em": "2026-12-09T17:10:10.845456+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 5,
+   "curtidas": 8,
    "comentarios": 0,
-   "views": 178,
-   "reach": 149,
+   "views": 202,
+   "reach": 169,
    "shares": 0,
    "saved": 1,
-   "em": "2026-12-09T19:00:55.569065+00:00"
+   "em": "2026-12-09T20:00:39.779972+00:00"
   }
  },
  {
@@ -34,11 +34,11 @@
   "metricas": {
    "curtidas": 2,
    "comentarios": 0,
-   "views": 117,
-   "reach": 97,
+   "views": 123,
+   "reach": 110,
    "shares": 0,
    "saved": 0,
-   "em": "2026-12-09T19:00:55.569065+00:00"
+   "em": "2026-12-09T20:00:39.779972+00:00"
   }
  },
  {
@@ -53,13 +53,13 @@
   "publicado_em": "2026-12-09T19:00:54.053718+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 0,
+   "curtidas": 3,
    "comentarios": 0,
-   "views": 0,
-   "reach": 0,
-   "shares": 0,
-   "saved": 0,
-   "em": "2026-12-09T19:00:55.569065+00:00"
+   "views": 120,
+   "reach": 92,
+   "shares": 1,
+   "saved": 1,
+   "em": "2026-12-09T20:00:39.779972+00:00"
   }
  },
  {
@@ -72,7 +72,16 @@
   "permalink": "https://www.instagram.com/reel/DgvYxWvhybu/",
   "no_feed": false,
   "publicado_em": "2026-12-09T20:00:37.859848+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-09T20:00:39.779972+00:00"
+  }
  },
  {
   "id": "A2",
