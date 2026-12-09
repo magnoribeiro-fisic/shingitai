@@ -11,13 +11,13 @@
   "publicado_em": "2026-12-09T17:10:10.845456+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 8,
+   "curtidas": 10,
    "comentarios": 0,
-   "views": 202,
-   "reach": 169,
+   "views": 250,
+   "reach": 205,
    "shares": 0,
-   "saved": 1,
-   "em": "2026-12-09T20:00:39.779972+00:00"
+   "saved": 2,
+   "em": "2026-12-09T21:00:37.534343+00:00"
   }
  },
  {
@@ -34,11 +34,11 @@
   "metricas": {
    "curtidas": 2,
    "comentarios": 0,
-   "views": 123,
-   "reach": 110,
+   "views": 124,
+   "reach": 111,
    "shares": 0,
    "saved": 0,
-   "em": "2026-12-09T20:00:39.779972+00:00"
+   "em": "2026-12-09T21:00:37.534343+00:00"
   }
  },
  {
@@ -53,13 +53,13 @@
   "publicado_em": "2026-12-09T19:00:54.053718+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 3,
+   "curtidas": 4,
    "comentarios": 0,
-   "views": 120,
-   "reach": 92,
+   "views": 143,
+   "reach": 129,
    "shares": 1,
    "saved": 1,
-   "em": "2026-12-09T20:00:39.779972+00:00"
+   "em": "2026-12-09T21:00:37.534343+00:00"
   }
  },
  {
@@ -74,13 +74,13 @@
   "publicado_em": "2026-12-09T20:00:37.859848+00:00",
   "tok": 0,
   "metricas": {
-   "curtidas": 0,
+   "curtidas": 3,
    "comentarios": 0,
-   "views": 0,
-   "reach": 0,
+   "views": 110,
+   "reach": 98,
    "shares": 0,
-   "saved": 0,
-   "em": "2026-12-09T20:00:39.779972+00:00"
+   "saved": 1,
+   "em": "2026-12-09T21:00:37.534343+00:00"
   }
  },
  {
@@ -93,7 +93,16 @@
   "permalink": "https://www.instagram.com/reel/DgvfozoJ-XU/",
   "no_feed": false,
   "publicado_em": "2026-12-09T21:00:35.774097+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-09T21:00:37.534343+00:00"
+  }
  },
  {
   "id": "B2",
