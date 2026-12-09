@@ -15,6 +15,9 @@ for doc, campo in [('config_privada/repost_brap', 'META_ACCESS_TOKEN'), ('config
     r = requests.get(f'{FB}/{doc}', headers=FH, timeout=60)
     if r.ok and campo in r.json().get('fields', {}): TOKENS.append(r.json()['fields'][campo]['stringValue'])
 print('tokens disponíveis:', len(TOKENS))
+for i, t in enumerate(TOKENS):
+    r = requests.get(f'{G}/{RIIBEIRO}', params={'fields': 'username', 'access_token': t}, timeout=60).json()
+    print('token', i, '->', r.get('username') or r.get('error', {}).get('message', '')[:120])
 
 def call(method, path, tok, **p):
     p['access_token'] = tok
