@@ -1,0 +1,37 @@
+name: Animar boneco (Veo no Vertex AI)
+on:
+  workflow_dispatch:
+    inputs:
+      imagem: { description: 'Caminho da imagem no repositorio (no branch escolhido)', required: true }
+      pedido: { description: 'Prompt do movimento', required: true }
+      duracao: { description: 'Segundos (4, 6 ou 8)', required: false, default: '6' }
+      modelos: { description: 'Modelos em ordem', required: false, default: '' }
+      chave_publica: { description: 'Chave publica RSA (PEM) do Claude', required: true }
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  animar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth
+      - run: python robo-video/gerar_video_veo.py
+        env:
+          GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+          IMAGEM: ${{ inputs.imagem }}
+          PEDIDO: ${{ inputs.pedido }}
+          DURACAO: ${{ inputs.duracao }}
+          MODELOS: ${{ inputs.modelos }}
+          CHAVE_PUBLICA: ${{ inputs.chave_publica }}
+      - name: Entregar (somente criptografado)
+        run: |
+          cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m "veo ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:video-veo-${{ github.run_id }}

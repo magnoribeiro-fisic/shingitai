@@ -1,0 +1,27 @@
+name: App - acesso de 1 ano e 12x
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['robo-app/acesso-anual.py']
+permissions:
+  contents: read
+  id-token: write
+env:
+  GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+concurrency: acesso-anual
+jobs:
+  robo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth
+      - run: sleep 300  # espera o servidor novo (app-robo.yml) subir antes de virar as ofertas para anual
+      - run: python robo-app/acesso-anual.py

@@ -1,0 +1,52 @@
+name: Analisar video (Gemini no Vertex AI)
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 'ID ou nome do video na pasta PARA EDITAR'
+        required: true
+      pedido:
+        description: 'O que o Gemini deve analisar (prompt)'
+        required: true
+      chave_publica:
+        description: 'Chave publica RSA (PEM) gerada pelo Claude na conversa'
+        required: true
+      modelos:
+        description: 'Modelos em ordem de preferencia'
+        required: false
+        default: 'gemini-3.8-flash,gemini-3.7-flash,gemini-3.5-flash,gemini-flash-latest'
+permissions:
+  contents: write
+  id-token: write
+jobs:
+  analisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - id: drive
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-repost@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - run: cp "${{ steps.drive.outputs.credentials_file_path }}" "$RUNNER_TEMP/drive.json"
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/348938527666/locations/global/workloadIdentityPools/github/providers/shingitai
+          service_account: robo-app@project-ca1348c0-fd1f-46bf-b8c.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q requests google-auth && sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq ffmpeg >/dev/null
+      - run: python robo-video/analisar_vertex.py
+        env:
+          GCP_PROJECT: project-ca1348c0-fd1f-46bf-b8c
+          BUCKET: shingitai-cursos-348938527666
+          DRIVE_CREDS: ${{ runner.temp }}/drive.json
+          VIDEO: ${{ inputs.video }}
+          PEDIDO: ${{ inputs.pedido }}
+          MODELOS: ${{ inputs.modelos }}
+          CHAVE_PUBLICA: ${{ inputs.chave_publica }}
+      - name: Entregar em branch temporario (somente criptografado)
+        run: |
+          cd saida && git init -q -b entrega && git add . && git -c user.name=robo -c user.email=robo@shingitai commit -q -m "analise ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" entrega:video-analise-${{ github.run_id }}
