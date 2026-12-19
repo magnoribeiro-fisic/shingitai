@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Publica Reels de TESTE (trial reels) no @magno.riibeiro a partir da fila do branch fila-reels.
 fila.json: [{id, quando (ISO UTC), legenda, status, ...}] ; videos/<id>.mp4 no mesmo branch (URL raw pública).
+Campo opcional 'destino': teste (padrão) | feed_riibeiro | feed_brap.
 Publica no máximo 1 por execução (o item vencido mais antigo) e atualiza métricas dos já publicados.
 Token da Meta lido do Firestore (sem segredo no GitHub)."""
 import os, json, time, datetime, requests, google.auth
@@ -10,6 +11,9 @@ RIIBEIRO = '17841461785918428'
 cr, proj = google.auth.default(scopes=['https://www.googleapis.com/auth/datastore']); cr.refresh(Request())
 FB = f"https://firestore.googleapis.com/v1/projects/{os.environ.get('GCP_PROJECT') or proj}/databases/(default)/documents"
 FH = {'Authorization': 'Bearer ' + cr.token}
+BRAP = None
+r = requests.get(f'{FB}/config_privada/repost_brap', headers=FH, timeout=60)
+if r.ok: BRAP = r.json().get('fields', {}).get('INSTAGRAM_BRAP_ID', {}).get('stringValue')
 TOKENS = []
 for doc, campo in [('config_privada/repost_brap', 'META_ACCESS_TOKEN'), ('config_privada/instagram', 'IG_TOKEN')]:
     r = requests.get(f'{FB}/{doc}', headers=FH, timeout=60)
@@ -32,16 +36,26 @@ SHA = os.popen('git rev-parse HEAD').read().strip()
 def publicar(it):
     url = f'https://raw.githubusercontent.com/{REPO}/{SHA}/videos/{it["id"]}.mp4'
     erro = None
+    # destino: 'teste' (padrão, Reel de teste no riibeiro), 'feed_riibeiro' ou 'feed_brap'
+    dest = it.get('destino', 'teste')
+    conta = BRAP if dest == 'feed_brap' else RIIBEIRO
+    extra = {'share_to_feed': 'true'} if dest.startswith('feed') else {'trial_params': json.dumps({'graduation_strategy': 'MANUAL'})}
+    if dest.startswith('feed'):
+        # nunca duplicar no feed: confere legenda dos últimos posts da conta
+        try:
+            ult = call('GET', f'{conta}/media', TOKENS[0], fields='caption', limit=30).get('data', [])
+            if any((m.get('caption') or '')[:80] == it['legenda'][:80] for m in ult):
+                it.update(status='ja_existia'); print('JA_EXISTIA no feed', it['id']); return
+        except Exception as e: print('checagem de duplicado falhou:', e)
     for tok in TOKENS:
         try:
-            cid = call('POST', f'{RIIBEIRO}/media', tok, media_type='REELS', video_url=url, caption=it['legenda'],
-                       trial_params=json.dumps({'graduation_strategy': 'MANUAL'}))['id']
+            cid = call('POST', f'{conta}/media', tok, media_type='REELS', video_url=url, caption=it['legenda'], **extra)['id']
             for _ in range(60):
                 st = call('GET', cid, tok, fields='status_code,status')
                 if st['status_code'] == 'FINISHED': break
                 if st['status_code'] in ('ERROR', 'EXPIRED'): raise RuntimeError(json.dumps(st))
                 time.sleep(8)
-            mid = call('POST', f'{RIIBEIRO}/media_publish', tok, creation_id=cid)['id']
+            mid = call('POST', f'{conta}/media_publish', tok, creation_id=cid)['id']
             info = call('GET', mid, tok, fields='permalink,is_shared_to_feed')
             it.update(status='publicado', media_id=mid, permalink=info.get('permalink', ''), no_feed=info.get('is_shared_to_feed'),
                       publicado_em=datetime.datetime.now(datetime.timezone.utc).isoformat(), tok=TOKENS.index(tok))
