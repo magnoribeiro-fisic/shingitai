@@ -43,8 +43,9 @@ def publicar(it):
     if dest.startswith('feed'):
         # nunca duplicar no feed: confere legenda dos últimos posts da conta
         try:
-            ult = call('GET', f'{conta}/media', TOKENS[0], fields='caption', limit=30).get('data', [])
-            if any((m.get('caption') or '')[:80] == it['legenda'][:80] for m in ult):
+            ult = call('GET', f'{conta}/media', TOKENS[0], fields='caption,is_shared_to_feed', limit=30).get('data', [])
+            # Reel de TESTE (is_shared_to_feed=false) com a mesma legenda não conta como duplicado no feed
+            if any((m.get('caption') or '')[:80] == it['legenda'][:80] and m.get('is_shared_to_feed') is not False for m in ult):
                 it.update(status='ja_existia'); print('JA_EXISTIA no feed', it['id']); return
         except Exception as e: print('checagem de duplicado falhou:', e)
     for tok in TOKENS:
