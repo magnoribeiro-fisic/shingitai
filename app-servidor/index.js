@@ -7,6 +7,7 @@ import { getAuth } from "firebase-admin/auth";
 import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
 import { Storage } from "@google-cloud/storage";
 import nodemailer from "nodemailer";
+import { createHash } from "node:crypto";
 
 initializeApp();
 const auth = getAuth();
@@ -18,6 +19,31 @@ const SITE_URL = process.env.SITE_URL || "https://magnoribeiro-fisic.github.io/s
 const BUCKET = process.env.BUCKET || "shingitai-cursos";
 const ORIGENS = [new URL(APP_URL).origin, "http://localhost:8080", "http://127.0.0.1:8080"];
 const DIA = 86400000;
+
+
+// ---------- Meta: API de Conversões (pixel do tráfego pago) ----------
+const h256 = (v) => v ? createHash("sha256").update(String(v).trim().toLowerCase()).digest("hex") : undefined;
+function ipDe(req) { return String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(); }
+async function metaEvento(nome, { id, valor, moeda = "BRL", email, nome: nomeCli, ip, ua, conteudo, url } = {}) {
+  try {
+    const c = await cfg();
+    if (!c.metaPixelId || !c.metaCapiToken) return;
+    const [fn, ...resto] = String(nomeCli || "").trim().split(/\s+/);
+    const user_data = { country: [h256("br")] };
+    if (email) user_data.em = [h256(email)];
+    if (fn) user_data.fn = [h256(fn)];
+    if (resto.length) user_data.ln = [h256(resto[resto.length - 1])];
+    if (ip) user_data.client_ip_address = ip;
+    if (ua) user_data.client_user_agent = ua;
+    const ev = { event_name: nome, event_time: Math.floor(Date.now() / 1000), action_source: "website",
+      event_source_url: url || SITE_URL, user_data };
+    if (id) ev.event_id = id;
+    if (valor != null) ev.custom_data = { value: valor, currency: String(moeda).toUpperCase(), content_name: conteudo, content_type: "product" };
+    const r = await fetch(`https://graph.facebook.com/v24.0/${c.metaPixelId}/events?access_token=${encodeURIComponent(c.metaCapiToken)}`,
+      { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ data: [ev] }) });
+    if (!r.ok) console.warn("meta capi", nome, r.status, (await r.text()).slice(0, 300));
+  } catch (e) { console.warn("meta capi falhou", e.message); }
+}
 
 // ---------- configuração privada (cache de 5 min) ----------
 let _cfg = null, _cfgEm = 0;
@@ -252,6 +278,8 @@ async function tratarEvento(ev) {
       tipoAcesso: oferta.tipo || "vitalicio", diasAcesso: oferta.tipo === "anual" ? (oferta.dias || 365) : null,
       valor: o.amount_total, moeda: o.currency, sessao: o.id, modo: o.mode, criadoEm: FieldValue.serverTimestamp(),
     }, { merge: true });
+    await metaEvento("Purchase", { id: o.id, valor: (o.amount_total || 0) / 100, moeda: o.currency || "brl", email,
+      nome: o.customer_details?.name, ip: o.metadata?.ip, ua: o.metadata?.ua, conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
     const aluno = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
     if (!aluno.senhaDefinida) await enviarLinkAcesso(email); // boas-vindas com o link para criar a senha
     return;
@@ -288,7 +316,7 @@ app.get("/comprar/:oferta", async (req, res) => {
       locale: "pt-BR",
       success_url: `${APP_URL}?s={CHECKOUT_SESSION_ID}#/bem-vindo`,
       cancel_url: oferta.paginaVenda || SITE_URL,
-      metadata: { oferta: oferta.id },
+      metadata: { oferta: oferta.id, ip: ipDe(req).slice(0, 60), ua: String(req.headers["user-agent"] || "").slice(0, 450) },
       allow_promotion_codes: true,
       custom_text: { submit: { message: oferta.tipo === "anual"
         ? `Acesso liberado na hora no app Shin Gi Tai, válido por 1 ano a partir da compra. Garantia de 7 dias.`
@@ -311,6 +339,7 @@ app.get("/comprar/:oferta", async (req, res) => {
       catch (e) { erro = e; console.warn("checkout: tentando sem um recurso:", e.message); }
     }
     if (!sessao) throw erro;
+    metaEvento("InitiateCheckout", { id: "ic_" + sessao.id, valor: (oferta.precoCentavos || 0) / 100, ip: ipDe(req), ua: req.headers["user-agent"], conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
     res.redirect(303, sessao.url);
   } catch (e) { console.error(e); res.status(500).send("Não foi possível abrir o pagamento agora. Tente de novo em instantes."); }
 });
