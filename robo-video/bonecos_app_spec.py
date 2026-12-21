@@ -172,11 +172,12 @@ add("flexao-joelho", "seen from the SIDE and slightly from behind (3/4 rear-side
     "HAMSTRINGS (back of the thigh) of the MOVING leg - the one that bends", "calf of the moving leg", "the SUPPORT leg must stay completely gray; quadriceps, upper body")
 
 # ---------------- MUSCLE UP (pedido do Magno, 21/12/2026) ----------------
-add("muscle-up", "seen from the FRONT and slightly to the side (3/4 FRONT view) so the chest, the front of the shoulders, the triceps and the latissimus dorsi on the sides of the torso are all visible", BARRA_FIXA,
-    "MUSCLE UP, TRANSITION over the bar: overhand grip at shoulder width, the man has pulled himself up explosively and his CHEST is passing OVER the bar, torso leaning FORWARD over the bar, head and shoulders already ABOVE and in front of the bar, elbows sharply bent and turning up/back so the forearms point up from the bar, the bar is at the level of the lower chest, legs together slightly in front of the body.",
-    "MUSCLE UP, TOP (lockout): the man is fully ABOVE the bar, supporting himself on straight locked arms with the hands on the bar at shoulder width, the bar touching the front of his hips/upper thighs, torso upright and slightly leaning forward, shoulders down, legs straight and together hanging below the bar in front.",
-    "latissimus dorsi (sides of the back), triceps, FRONT deltoids, the WHOLE chest (lower, middle and upper pectorals)",
-    "biceps, forearms, abdominals (rectus abdominis), serratus",
+add("muscle-up", "seen from a 3/4 SIDE-FRONT angle (the man is turned about 45 degrees, facing the left side of the image), so the forward lean over the bar, the chest, the front of the shoulders, the triceps (back of the upper arm) and the latissimus dorsi on the side of the torso are all clearly visible",
+    "a HIGH horizontal steel pull-up bar mounted on two TALL gray posts (about 2.4 m high, much taller than the man), the bar is far above the floor; the man is HIGH in the air, his feet about 1 meter ABOVE the floor and NEVER touching it",
+    "MUSCLE UP, TRANSITION (the moment of passing over the bar): overhand grip at shoulder width; the man has pulled himself up explosively and is TURNING OVER the bar: his CHEST is at the height of the bar and moving OVER it, torso strongly LEANING FORWARD over the bar, head and shoulders ABOVE and IN FRONT of the bar, the ELBOWS are bent about 90 degrees and pointing BACKWARDS and UP behind him (the classic muscle up transition, like the bottom of a straight-bar dip), wrists rotating on top of the bar, legs together slightly forward, feet high off the ground.",
+    "MUSCLE UP, TOP (lockout ABOVE the bar): the whole upper body is ABOVE the bar, supporting himself on STRAIGHT LOCKED arms with the hands on top of the bar at shoulder width, the bar touching the front of his hips, torso upright and slightly forward, shoulders pressed down, legs straight and together hanging BELOW the bar, feet high above the floor.",
+    "latissimus dorsi (side of the back), triceps (back of the upper arm), FRONT deltoids, the WHOLE chest (lower, middle and upper pectorals)",
+    "biceps, forearms, rear and side deltoids, and the abdominals ONLY in light pink (the abs must be clearly paler than the chest)",
     "legs, glutes, neck, lower back")
 
 if __name__ == "__main__":
