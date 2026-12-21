@@ -136,3 +136,5 @@ footer p{margin-bottom:8px}
 .fit .nv.n1{background:#12a84b}.fit .nv.n2{background:#e10600}.fit .nv.rc{background:#e8a200}
 .fit b{font-weight:800}
 .fit a{display:block;color:#6b6b74;font-size:12px;font-weight:600;text-decoration:underline;text-underline-offset:2px;margin-top:2px}
+
+.duv{display:block;text-align:center;margin:28px auto 6px;padding:13px 16px;border:1.5px solid #1fc95f;border-radius:12px;color:#14833f;font-weight:800;font-size:15px;text-decoration:none;max-width:420px}

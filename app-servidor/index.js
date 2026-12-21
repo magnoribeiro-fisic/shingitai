@@ -24,7 +24,7 @@ const DIA = 86400000;
 // ---------- Meta: API de Conversões (pixel do tráfego pago) ----------
 const h256 = (v) => v ? createHash("sha256").update(String(v).trim().toLowerCase()).digest("hex") : undefined;
 function ipDe(req) { return String(req.headers["x-forwarded-for"] || req.ip || "").split(",")[0].trim(); }
-async function metaEvento(nome, { id, valor, moeda = "BRL", email, nome: nomeCli, ip, ua, conteudo, url } = {}) {
+async function metaEvento(nome, { id, valor, moeda = "BRL", email, nome: nomeCli, ip, ua, fbp, fbc, conteudo, url } = {}) {
   try {
     const c = await cfg();
     if (!c.metaPixelId || !c.metaCapiToken) return;
@@ -35,6 +35,8 @@ async function metaEvento(nome, { id, valor, moeda = "BRL", email, nome: nomeCli
     if (resto.length) user_data.ln = [h256(resto[resto.length - 1])];
     if (ip) user_data.client_ip_address = ip;
     if (ua) user_data.client_user_agent = ua;
+    if (fbp) user_data.fbp = fbp;
+    if (fbc) user_data.fbc = fbc;
     const ev = { event_name: nome, event_time: Math.floor(Date.now() / 1000), action_source: "website",
       event_source_url: url || SITE_URL, user_data };
     if (id) ev.event_id = id;
@@ -279,7 +281,7 @@ async function tratarEvento(ev) {
       valor: o.amount_total, moeda: o.currency, sessao: o.id, modo: o.mode, criadoEm: FieldValue.serverTimestamp(),
     }, { merge: true });
     await metaEvento("Purchase", { id: o.id, valor: (o.amount_total || 0) / 100, moeda: o.currency || "brl", email,
-      nome: o.customer_details?.name, ip: o.metadata?.ip, ua: o.metadata?.ua, conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
+      nome: o.customer_details?.name, ip: o.metadata?.ip, ua: o.metadata?.ua, fbp: o.metadata?.fbp, fbc: o.metadata?.fbc, conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
     const aluno = (await db.doc(`app_alunos/${user.uid}`).get()).data() || {};
     if (!aluno.senhaDefinida) await enviarLinkAcesso(email); // boas-vindas com o link para criar a senha
     return;
@@ -316,7 +318,7 @@ app.get("/comprar/:oferta", async (req, res) => {
       locale: "pt-BR",
       success_url: `${APP_URL}?s={CHECKOUT_SESSION_ID}#/bem-vindo`,
       cancel_url: oferta.paginaVenda || SITE_URL,
-      metadata: { oferta: oferta.id, ip: ipDe(req).slice(0, 60), ua: String(req.headers["user-agent"] || "").slice(0, 450) },
+      metadata: { oferta: oferta.id, ip: ipDe(req).slice(0, 60), ua: String(req.headers["user-agent"] || "").slice(0, 450), fbp: String(req.query.fbp || "").slice(0, 120), fbc: String(req.query.fbc || "").slice(0, 300), utm: String(req.query.utm_content || "").slice(0, 100) },
       allow_promotion_codes: true,
       custom_text: { submit: { message: oferta.tipo === "anual"
         ? `Acesso liberado na hora no app Shin Gi Tai, válido por 1 ano a partir da compra. Garantia de 7 dias.`
@@ -339,7 +341,7 @@ app.get("/comprar/:oferta", async (req, res) => {
       catch (e) { erro = e; console.warn("checkout: tentando sem um recurso:", e.message); }
     }
     if (!sessao) throw erro;
-    metaEvento("InitiateCheckout", { id: "ic_" + sessao.id, valor: (oferta.precoCentavos || 0) / 100, ip: ipDe(req), ua: req.headers["user-agent"], conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
+    metaEvento("InitiateCheckout", { id: "ic_" + sessao.id, valor: (oferta.precoCentavos || 0) / 100, ip: ipDe(req), ua: req.headers["user-agent"], fbp: req.query.fbp, fbc: req.query.fbc, conteudo: oferta.id, url: oferta.paginaVenda || SITE_URL });
     res.redirect(303, sessao.url);
   } catch (e) { console.error(e); res.status(500).send("Não foi possível abrir o pagamento agora. Tente de novo em instantes."); }
 });
