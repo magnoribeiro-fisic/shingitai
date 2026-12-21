@@ -233,6 +233,7 @@ async function telaInicio(diaSel) {
     ${p.nota3x ? `<div class="dica">💡 ${esc(p.nota3x)}</div>` : ""}
     <div class="secao"><h2>Sua semana</h2></div>
     <div class="dias">${sem.dias.map((x) => `<a class="dia ${ls.get(chaveFeito(c.id, si, x.d), false) ? "ok" : ""}" href="#/dia/${c.id}/${si}/${x.d}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${DIAS_LONGO[x.d]}</b><span>${esc(x.foco)} · ${contaEx(x)} exercícios</span></span><span class="seta">›</span></a>`).join("")}</div>
+    ${p.circuitos ? cartaoCircuitos(c) : ""}
     ${outrosCursos()}${instalarDica()}${avisoLegal(c.titulo)}`;
   const heroEx = dia ? (blocosDoDia(dia).find((b) => !b.aq) || blocosDoDia(dia)[0]).ex[0] : null;
   if ($("#heroBon")) animar($("#heroBon"), heroEx.p, heroEx.m, undefined, { perto: "#ffffff", longe: "#6b707b", chao: "rgba(255,255,255,.12)", equip: "#6b707b", borda: "#24262d" }, heroEx.n);
@@ -278,7 +279,7 @@ async function telaDia(cid, si, d) {
     <div class="dica">🔁 <b>Ciclo</b> = fazer os exercícios do bloco em sequência, sem intervalo. Descanse só no fim do ciclo. Toque em um exercício para ver como é.</div>
     ${blocos.map((b, bi) => `<div class="bloco ${b.aq ? "aq" : ""} ${b.extra ? "extra" : ""}"><div class="bloco-t">${esc(b.t)}</div><div class="lista">
       ${b.ex.map((e, ei) => { const k = bi + "-" + ei; return `<div class="ex ${marc.includes(k) ? "marcado" : ""}" data-k="${k}"><span class="mini-b">${svgEstatico(e.p, e.m, e.n)}</span>
-        <span class="t"><b>${esc(e.n)}</b><span class="r"><span class="reps">${esc(e.r)}${/^\d/.test(e.r) && !/seg/.test(e.r) ? " reps" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</span></span>
+        <span class="t"><b>${esc(e.n)}</b><span class="r"><span class="reps">${esc(e.r)}${/^\d/.test(e.r) && !/seg|cada/.test(e.r) ? " reps" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</span></span>
         <span class="check" data-c="${k}">✓</span></div>`; }).join("")}
       ${b.obs ? `<div class="obs">${esc(b.obs)}</div>` : ""}</div></div>`).join("")}
     ${c.programa.piramide && blocos.some((b) => b.ex.some((e) => /Pirâmide/.test(e.n))) ? `<div class="dica">${esc(c.programa.piramide)}</div>` : ""}
@@ -311,7 +312,7 @@ function abrirExercicio(cid, todos, i) {
   f.innerHTML = `<div class="puxador"></div><button class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="palco" id="palco"></div>
     <p class="sub peq mt">${esc(e.bloco)}</p><h2 style="margin-top:2px">${esc(e.n)}</h2>
-    <div class="r" style="display:flex;gap:8px;margin-top:8px;align-items:center"><span class="reps" style="font-size:16px">${esc(e.r)}${/^\d/.test(e.r) && !/seg/.test(e.r) ? " repetições" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</div>
+    <div class="r" style="display:flex;gap:8px;margin-top:8px;align-items:center"><span class="reps" style="font-size:16px">${esc(e.r)}${/^\d/.test(e.r) && !/seg|cada/.test(e.r) ? " repetições" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</div>
     ${EXPLICA[e.m] ? `<p class="explica">${EXPLICA[e.m]}</p>` : ""}
     <div class="acoes">${e.a ? `<a class="btn" href="#/aula/${cid}/${e.a}">▶ Assistir à aula deste exercício</a>` : ""}
       ${prox ? `<button class="btn sec" id="prox"><span class="sub peq" style="display:block;font-weight:500">Próximo exercício</span>${esc(prox.n)} →</button>` : `<button class="btn sec" id="fim">Fechar</button>`}</div>`;
@@ -320,6 +321,97 @@ function abrirExercicio(cid, todos, i) {
   if ($("#prox", f)) $("#prox", f).onclick = () => abrirExercicio(cid, todos, i + 1);
   if ($("#fim", f)) $("#fim", f).onclick = fecharFolha;
   const link = $("a.btn", f); if (link) link.onclick = () => { if (pararAnim) pararAnim(); f.remove(); v.remove(); };
+}
+
+// ---------- Circuitos SHIN GI TAI (extra, fora da semana) ----------
+const FORMATO = { amrap: "Máximo de voltas", tempo: "Contra o relógio", emom: "A cada minuto" };
+const COMO = {
+  amrap: (x) => `Faça o circuito em sequência, sem parar, e repita o máximo de voltas que conseguir em ${x.min} minutos. Anote quantas voltas fez e tente bater na próxima.`,
+  tempo: (x) => `Complete ${x.voltas} voltas do circuito o mais rápido que conseguir, com boa execução. Descanse só se precisar. Anote o tempo e tente bater na próxima.`,
+  emom: (x) => `No começo de cada minuto, faça o exercício da vez e descanse o que sobrar do minuto. No minuto seguinte, passe para o próximo exercício. São ${x.min} minutos no total.`,
+};
+const durCirc = (x) => (x.f === "tempo" ? `${x.voltas} voltas` : `${x.min} min`);
+const exCirc = (e) => (e.semBA && !temBA() ? { ...e.semBA } : e);
+let pararCrono = null;
+function cartaoCircuitos(c) {
+  const k = c.programa.circuitos;
+  return `<div class="secao circ-secao"><h2>${esc(k.titulo)} <span class="tag-extra">Extra</span></h2></div>
+    <p class="circ-aviso">${esc(k.aviso)}</p>
+    <div class="dias"><a class="dia circ" href="#/circuitos/${c.id}"><span class="n">🔥</span><span class="t"><b>Treinos de resistência</b><span>${k.lista.length} circuitos para treinar a mais</span></span><span class="seta">›</span></a></div>`;
+}
+async function telaCircuitos(cid, filtro) {
+  await carregarDados(); navAtiva("inicio");
+  const c = dados.cursos.find((x) => x.id === cid && x.liberado && x.programa?.circuitos);
+  if (!c) return (location.hash = "#/inicio");
+  const k = c.programa.circuitos, f = filtro || "";
+  const lista = k.lista.filter((x) => !f || x.f === f);
+  tela.innerHTML = `<a class="voltar" href="#/inicio">‹ Início</a>
+    <div class="ola"><h1>${esc(k.titulo)}</h1><p>${esc(c.titulo)}</p></div>
+    <p class="circ-aviso">${esc(k.aviso)}</p>
+    <div class="chips" id="formatos"><button class="chip ${!f ? "on" : ""}" data-f="">Todos</button>${Object.entries(FORMATO).map(([id, t]) => `<button class="chip ${f === id ? "on" : ""}" data-f="${id}">${t}</button>`).join("")}</div>
+    <div class="dias mt">${lista.map((x) => { const u = ls.get(`circ:${cid}:${x.cod}`, null);
+      return `<a class="dia circ-item f-${x.f}" href="#/circuito/${cid}/${x.cod}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${esc(x.t)}</b><span>${FORMATO[x.f]} · ${durCirc(x)} · ${x.ex.length} exercícios${u ? ` · último: ${esc(u)}` : ""}</span></span><span class="seta">›</span></a>`; }).join("")}</div>
+    ${avisoLegal(c.titulo)}`;
+  tela.querySelectorAll("#formatos .chip").forEach((b) => (b.onclick = () => telaCircuitos(cid, b.dataset.f)));
+}
+async function telaCircuito(cid, cod) {
+  await carregarDados(); navAtiva("inicio");
+  const c = dados.cursos.find((x) => x.id === cid && x.liberado && x.programa?.circuitos);
+  const x = c?.programa.circuitos.lista.find((y) => y.cod === cod);
+  if (!x) return (location.hash = "#/inicio");
+  const k = c.programa.circuitos;
+  const exs = x.ex.map(exCirc);
+  const todos = exs.map((e, i) => ({ ...e, k: String(i), bloco: `${x.cod} · ${x.t}` }));
+  const trocou = x.ex.some((e) => e.semBA) && !temBA();
+  tela.innerHTML = `<a class="voltar" href="#/circuitos/${cid}">‹ Circuitos</a>
+    <div class="cab-dia"><span class="n">${esc(x.cod)}</span><div><h1>${esc(x.t)}</h1><p>${FORMATO[x.f]} · ${durCirc(x)}</p></div></div>
+    <div class="dica">⏱ <b>Como fazer:</b> ${COMO[x.f](x)}</div>
+    <div class="crono" id="crono"></div>
+    <div class="bloco"><div class="bloco-t">${x.f === "emom" ? "Um exercício por minuto, nesta ordem" : "Circuito, sem parar"}</div><div class="lista">
+      ${exs.map((e, i) => `<div class="ex" data-k="${i}"><span class="mini-b">${svgEstatico(e.p, e.m, e.n)}</span>
+        <span class="t"><b>${x.f === "emom" ? `<span class="min-n">Min ${i + 1}</span> ` : ""}${esc(e.n)}</b><span class="r"><span class="reps">${esc(e.r)}${/^\d/.test(e.r) && !/seg|cada/.test(e.r) ? " reps" : ""}</span>${MODO[e.m] ? `<span class="modo ${e.m}">${MODO[e.m]}</span>` : ""}</span></span><span class="seta">›</span></div>`).join("")}
+      ${trocou ? `<div class="obs">Sem barra baixa: a barra australiana foi trocada pela negativa na barra fixa.</div>` : ""}</div></div>
+    <div class="dica">🔥 ${esc(k.aquecimento)}</div>
+    <div class="dica">💡 ${esc(k.dica)}</div>
+    <p class="circ-aviso mt">${esc(k.aviso)}</p>
+    ${avisoLegal(c.titulo)}`;
+  tela.querySelectorAll(".ex").forEach((el) => (el.onclick = () => abrirExercicio(cid, todos, +el.dataset.k)));
+  montarCrono($("#crono"), x, exs, cid);
+}
+function montarCrono(el, x, exs, cid) {
+  const total = x.f === "tempo" ? 0 : x.min * 60;
+  let seg = 0, rodando = false, voltas = 0, t = null, ultimoMin = -1;
+  const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const vibra = (p) => { try { navigator.vibrate && navigator.vibrate(p); } catch {} };
+  const desenha = () => {
+    const fim = total && seg >= total;
+    const mostra = x.f === "tempo" ? seg : Math.max(total - seg, 0);
+    let sub = "";
+    if (x.f === "emom") { const m = Math.min(Math.floor(seg / 60), x.min - 1); const e = exs[m % exs.length]; sub = fim ? "Fim! Bom trabalho." : `Minuto ${m + 1} de ${x.min} · <b>${esc(e.r)} ${esc(e.n)}</b>`; }
+    else if (x.f === "amrap") sub = fim ? `Fim! Você fez <b>${voltas}</b> volta${voltas === 1 ? "" : "s"}.` : `Voltas completas: <b>${voltas}</b>`;
+    else sub = voltas >= x.voltas ? `Terminou as ${x.voltas} voltas em <b>${mmss(seg)}</b>!` : `Volta <b>${Math.min(voltas + 1, x.voltas)}</b> de ${x.voltas}`;
+    const acabou = fim || (x.f === "tempo" && voltas >= x.voltas);
+    el.innerHTML = `<div class="crono-t">${mmss(mostra)}</div><div class="crono-s">${sub}</div>
+      <div class="crono-b">${acabou ? `<button class="btn sec" data-a="zera">Recomeçar</button>`
+        : `<button class="btn ${rodando ? "sec" : ""}" data-a="play">${rodando ? "Pausar" : seg ? "Continuar" : "Começar"}</button>${x.f !== "emom" && seg ? `<button class="btn" data-a="volta">+1 volta</button>` : ""}${seg && !rodando ? `<button class="btn sec" data-a="zera">Zerar</button>` : ""}`}</div>`;
+    el.querySelectorAll("button").forEach((b) => (b.onclick = () => acao(b.dataset.a)));
+  };
+  const para = () => { clearInterval(t); t = null; rodando = false; };
+  const salva = () => { const r = x.f === "amrap" ? `${voltas} volta${voltas === 1 ? "" : "s"}` : x.f === "tempo" ? mmss(seg) : "feito"; ls.set(`circ:${cid}:${x.cod}`, r); };
+  const tick = () => {
+    seg++;
+    if (x.f === "emom") { const m = Math.floor(seg / 60); if (m !== ultimoMin && seg < total) { ultimoMin = m; vibra(300); } }
+    if (total && seg >= total) { para(); vibra([300, 150, 300, 150, 600]); salva(); }
+    desenha();
+  };
+  const acao = (a) => {
+    if (a === "play") { if (rodando) para(); else { rodando = true; if (!seg && x.f === "emom") { ultimoMin = 0; vibra(200); } t = setInterval(tick, 1000); } }
+    if (a === "volta") { voltas++; if (x.f === "tempo" && voltas >= x.voltas) { para(); vibra([300, 150, 600]); salva(); } }
+    if (a === "zera") { para(); seg = 0; voltas = 0; ultimoMin = -1; }
+    desenha();
+  };
+  pararCrono = para;
+  desenha();
 }
 
 async function telaAulas(semTreino) {
@@ -556,8 +648,11 @@ async function rota() {
   if (r === "corrigir") { publico(); return telaCorrigir(); }
   if (!usuario) { publico(); return r === "redefinir" ? telaRedefinir() : telaEntrar(); }
   $("#topo").hidden = false; if (!dados) carregando(); window.scrollTo(0, 0);
+  if (pararCrono) { pararCrono(); pararCrono = null; }
   try {
     if (r === "dia") return await telaDia(a, b, c);
+    if (r === "circuitos") return await telaCircuitos(a);
+    if (r === "circuito") return await telaCircuito(a, b);
     if (r === "aulas") return await telaAulas();
     if (r === "perfil") return await telaPerfil();
     if (r === "curso") return await telaCurso(a);
