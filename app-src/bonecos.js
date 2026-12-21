@@ -119,6 +119,7 @@ export const POSES = {
 };
 POSES.pranchaLateral.B = POSES.pranchaLateral.A;
 POSES.lsit.B = POSES.lsit.A;
+POSES.muscleUp = POSES.barra;
 
 
 // ---------- bonecos 3D (imagens geradas no Vertex AI, pasta app/bonecos) ----------
@@ -139,7 +140,7 @@ function figura0(p, nome = "") {
     default: return {
       agachamento: "agachamento", afundo: "afundo", bulgaro: "bulgaro", elevacaoPelvica: "elevacao-pelvica", elevacaoPelvicaUni: "elevacao-pelvica-uni",
       panturrilha: "panturrilha", pontaPes: "pontas-pes", lombar: "lombar", canivete: "canivete", remador: "remador", escalador: "escalador",
-      prancha: "prancha", pranchaLateral: "prancha-lateral", lsit: "lsit", extensaoQuadril: "extensao-quadril", abducaoQuadril: "abducao-quadril",
+      prancha: "prancha", pranchaLateral: "prancha-lateral", lsit: "lsit", muscleUp: "muscle-up", extensaoQuadril: "extensao-quadril", abducaoQuadril: "abducao-quadril",
     }[p] || null;
   }
 }

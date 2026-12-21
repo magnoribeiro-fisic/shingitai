@@ -327,10 +327,10 @@ function abrirExercicio(cid, todos, i) {
 const FORMATO = { amrap: "Máximo de voltas", tempo: "Contra o relógio", emom: "A cada minuto" };
 const COMO = {
   amrap: (x) => `Faça o circuito em sequência, sem parar, e repita o máximo de voltas que conseguir em ${x.min} minutos. Anote quantas voltas fez e tente bater na próxima.`,
-  tempo: (x) => `Complete ${x.voltas} voltas do circuito o mais rápido que conseguir, com boa execução. Descanse só se precisar. Anote o tempo e tente bater na próxima.`,
+  tempo: (x) => x.voltas > 1 ? `Complete ${x.voltas} voltas do circuito o mais rápido que conseguir, com boa execução. Descanse só se precisar. Anote o tempo e tente bater na próxima.` : `Desafio: complete o circuito uma vez, na ordem, o mais rápido que conseguir. Pode dividir as repetições, mas só passa para o próximo exercício depois de terminar o anterior. Anote o tempo e tente bater na próxima.`,
   emom: (x) => `No começo de cada minuto, faça o exercício da vez e descanse o que sobrar do minuto. No minuto seguinte, passe para o próximo exercício. São ${x.min} minutos no total.`,
 };
-const durCirc = (x) => (x.f === "tempo" ? `${x.voltas} voltas` : `${x.min} min`);
+const durCirc = (x) => (x.f === "tempo" ? (x.voltas > 1 ? `${x.voltas} voltas` : "1 volta (desafio)") : `${x.min} min`);
 const exCirc = (e) => (e.semBA && !temBA() ? { ...e.semBA } : e);
 let pararCrono = null;
 function cartaoCircuitos(c) {
@@ -343,14 +343,16 @@ async function telaCircuitos(cid, filtro) {
   await carregarDados(); navAtiva("inicio");
   const c = dados.cursos.find((x) => x.id === cid && x.liberado && x.programa?.circuitos);
   if (!c) return (location.hash = "#/inicio");
-  const k = c.programa.circuitos, f = filtro || "";
-  const lista = k.lista.filter((x) => !f || x.f === f);
+  const k = c.programa.circuitos, f = filtro || "", porCat = !!k.categorias;
+  const lista = k.lista.filter((x) => !f || (porCat ? x.cat === f : x.f === f));
+  const filtros = porCat ? k.categorias : Object.entries(FORMATO);
   tela.innerHTML = `<a class="voltar" href="#/inicio">‹ Início</a>
     <div class="ola"><h1>${esc(k.titulo)}</h1><p>${esc(c.titulo)}</p></div>
     <p class="circ-aviso">${esc(k.aviso)}</p>
-    <div class="chips" id="formatos"><button class="chip ${!f ? "on" : ""}" data-f="">Todos</button>${Object.entries(FORMATO).map(([id, t]) => `<button class="chip ${f === id ? "on" : ""}" data-f="${id}">${t}</button>`).join("")}</div>
-    <div class="dias mt">${lista.map((x) => { const u = ls.get(`circ:${cid}:${x.cod}`, null);
-      return `<a class="dia circ-item f-${x.f}" href="#/circuito/${cid}/${x.cod}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${esc(x.t)}</b><span>${FORMATO[x.f]} · ${durCirc(x)} · ${x.ex.length} exercícios${u ? ` · último: ${esc(u)}` : ""}</span></span><span class="seta">›</span></a>`; }).join("")}</div>
+    <div class="chips" id="formatos"><button class="chip ${!f ? "on" : ""}" data-f="">Todos</button>${filtros.map(([id, t]) => `<button class="chip ${f === id ? "on" : ""}" data-f="${id}">${esc(t)}</button>`).join("")}</div>
+    <p class="circ-conta">${lista.length} circuito${lista.length === 1 ? "" : "s"}</p>
+    <div class="dias">${lista.map((x) => { const u = ls.get(`circ:${cid}:${x.cod}`, null);
+      return `<a class="dia circ-item f-${x.f} ${x.cat ? "c-" + x.cat : ""}" href="#/circuito/${cid}/${x.cod}"><span class="n">${esc(x.cod)}</span><span class="t"><b>${esc(x.t)}</b><span>${FORMATO[x.f]} · ${durCirc(x)} · ${x.ex.length} exercícios${u ? ` · último: ${esc(u)}` : ""}</span></span><span class="seta">›</span></a>`; }).join("")}</div>
     ${avisoLegal(c.titulo)}`;
   tela.querySelectorAll("#formatos .chip").forEach((b) => (b.onclick = () => telaCircuitos(cid, b.dataset.f)));
 }
@@ -389,11 +391,12 @@ function montarCrono(el, x, exs, cid) {
     let sub = "";
     if (x.f === "emom") { const m = Math.min(Math.floor(seg / 60), x.min - 1); const e = exs[m % exs.length]; sub = fim ? "Fim! Bom trabalho." : `Minuto ${m + 1} de ${x.min} · <b>${esc(e.r)} ${esc(e.n)}</b>`; }
     else if (x.f === "amrap") sub = fim ? `Fim! Você fez <b>${voltas}</b> volta${voltas === 1 ? "" : "s"}.` : `Voltas completas: <b>${voltas}</b>`;
+    else if (x.voltas === 1) sub = voltas >= 1 ? `Desafio feito em <b>${mmss(seg)}</b>!` : `Desafio valendo tempo`;
     else sub = voltas >= x.voltas ? `Terminou as ${x.voltas} voltas em <b>${mmss(seg)}</b>!` : `Volta <b>${Math.min(voltas + 1, x.voltas)}</b> de ${x.voltas}`;
     const acabou = fim || (x.f === "tempo" && voltas >= x.voltas);
     el.innerHTML = `<div class="crono-t">${mmss(mostra)}</div><div class="crono-s">${sub}</div>
       <div class="crono-b">${acabou ? `<button class="btn sec" data-a="zera">Recomeçar</button>`
-        : `<button class="btn ${rodando ? "sec" : ""}" data-a="play">${rodando ? "Pausar" : seg ? "Continuar" : "Começar"}</button>${x.f !== "emom" && seg ? `<button class="btn" data-a="volta">+1 volta</button>` : ""}${seg && !rodando ? `<button class="btn sec" data-a="zera">Zerar</button>` : ""}`}</div>`;
+        : `<button class="btn ${rodando ? "sec" : ""}" data-a="play">${rodando ? "Pausar" : seg ? "Continuar" : "Começar"}</button>${x.f !== "emom" && seg ? `<button class="btn" data-a="volta">${x.voltas === 1 ? "Terminei" : "+1 volta"}</button>` : ""}${seg && !rodando ? `<button class="btn sec" data-a="zera">Zerar</button>` : ""}`}</div>`;
     el.querySelectorAll("button").forEach((b) => (b.onclick = () => acao(b.dataset.a)));
   };
   const para = () => { clearInterval(t); t = null; rodando = false; };
