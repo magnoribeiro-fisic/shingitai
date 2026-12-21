@@ -1,0 +1,3 @@
+== fase P: 1 imagens, modo online
+fase P: 1 por chamada normal
+muscle-up-par -> gemini-3-pro-image@global
