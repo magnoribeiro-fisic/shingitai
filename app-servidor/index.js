@@ -320,9 +320,11 @@ app.get("/comprar/:oferta", async (req, res) => {
       cancel_url: oferta.paginaVenda || SITE_URL,
       metadata: { oferta: oferta.id, ip: ipDe(req).slice(0, 60), ua: String(req.headers["user-agent"] || "").slice(0, 450), fbp: String(req.query.fbp || "").slice(0, 120), fbc: String(req.query.fbc || "").slice(0, 300), utm: String(req.query.utm_content || "").slice(0, 100) },
       allow_promotion_codes: true,
-      custom_text: { submit: { message: oferta.tipo === "anual"
+      custom_text: { submit: { message: (oferta.parcelasTexto && !recorrente
+          ? `💳 ${String(oferta.parcelasTexto).replace(/^ou\s+/i, "Em até ").replace(/\s+no cartão$/i, "")} no cartão (as parcelas aparecem depois de digitar o cartão). `
+          : "") + (oferta.tipo === "anual"
         ? `Acesso liberado na hora no app Shin Gi Tai, válido por 1 ano a partir da compra. Garantia de 7 dias.`
-        : "Acesso vitalício, liberado na hora no app Shin Gi Tai. Garantia de 7 dias." } },
+        : "Acesso vitalício, liberado na hora no app Shin Gi Tai. Garantia de 7 dias.") } },
     };
     if (!recorrente) {
       base.customer_creation = "always";
