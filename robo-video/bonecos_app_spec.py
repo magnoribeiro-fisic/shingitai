@@ -171,6 +171,14 @@ add("flexao-joelho", "seen from the SIDE and slightly from behind (3/4 rear-side
     "STANDING KNEE FLEXION, END: same upright stance; the moving leg keeps its THIGH VERTICAL, in line with the support leg (the knee points DOWN to the floor, it does NOT come forward or up); only the knee bends, bringing the HEEL BACKWARDS AND UP toward the glute, like a biceps curl with the back of the thigh; the support leg straight.",
     "HAMSTRINGS (back of the thigh) of the MOVING leg - the one that bends", "calf of the moving leg", "the SUPPORT leg must stay completely gray; quadriceps, upper body")
 
+# ---------------- MUSCLE UP (pedido do Magno, 21/12/2026) ----------------
+add("muscle-up", "seen from the FRONT and slightly to the side (3/4 FRONT view) so the chest, the front of the shoulders, the triceps and the latissimus dorsi on the sides of the torso are all visible", BARRA_FIXA,
+    "MUSCLE UP, TRANSITION over the bar: overhand grip at shoulder width, the man has pulled himself up explosively and his CHEST is passing OVER the bar, torso leaning FORWARD over the bar, head and shoulders already ABOVE and in front of the bar, elbows sharply bent and turning up/back so the forearms point up from the bar, the bar is at the level of the lower chest, legs together slightly in front of the body.",
+    "MUSCLE UP, TOP (lockout): the man is fully ABOVE the bar, supporting himself on straight locked arms with the hands on the bar at shoulder width, the bar touching the front of his hips/upper thighs, torso upright and slightly leaning forward, shoulders down, legs straight and together hanging below the bar in front.",
+    "latissimus dorsi (sides of the back), triceps, FRONT deltoids, the WHOLE chest (lower, middle and upper pectorals)",
+    "biceps, forearms, abdominals (rectus abdominis), serratus",
+    "legs, glutes, neck, lower back")
+
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(__file__), "bonecos_app_spec.json")
     json.dump(V, open(out, "w"), ensure_ascii=False, indent=1)
