@@ -1,0 +1,1 @@
+Execução certa e errada paralela
