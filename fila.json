@@ -9,7 +9,16 @@
   "permalink": "https://www.instagram.com/reel/DhnbUKdMyHx/",
   "no_feed": false,
   "publicado_em": "2026-12-31T14:20:18.037602+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-31T14:21:38.849040+00:00"
+  }
  },
  {
   "id": "QUEBRARBARRA-brap",
@@ -21,6 +30,15 @@
   "permalink": "https://www.instagram.com/reel/DhnbdHcCJKu/",
   "no_feed": true,
   "publicado_em": "2026-12-31T14:21:37.573026+00:00",
-  "tok": 0
+  "tok": 0,
+  "metricas": {
+   "curtidas": 0,
+   "comentarios": 0,
+   "views": 0,
+   "reach": 0,
+   "shares": 0,
+   "saved": 0,
+   "em": "2026-12-31T14:21:38.849040+00:00"
+  }
  }
 ]
